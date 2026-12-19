@@ -1,0 +1,1077 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WonderWords · Serena Sha</title><style>
+*{box-sizing:border-box}
+:root{
+  --paper:#FBF6FF; --paper2:#F2EAFF; --white:#fff;
+  --ink:#231A3F; --ink2:#3A3159; --soft:#6C6486; --faint:#A49CBA;
+  --violet:#744AEA; --vd:#522FC5; --vl:#EEE7FF; --vl2:#F7F2FF;
+  --blue:#2776D8; --bd:#16559E; --bl:#DCF5FF;
+  --gold:#FFC83F; --gd:#E39818; --gl:#FFF7DE;
+  --teal:#14846D; --tl:#DFF2ED;
+  --warn:#71331E;
+  --line:rgba(35,26,63,.14); --line2:rgba(35,26,63,.07);
+  --pad:clamp(18px,5vw,56px); --gap:clamp(12px,1.8vw,22px);
+  --hard:0 6px 0 rgba(116,74,234,.14);
+  --hard2:0 8px 0 rgba(35,26,63,.10);
+  --num:"Space Grotesk","Noto Sans SC",sans-serif;
+  --hand:"Caveat","Noto Sans SC",cursive;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);overflow-x:hidden;
+  font:16px/1.8 "Noto Sans SC","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;border:0}
+h1,h2,h3,h4,p,figure,blockquote,ul,ol,dl,dd{margin:0}
+ul,ol{padding-left:1.1em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:90;background:rgba(251,246,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:12px;padding:8px var(--pad);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.brand img{width:28px;height:28px;border-radius:9px;display:block;box-shadow:0 3px 0 rgba(116,74,234,.2)}
+.brand b{font-family:var(--num);font-size:15.5px;letter-spacing:-.02em}
+.brand i{font-style:normal;font:500 9.5px/1 "Noto Sans SC";color:var(--faint);letter-spacing:.1em;display:block;margin-top:2px}
+.nlinks{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nlinks::-webkit-scrollbar{display:none}
+.nlinks a{flex:none;text-decoration:none;font-size:12.5px;color:var(--soft);padding:6px 8px;border-radius:8px;white-space:nowrap;transition:.18s}
+.nlinks a:hover{color:var(--ink);background:var(--vl)}
+.nlinks a.on{color:#fff;background:var(--violet);font-weight:700;box-shadow:0 3px 0 var(--vd)}
+.nlinks a span{font-family:var(--num);font-size:9.5px;opacity:.65;margin-right:3px}
+#prog{position:absolute;left:0;bottom:-1px;height:2.5px;width:0;background:linear-gradient(90deg,var(--violet),var(--gold))}
+
+/* ---------- type ---------- */
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 10.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+.kick::before{content:"";width:22px;height:2px;background:currentColor}
+h1{font-size:clamp(30px,4.6vw,60px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+h2{font-size:clamp(24px,3.2vw,40px);line-height:1.28;font-weight:900;letter-spacing:-.025em}
+h3{font-size:clamp(17px,1.9vw,22px);line-height:1.45;font-weight:700}
+h4{font-size:15px;line-height:1.5;font-weight:700}
+p{color:var(--ink2)}
+.lead{font-size:clamp(14.5px,1.3vw,16.5px);line-height:1.85;color:var(--ink2);max-width:62ch}
+.small{font-size:12.8px;line-height:1.72;color:var(--soft)}
+.tiny{font-size:11.5px;line-height:1.6;color:var(--faint)}
+h1 em,h2 em{font-style:normal;color:var(--violet)}
+.mark{position:relative;z-index:0;white-space:nowrap}
+.mark::before{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.42em;background:var(--gold);opacity:.55;border-radius:3px;z-index:-1;transform:rotate(-.6deg)}
+.hand{font-family:var(--hand);font-size:19px;color:var(--vd);letter-spacing:.01em}
+
+/* ---------- cover ---------- */
+.cover{position:relative;padding:clamp(22px,3.4vw,44px) 0 clamp(30px,4vw,48px);overflow:hidden}
+.cover::before{content:"";position:absolute;right:-14%;top:-22%;width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle at 45% 45%,rgba(116,74,234,.16),transparent 66%)}
+.cover::after{content:"";position:absolute;left:-8%;bottom:-30%;width:44vw;height:44vw;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,200,63,.22),transparent 68%)}
+.cv{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(18px,3vw,44px);align-items:center;position:relative;z-index:1}
+.logo{display:flex;align-items:baseline;gap:2px;font:900 clamp(38px,6.4vw,74px)/.95 var(--num);letter-spacing:-.05em;margin-top:14px}
+.logo b{color:var(--ink)} .logo i{font-style:normal;color:#E9552B}
+.sub{font-size:clamp(17px,2vw,23px);font-weight:800;line-height:1.5;letter-spacing:-.01em;margin-top:18px;color:var(--ink)}
+.sub em{font-style:normal;color:var(--blue)}
+.cover .lead{margin-top:14px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:14px;
+  padding:12px 20px;border-radius:100px;border:2px solid var(--ink);background:var(--ink);color:#fff;transition:.18s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(35,26,63,.16)}
+.btn .ar{font-family:var(--num)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:#fff}
+.btn.vio{background:var(--violet);border-color:var(--vd);box-shadow:0 5px 0 var(--vd)}
+.btn.vio:hover{box-shadow:0 9px 0 var(--vd)}
+.art{position:relative}
+.art .floatcap{position:absolute;right:9%;bottom:-16%;white-space:nowrap;font:600 15px/1.2 var(--hand);color:var(--vd);transform:rotate(-2deg)}
+.art .illus{display:block;width:100%;border-radius:24px;box-shadow:0 10px 0 rgba(116,74,234,.12);transform:rotate(-1.2deg)}
+.art .float{position:absolute;right:-3%;bottom:-7%;width:31%;border-radius:14px;border:4px solid #fff;
+  box-shadow:0 8px 0 rgba(35,26,63,.14);transform:rotate(-3.5deg)}
+.art .tape{position:absolute;left:16%;top:-14px;width:86px;height:26px;background:rgba(255,200,63,.65);
+  transform:rotate(-6deg);border-radius:2px;box-shadow:0 2px 0 rgba(227,152,24,.35)}
+.note{position:absolute;left:-14px;bottom:6%;background:var(--gl);border:1px solid rgba(227,152,24,.45);
+  border-radius:12px;padding:9px 13px;font:600 17px/1.25 var(--hand);color:var(--warn);transform:rotate(-2.5deg);
+  box-shadow:0 4px 0 rgba(227,152,24,.2);max-width:190px}
+.km{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(20px,3vw,30px);position:relative;z-index:1}
+.km span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);
+  border-radius:100px;padding:7px 13px;font-size:12.5px;box-shadow:0 3px 0 rgba(35,26,63,.06)}
+.km b{font-family:var(--num);font-size:15px;color:var(--vd)}
+
+/* ---------- section shell ---------- */
+section{position:relative}
+.sec{padding:clamp(40px,6vw,78px) 0}
+.sec+.sec{padding-top:0}
+.hd{position:relative;margin-bottom:clamp(20px,3vw,34px)}
+.hd .no{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 10px;
+  background:var(--violet);color:#fff;border-radius:8px;font:700 12.5px/1 var(--num);letter-spacing:.06em;
+  box-shadow:0 3px 0 var(--vd);margin-right:10px;vertical-align:middle}
+.hd h2{margin-top:14px;max-width:860px}
+.hd .sub2{font-size:13.5px;color:var(--soft);margin-top:10px;max-width:60ch;line-height:1.75}
+.band{background:#2A1B57;color:#F3EEFF;padding:clamp(40px,6vw,78px) 0;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:18px 18px}
+.band>*{position:relative}
+.band h2,.band h3,.band h4{color:#fff}
+.band p,.band .lead{color:rgba(243,238,255,.8)}
+.band .tiny,.band .small{color:rgba(243,238,255,.6)}
+.band .kick{color:var(--gold)}
+.band .hd .no{background:var(--gold);color:#2A1B57;box-shadow:0 3px 0 var(--gd)}
+.band.blue{background:#1B3E6B}
+.band.blue .kick{color:#9FD4FF}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:clamp(16px,2vw,24px);
+  box-shadow:0 5px 0 rgba(35,26,63,.06)}
+.card h4{margin-bottom:6px}
+.card p{font-size:13.8px;line-height:1.74}
+.card.soft{background:var(--vl2);border-color:rgba(116,74,234,.18)}
+.card.gold{background:var(--gl);border-color:rgba(227,152,24,.3)}
+.card.tilt{transform:rotate(-.7deg)}
+.card.tilt2{transform:rotate(.6deg)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.mt{margin-top:clamp(18px,2.4vw,30px)}
+.rule{display:flex;align-items:center;gap:10px;font:700 10.5px/1 var(--num);letter-spacing:.16em;color:var(--soft);
+  text-transform:uppercase;margin:clamp(26px,3.4vw,40px) 0 14px}
+.rule::after{content:"";flex:1;height:1px;background:var(--line)}
+.band .rule{color:rgba(243,238,255,.65)}
+.band .rule::after{background:rgba(255,255,255,.2)}
+.band .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:none}
+.band .card h4{color:#fff}.band .card p{color:rgba(255,255,255,.78)}
+.band .card.gold{background:var(--gl);border-color:var(--gold)}
+.band .card.gold h4{color:var(--ink)}.band .card.gold p{color:var(--ink2)}
+
+/* ---------- flow (hand-drawn) ---------- */
+.flow{display:grid;gap:clamp(10px,1.4vw,16px);position:relative}
+.flow.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nd{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 15px 16px;
+  box-shadow:0 4px 0 rgba(35,26,63,.14)}
+.nd .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:var(--warn);font:700 11px/1 var(--num);margin-bottom:8px;box-shadow:0 2px 0 var(--gd)}
+.nd h4{font-size:13.8px;margin-bottom:3px}
+.nd p{font-size:12.2px;line-height:1.65;color:var(--soft)}
+.flow>*:not(:last-child)::after{content:"";position:absolute;right:calc(-1 * clamp(10px,1.4vw,16px) / 2 - 5px);top:50%;
+  width:10px;height:10px;transform:translateY(-50%)}
+.flow .nd:not(:last-child)::after{border-top:2px solid var(--violet);border-right:2px solid var(--violet);transform:translateY(-50%) rotate(45deg)}
+
+/* ---------- shots ---------- */
+.shot{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 0 rgba(35,26,63,.07)}
+.shot img{display:block;width:100%;height:auto}
+figure{margin:0}
+.fx{aspect-ratio:16/10;object-fit:cover;object-position:center 32%}
+figcaption{color:var(--soft)}
+figcaption{font-size:11.5px;color:var(--faint);line-height:1.6;margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px);align-items:start}
+.pair .shot{border-radius:14px}
+.phone{max-width:300px;margin:0 auto}
+.shotrow{max-width:780px;margin-left:auto;margin-right:auto}
+
+
+/* ---------- table ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font:700 10px/1.4 var(--num);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  padding:9px 10px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.68;color:var(--ink2)}
+.tbl td b{color:var(--ink)}
+.tbl .yes{color:var(--teal);font-weight:700}
+.tblwrap{overflow-x:auto;border-radius:14px}
+.band .tbl th{color:rgba(255,255,255,.5);border-bottom-color:rgba(255,255,255,.4)}
+.band .tbl td{color:rgba(255,255,255,.8);border-bottom-color:rgba(255,255,255,.14)}
+.band .tbl td b{color:#fff}
+
+/* ---------- persona ---------- */
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pc{background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 8px 0 rgba(35,26,63,.12)}
+.pc .ph{position:relative;background:var(--vl)}
+.pc.b .ph{background:var(--bl)}
+.pc .ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.pc .tag{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:100px;padding:5px 11px;
+  font:700 11px/1 var(--num);letter-spacing:.08em;box-shadow:0 3px 0 rgba(35,26,63,.12)}
+.pc .body{padding:16px 18px 20px}
+.pc .nm{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.pc .nm span{color:var(--violet);font-family:var(--num);margin-right:8px}
+.pc.b .nm span{color:var(--blue)}
+.pc .mt2{font-size:12px;color:var(--soft);margin-top:5px;line-height:1.7}
+.pc .q{margin-top:12px;padding:10px 12px;background:var(--paper);border-left:3px solid var(--violet);border-radius:0 10px 10px 0;
+  font:600 16px/1.5 var(--hand);color:var(--ink)}
+.pc.b .q{border-left-color:var(--blue)}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:5px;font:700 10.5px/1 var(--num);letter-spacing:.08em;
+  padding:6px 9px;border-radius:7px;white-space:nowrap}
+.chip.cut{background:#EFEDF3;color:#8B8598}
+.chip.chg{background:var(--gl);color:var(--warn)}
+.chip.keep{background:var(--tl);color:var(--teal)}
+.chip.new{background:var(--vl);color:var(--vd)}
+
+/* ---------- cmp slider ---------- */
+.cmp{position:relative;width:100%;overflow:hidden;border-radius:18px;border:2px solid var(--ink);background:var(--paper2);
+  box-shadow:0 8px 0 rgba(35,26,63,.12);max-width:360px;margin:0 auto;aspect-ratio:390/844}
+.cmp img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
+.cmp .top{clip-path:inset(0 0 0 42%);will-change:clip-path}
+.cmp{--x:42%}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(35,26,63,.28);pointer-events:none}
+.cmp::before{content:"⇄";position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;
+  background:#fff;color:var(--vd);font:700 15px/36px var(--num);text-align:center;box-shadow:0 3px 0 rgba(35,26,63,.22);z-index:6;pointer-events:none}
+.cmp .lab{position:absolute;bottom:10px;z-index:5;font:700 10px/1 var(--num);letter-spacing:.1em;padding:5px 9px;border-radius:6px;
+  background:rgba(35,26,63,.85);color:#fff}
+.cmp .lab.l{left:10px}.cmp .lab.r{right:10px;background:var(--violet)}
+
+/* ---------- video ---------- */
+.vwrap{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);box-shadow:0 6px 0 rgba(35,26,63,.14)}
+.vwrap video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#12132a}
+
+/* ---------- gantt ---------- */
+.gantt{border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:16px 16px 10px;overflow-x:auto;box-shadow:0 5px 0 rgba(35,26,63,.06)}
+.g-grid{min-width:560px}
+.gm{display:grid;grid-template-columns:80px repeat(6,1fr);font:700 9px/1 var(--num);letter-spacing:.1em;color:var(--faint);
+  padding-bottom:7px;border-bottom:1px solid var(--line2);text-align:center}
+.gm span:first-child{text-align:left}
+.gr{display:grid;grid-template-columns:80px 1fr;align-items:center;border-bottom:1px solid var(--line2);padding:7px 0}
+.gr:last-child{border-bottom:none}
+.gn{font:700 11.5px/1.3 var(--num)}
+.gn em{display:block;font:400 10px/1.4 "Noto Sans SC";color:var(--faint);font-style:normal;letter-spacing:0}
+.gt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent,transparent calc(16.666% - 1px),var(--line2) calc(16.666% - 1px),var(--line2) 16.666%)}
+.gb{position:absolute;top:4px;height:12px;border-radius:6px;background:var(--violet);opacity:.9}
+.gb.b{background:var(--blue)} .gb.g{background:var(--gold)} .gb.n{background:#C9C5D6}
+
+/* ---------- big numbers ---------- */
+.bignums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,22px)}
+.bignums b{display:block;font:700 clamp(26px,3.8vw,44px)/1 var(--num);letter-spacing:-.04em;color:var(--vd)}
+.bignums span{display:block;font-size:11.5px;color:var(--soft);margin-top:6px;line-height:1.5}
+.band .bignums b{color:var(--gold)}
+.band .bignums span{color:rgba(255,255,255,.7)}
+
+/* ---------- quotes ---------- */
+.kq{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px 20px;
+  font:600 clamp(15px,1.7vw,19px)/1.55 var(--hand);color:var(--ink);box-shadow:0 5px 0 rgba(35,26,63,.14)}
+.kq i{display:block;font:400 11px/1.5 "Noto Sans SC";font-style:normal;color:var(--faint);margin-top:8px}
+.kq::after{content:"";position:absolute;left:26px;bottom:-9px;width:16px;height:16px;background:#fff;
+  border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+
+/* ---------- try ---------- */
+.trybox{position:relative;border-radius:28px;padding:clamp(24px,4vw,48px);color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#5B34C8 0%,#744AEA 46%,#8C6CF2 100%);box-shadow:0 10px 0 rgba(82,47,197,.35)}
+.trybox::before{content:"";position:absolute;inset:0;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:16px 16px}
+.trybox>*{position:relative}
+.trygrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,40px);align-items:center}
+.trybox h2{color:#fff}
+.trybox .lead{color:rgba(255,255,255,.9)}
+.steps{counter-reset:s;display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{list-style:none;position:relative;padding-left:34px;font-size:13.6px;line-height:1.7;color:rgba(255,255,255,.92)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:var(--warn);font:700 11px/22px var(--num);text-align:center}
+.ph3{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.ph3 img{border-radius:14px;border:3px solid rgba(255,255,255,.9);display:block;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.ph3 img:first-child{transform:rotate(-2deg)}
+.ph3 img:last-child{transform:rotate(2deg);margin-top:20px}
+
+/* ---------- reflection ---------- */
+.mv{display:grid;grid-template-columns:96px 1fr;gap:clamp(12px,2vw,26px);align-items:start;
+  padding-top:clamp(16px,2.4vw,24px);border-top:1px solid rgba(255,255,255,.18)}
+.mv:first-child{border-top:none;padding-top:0}
+.mv .mk{font:700 10px/1.5 var(--num);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.mv h3{font-size:clamp(17px,2vw,23px);line-height:1.5;margin-bottom:8px}
+.mv p{font-size:14px;line-height:1.9;color:rgba(243,238,255,.82);max-width:62ch}
+.mv p+p{margin-top:8px}
+.pull{font:700 clamp(19px,2.6vw,30px)/1.5 "Noto Serif SC",serif;color:#fff;letter-spacing:.01em;
+  padding:clamp(18px,2.6vw,28px) 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.pull em{font-style:normal;color:var(--gold)}
+
+/* ---------- footer ---------- */
+.foot{background:#1E1440;color:rgba(243,238,255,.65);padding:clamp(24px,3.4vw,38px) 0}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:12px}
+.foot a{text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.foot .fl{display:flex;align-items:center;gap:9px}
+.foot .fl img{width:24px;height:24px;border-radius:7px}
+
+dialog#light{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog#light::backdrop{background:rgba(20,14,42,.92)}
+dialog#light img{display:block;max-width:94vw;max-height:86vh;border-radius:10px}
+dialog#light .close{text-align:center;padding-top:10px}
+dialog#light button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:100px;padding:7px 16px;font-size:12px;cursor:pointer}
+
+/* ---------- doodles & motion ---------- */
+.do{position:absolute;pointer-events:none;z-index:2}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes dash{to{stroke-dashoffset:-200}}
+.float-st{animation:floaty 6s ease-in-out infinite}
+.dashline{stroke-dasharray:6 7;animation:dash 9s linear infinite}
+.stk{position:absolute;background:var(--gl);border:1.5px dashed rgba(227,152,24,.7);border-radius:10px;
+  padding:6px 10px;font:600 15px/1.25 var(--hand);color:var(--warn);transform:rotate(-3deg);box-shadow:0 3px 0 rgba(227,152,24,.18)}
+.stk.v{background:var(--vl);border-color:rgba(116,74,234,.55);color:var(--vd);box-shadow:0 3px 0 rgba(116,74,234,.18)}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .cv{grid-template-columns:1fr}
+  .art{max-width:520px;margin:0 auto 8px;order:-1}
+  .g3,.g4,.persona,.flow.c3,.flow.c4,.bignums,.pair,.trygrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ph3{grid-template-columns:1fr 1fr}
+  .flow>*:not(:last-child)::after{display:none}
+}
+@media(max-width:680px){
+  .g2,.g3,.g4,.persona,.bignums,.pair,.trygrid{grid-template-columns:1fr}
+  .flow.c3,.flow.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .nd{padding:11px 12px 12px}
+  .nd h4{font-size:12.6px}.nd p{font-size:11.2px}
+  .km{gap:6px}
+  .km span{font-size:11.5px;padding:6px 10px}
+  .note{left:0;bottom:-6px;font-size:15px;max-width:160px}
+  .mv{grid-template-columns:1fr;gap:6px}
+  .bignums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo{font-size:clamp(34px,11vw,48px)}
+  .tbl{min-width:520px}
+  .tbl{min-width:0}
+  .tbl thead{display:none}
+  .tbl tr{display:block;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px 13px;margin-bottom:9px;background:#fff}
+  .tbl td{border:none;padding:2px 0;display:block}
+  .tbl td:nth-child(1){font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:3px;letter-spacing:0}
+  .tbl td:nth-child(3){margin:5px 0 3px}
+  .tbl td:nth-child(2)::before{content:"1.0 ｜ ";color:var(--faint);font-weight:700;font-size:10.5px;letter-spacing:.06em}
+  .tbl td:nth-child(4)::before{content:"2.0 ｜ ";color:var(--violet);font-weight:700;font-size:10.5px;letter-spacing:.06em}
+  .tblwrap{background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible}
+  .tokgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  .doclist{grid-template-columns:1fr 1fr!important;gap:2px 10px!important}
+  .phone{max-width:250px}
+  .pair .shot{max-width:272px;margin:0 auto}
+  .pair figure{text-align:center}
+  #s6 .g3 .shot{max-width:250px;margin:0 auto}
+  .shotrow .shot{max-width:228px;margin:0 auto}
+  .art .float{width:34%;right:-2%}
+  .logo{margin-top:10px}
+}
+:root{--paper:#fffcf6;--paper2:#f3efff;--violet:#7046dd;--gold:#ffd44b;--hard:0 5px 0 #36236b0b,0 15px 38px #39256309}
+#back{font-weight:700;color:var(--vd);font-size:13px;white-space:nowrap;text-decoration:none}
+.nav{background:#fffdf8f5}.wrap{max-width:1210px}
+.cover{background:radial-gradient(ellipse at 85% 90%,#d6f2ff,transparent 51%),linear-gradient(120deg,#fff6cb,#fffaf6 34%,#ede5ff);padding-block:clamp(50px,8vw,130px)}
+.cover:before,.cover:after,.tape{display:none}
+.logo i{color:var(--violet);position:relative}
+.logo i:after{content:'';position:absolute;top:100%;left:2%;width:99%;height:10%;border-radius:50%;border-top:6px solid var(--gold);transform:rotate(-3deg)}
+.cover .art{width:96%}.art .illus{border-radius:45% 55% 37% 40%/43% 36% 41% 32%;box-shadow:0 12px 0 #ffffff88;transform:rotate(-4deg)}
+.art .float{width:26%;right:-7%;bottom:-13%;box-shadow:5px 15px 26px #39256336;animation:bob 5s ease-in-out infinite}
+.art:before{content:"";position:absolute;inset:-7% -6%;border:2px dashed #7249dd69;border-radius:51%;transform:rotate(9deg)}
+.art:after{content:'✦';position:absolute;left:3%;top:2%;font-size:56px;color:var(--violet);animation:spin 8s linear infinite}
+.sec+.sec{padding-top:clamp(48px,6vw,86px)}
+#s4,#s8{background:linear-gradient(#effaff,#fff)}
+#s5,#s9{background:linear-gradient(135deg,#f3edff,#faf6ff 65%,#fff6d9)!important}
+#s6{background:radial-gradient(#867ab422 .9px,transparent 1px) 0 0/18px 18px,#fffefa}
+.band{background:radial-gradient(circle at 90% 0,#513796,transparent 50%),#271b4a}
+.band.blue{background:linear-gradient(140deg,#183459,#225585)}
+.hd{padding-right:26%;min-height:158px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:6px}
+.hd h2,.hd .sub2{flex-basis:100%}
+.sketch{position:absolute;right:2%;width:23%;max-height:194px;top:50%;transform:translateY(-50%);color:#8054cd}
+.band .sketch{color:#ffde82}
+.in .sketch{animation:draw .8s both}.in .trace{animation:line 1.6s ease-out both}
+.tick{transform-origin:129px 87px;animation:spin 14s steps(60) infinite}
+.pen{animation:write 3s ease-in-out infinite}
+.blink,.twinkle{transform-box:fill-box;transform-origin:center;animation:blink 4.7s infinite}
+.twinkle{animation:glow 3.3s ease-in-out infinite}
+.flow.in .nd,.persona.in .pc,.pair.in .shot,#s9 figure.in,.in.ph3 img,.pull.in{animation:up .65s backwards}
+.in :is(.nd,.pc,.shot,img):nth-child(even){animation-delay:.16s}
+.flow.in .nd:nth-of-type(n+4){animation-delay:.35s}
+#s9 figure:first-child img{filter:grayscale(85%);opacity:.73}
+#s9 .g2.mt{grid-template-columns: .78fr 1.3fr;align-items:center!important}
+#s9 figure:last-child .shot{transform:rotate(-1.5deg);box-shadow:6px 9px 0 #c0aafb}
+#s9 figure:last-child .stk{z-index:3}
+#s9 .kq{transform:rotate(-1deg)}
+.card{transition:translate .24s}
+@media(hover:hover){.card:hover{translate:0 -3px}}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes blink{46%,50%{scale:1}48%{scale:1 .07}}
+@keyframes glow{50%{scale:.58;rotate:25deg}}
+@keyframes write{30%,50%{translate:10px -3px}40%,60%{translate:6px 1px}}
+@keyframes draw{from{opacity:.2;translate:18px 9px;rotate:6deg}}
+@keyframes line{from{stroke-dashoffset:130;opacity:0}}
+@keyframes up{from{translate:0 19px;opacity:.1}}
+@media(max-width:850px){.hd{min-height:115px}.hd h2{font-size:clamp(23px,3.6vw,32px)}.nav-in{flex-wrap:wrap;gap:5px}.nlinks{order:3;width:100%}#back{margin-left:auto}section{scroll-margin-top:100px}.art{margin:24px auto}.cover .art{width:85%}}
+@media(max-width:620px){.hd{padding:0;min-height:0;display:block;padding-top:20px}.sketch{top:-6px;right:0;width:87px;transform:none}.hd h2{margin-top:22px}#s9 .g2.mt{grid-template-columns:1fr}#s9 figure:first-child{width:74%;margin:auto}.cover{padding-block:34px 56px}.nav-in{padding-block:5px}.logo{font-size:clamp(34px,11vw,60px)}.wrap{padding-inline:19px}.nlinks a{font-size:12px}.nlinks a span{display:none}.art:after{font-size:32px}.hd .kick{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#top{background:white}#top .art{width:100%}#top .illus{transform:none;border-radius:0;box-shadow:none}#top .art:before,#top .art:after{display:none}
+.dust i{position:absolute;left:46%;top:60%;font: bold clamp(22px,3vw,44px)/1 Georgia;color:#ffbc09;animation:rise7 3.7s ease-in-out infinite;pointer-events:none}
+.dust i:nth-child(2){left:52%;color:#7954ea;animation-delay:-1.6s}.dust i:nth-child(3){top:28%;left:17%;animation-delay:-2.3s}.dust i:nth-child(4){left:74%;top:16%;color:#46abff;animation-delay:-.8s}
+@keyframes rise7{0%,100%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:translate(8px,-18px) rotate(80deg)}85%{opacity:0;transform:translate(-10px,-60px) rotate(140deg) scale(.6)}}
+.sign,.handoff{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px}
+.sign{padding:0 5%;background:linear-gradient(135deg,#ffffff06,#aa86ff30);border-radius:30px}
+.sign .pull{border:none;margin:0!important}.sign img{width:30%;max-width:290px;align-self:flex-end;margin-top:-14px}
+.handoff{padding:24px 30px;background:#eee9ff;border-radius:20px;line-height:1.85;font-size:16px}
+.band .handoff{background:#ffffff12}.handoff div{max-width:64ch}.handoff b{font-size:20px}
+button[data-launch],#play button{font:700 15px/1.4 inherit;font-family:inherit;font-size:15px;font-weight:bold;white-space:nowrap;cursor:pointer;border:none;border-radius:32px;padding:14px 21px;color:white;background:#5636bd;margin-top:20px}
+.band button[data-launch]{color:#251746;background:#ffda66}.handoff button[data-launch]{margin:0}button[data-launch]:hover{transform:translateY(-2px);box-shadow:0 5px 0 #7968cd55}
+body:has(#play[open]){overflow:hidden}
+#play{position:fixed;margin:auto;padding:0;border:none;border-radius:20px;background:#211839;color:white;width:min(500px,96vw);max-width:none;height:min(920px,94dvh);max-height:none;overflow:hidden}
+#play[open]{display:flex;flex-direction:column}#play::backdrop{background:#130d29c9}
+#play header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px;font-size:14px}
+#play button{margin:0;background:#ffffff22;padding:8px 14px}
+#play iframe,#play video{width:100%;flex:1;min-height:0;border:0;background:#fff}
+#play video{background:#16122a}
+#play.film{width:min(1100px,96vw);height:min(94dvh,calc(54vw + 62px))}
+#play.field{height:min(94dvh,630px)}
+@media(max-width:640px),(orientation:landscape) and (max-height:580px){#play:not(.film,.field){width:100vw;height:100dvh;border-radius:0}.sign,.handoff{flex-direction:column;gap:12px;align-items:start}.sign img{width:55%;align-self:center}.handoff{padding:20px}.sign .pull{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.dust i{animation:none}}
+</style><body><header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <img src="logo.webp" alt="WonderWords">
+      <span><b>WonderWords</b><i>PROJECT 02 · 2026</i></span>
+    </a>
+    <nav class="nlinks" id="nlinks">
+      <a href="#s2" class=""><span>02</span>定义</a>
+      <a href="#s3" class=""><span>03</span>分工</a>
+      <a href="#s4" class=""><span>04</span>画像</a>
+      <a href="#s5" class=""><span>05</span>PRD</a>
+      <a href="#s6" class=""><span>06</span>设计</a>
+      <a href="#s7" class=""><span>07</span>迭代</a>
+      <a href="#s8" class=""><span>08</span>测试</a>
+      <a href="#s9" class=""><span>09</span>反馈</a>
+      <a href="#s10" class=""><span>10</span>试玩</a>
+      <a href="#s11" class=""><span>11</span>思考</a>
+    </nav>
+    <a id="back" href="../#/work">← 作品</a><div id="prog" style="width: 0%;"></div>
+  </div>
+</header>
+
+<section class="cover" id="top">
+  <div class="wrap">
+    <div class="cv">
+      <div>
+        <span class="kick">02 / Family project · 2026</span>
+        <div class="logo"><b>Wonder</b><i>Words</i></div>
+        <p class="sub">我和 AI 给两个女儿做了款英语 App。<br>她们愿意<em>每天</em>都打开吗？</p>
+        <p class="lead">从一段家庭需求，到能跑在她手机上的 Android 应用——我第一次独立负责产品取舍、界面设计和版本验收。</p>
+
+        <div class="cta">
+          <a class="btn vio" href="#s2">看设计过程 <span class="ar">↓</span></a>
+          <a class="btn ghost" href="#play" data-launch="home">试用网页原型 <span class="ar">↗</span></a>
+        </div>
+
+        <div class="km">
+          <span><b>2</b> 本教材</span>
+          <span><b>20</b> 个教材单元</span>
+          <span><b>V1.9</b> 当前版本</span>
+          <span><b>163</b> 项自动检查</span>
+        </div>
+      </div>
+
+      <div class="art">
+        <span class="tape"></span>
+        <img class="illus" src="illus-cover.webp" alt="兔耳帽的妹妹和爱画画的姐姐共读一本书，书页里冒出柠檬挞和国际象棋">
+        <span class="dust" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✦</i></span>
+              </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">02</span><span class="kick">Product definition</span>
+      <h2>需求不是"做个学英语的 App"，<br>是每天那 10 分钟<br>能不能被真的<span class="mark">用掉</span>。</h2>
+    </div>
+
+    <div class="g2" style="align-items:start">
+      <p class="lead">起点是饭桌上的两句话。妹妹说"我想学会自己读出单词"，姐姐说"老师现在在讲词性，我根本不知道什么是词性"。</p>
+      <p class="lead">同一款 App、同一台手机、同一个妈，但这两句话指向两种产品：一个要"敢开口"，一个要"想明白"。所以我没有先画界面，先写了一句定位。</p>
+    </div>
+
+    <div class="card mt" style="border-left:5px solid var(--violet);background:#fff">
+      <p class="tiny" style="letter-spacing:.14em;color:var(--violet);font-weight:700">产品一句话</p>
+      <h3 style="margin-top:8px;font-size:clamp(18px,2.2vw,24px);line-height:1.5">一款跟着学校教材走、每天 10 / 20 分钟、把游戏当学习载体而不是奖励的英语 App。</h3>
+      <p class="small" style="margin-top:8px">这句话里每个词都是约束：「跟着教材」决定内容来源，「10 / 20 分钟」决定一次能放多少，「游戏不是奖励」决定游戏必须消耗学习成果。</p>
+    </div>
+
+    <div class="rule">四个不能让的约束</div>
+    <div class="g2" style="gap:12px">
+      <div class="card tilt"><h4><span class="num" style="color:var(--violet)">A</span> ／ 教材必须是真的</h4>
+        <p>妹妹用湘少版五上（10 单元），姐姐用人教版七上（3 个预备 + 7 个正式单元）。教材错一页，这个 App 当天就失去意义。</p></div>
+      <div class="card tilt2"><h4><span class="num" style="color:var(--blue)">B</span> ／ 时间是一条硬边界</h4>
+        <p>10 分钟、20 分钟，是她们从作业和休息之间抠出来的。必须要让她们在这段时间里主动学英语——超过这个长度，不是"少学一点"，是"今天不学了"。</p></div>
+      <div class="card tilt2"><h4><span class="num" style="color:var(--teal)">C</span> ／ 一台设备，两个人</h4>
+        <p>她们共用一台手机。进度、星星、主题、音色必须按档案彻底隔离——共用设备不是边界情况，是这个产品的主场景。</p></div>
+      <div class="card tilt"><h4><span class="num" style="color:var(--gd)">D</span> ／ 游戏要能产出学习</h4>
+        <p>游戏不是学完发的贴纸。甜品店的每一份订单、棋盘的每一步马，都必须以"听懂一句英文 / 拼对一个单词"为前提。</p></div>
+    </div>
+
+    <div class="rule">从一句话，到一个能装的 APK</div>
+    <div class="flow c4">
+      <div class="nd"><span class="n">1</span><h4>一段口语需求</h4><p>两个女儿、两套教材、每天十分钟</p></div>
+      <div class="nd"><span class="n">2</span><h4>PRD</h4><p>用户 / 范围 / 验收条件</p></div>
+      <div class="nd"><span class="n">3</span><h4>开发任务书</h4><p>GPT 拆成可执行任务</p></div>
+      <div class="nd"><span class="n">4</span><h4>Web 原型</h4><p>先试规则和手感</p></div>
+    </div>
+    <div class="flow c3" style="margin-top:12px">
+      <div class="nd"><span class="n">5</span><h4>原生实现</h4><p>Codex 写，我验收</p></div>
+      <div class="nd"><span class="n">6</span><h4>模拟器验收</h4><p>升级 / 切档案 / 重启</p></div>
+      <div class="nd"><span class="n">7</span><h4>她们试用</h4><p>真话往往只有一句</p></div>
+    </div>
+
+    <div style="position:relative;margin-top:18px">
+      <p class="small" style="max-width:70ch">这是我真实的路径，不是理想流程。箭头回到的不是需求，而是任务书——范围一旦定了，我只在实现层反复。</p>
+      <span class="stk" style="position:relative;display:inline-block;margin-top:12px">试用反馈 → 回到第 3 步，重写任务书，而不是推翻整个产品</span>
+    </div>
+  </div>
+</section><section class="band" id="s3">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">03</span><span class="kick">How we work</span>
+      <h2>AI 能很快写出一个页面。<br>我得先说清楚，<span style="color:var(--gold)">怎样才算做对</span>。</h2>
+      <p class="sub2">整个项目我只固定了一条规矩：每个环节先有一份文档，AI 才能动手。文档是它唯一能读到的"我的意图"，也是我事后唯一能拿来对账的东西。</p>
+    </div>
+
+    <div class="g4">
+      <div class="card gold">
+        <p class="tiny" style="color:var(--gd);font-weight:700;letter-spacing:.12em">ME · 观察与取舍</p>
+        <h4 style="margin-top:6px">我</h4>
+        <ul style="margin:6px 0 0;padding-left:15px">
+          <li class="small" style="color:var(--ink2)">定四条硬约束，砍掉九个玩法</li>
+          <li class="small" style="color:var(--ink2)">定 token、组件、文案语气</li>
+          <li class="small" style="color:var(--ink2)">写 Task 的验收条件与闸门</li>
+          <li class="small" style="color:var(--ink2)">在真机上找它想不到的问题</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="tiny" style="letter-spacing:.12em">GPT · 拆解</p>
+        <h4 style="margin-top:6px">拆需求</h4>
+        <ul style="margin:6px 0 0;padding-left:15px">
+          <li class="small">把口语描述拆成模块与页面清单</li>
+          <li class="small">给出 PRD 章节骨架</li>
+          <li class="small">把"每天 10 分钟"换算成每屏信息量</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="tiny" style="letter-spacing:.12em">CODEX · 实现</p>
+        <h4 style="margin-top:6px">写代码</h4>
+        <ul style="margin:6px 0 0;padding-left:15px">
+          <li class="small">按 Task 逐条实现，自测并出报告</li>
+          <li class="small">完成后停下，等我看过再继续</li>
+          <li class="small">不在单个 Task 里改架构</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="tiny" style="letter-spacing:.12em">STITCH · 预演</p>
+        <h4 style="margin-top:6px">出草图</h4>
+        <ul style="margin:6px 0 0;padding-left:15px">
+          <li class="small">一次给 3 版，我否掉 2 版</li>
+          <li class="small">只用来对齐风格，不进生产代码</li>
+          <li class="small">省下我在画板上试错的时间</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule">它也三次非常自信地判断错了</div>
+    <div class="g3">
+      <div class="card" style="border-left:3px solid var(--gold)">
+        <h4 style="font-size:14px;color:#fff">① 用一套数字套两个端</h4>
+        <p style="font-size:12.6px">报告写"10 / 12 项通过"，可原生端只有 5 / 6 项。它把网页的口径搬了过来——数字漂亮，对着两个不同的验收清单。</p>
+        <p style="font-size:12.2px;margin-top:6px;color:var(--gold)">我的处理：每个端自带清单编号。</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--gold)">
+        <h4 style="font-size:14px;color:#fff">② 以为缺资料就要全拍一遍</h4>
+        <p style="font-size:12.6px">它建议我把两本教材每页都拍照。实际只要目录 + 单元词表——696 条是按单元整理的，不是扫描出来的。</p>
+        <p style="font-size:12.2px;margin-top:6px;color:var(--gold)">我的处理：先定义"最小充分资料"。</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--gold)">
+        <h4 style="font-size:14px;color:#fff">③"让首页更丰富"＝加东西</h4>
+        <p style="font-size:12.6px">我说首页太空，它加模块；结果妹妹的店只剩一个托盘和一条围裙——元素多了，世界更空了。</p>
+        <p style="font-size:12.2px;margin-top:6px;color:var(--gold)">我的处理：把"丰富"翻译成"有身份"。</p>
+      </div>
+    </div>
+  <div class="handoff"><div><b>一次真实的任务交接</b><br>合并首页入口前，我请 Codex 列出每个按钮通往哪里、进度存在哪里。验收时，从两个入口学完同一组词，只能领一次星星。</div><button data-launch="film">▶　看改版复盘</button></div></div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">04</span><span class="kick">Two users, one product</span>
+      <h2>她们的差别不在年龄，<br>在"想<span class="mark">控制</span>什么"。</h2>
+    </div>
+
+    <p class="lead" style="max-width:64ch">如果我把她们合并成一个"小学生用户"，这个产品会立刻变得平庸——两个人的动机根本不是一回事：一个想<b>经营</b>，一个想<b>解题</b>。</p>
+
+    <div class="persona mt">
+      <article class="pc">
+        <div class="ph">
+          <img src="scene-shop.webp" alt="妹妹在柠檬甜品店端出蛋挞">
+          <span class="tag">10 分钟 / 天</span>
+        </div>
+        <div class="body">
+          <div class="nm"><span>妹妹</span>五年级</div>
+          <p class="mt2">湘少版五上 · 喜欢紫色 · 想自己决定家具怎么摆</p>
+          <p class="small" style="margin-top:8px">她在《奶酪单词》里最常待的是"家园"，不是"背单词"。打开后先点装饰，再点学习——对她来说，学习是门票，经营才是目的。</p>
+          <div class="q">"我想自己摆，摆得好看一点。"</div>
+        </div>
+      </article>
+
+      <article class="pc b">
+        <div class="ph">
+          <img src="scene-manga.webp" alt="姐姐在窗边画漫画">
+          <span class="tag">20 分钟 / 天</span>
+        </div>
+        <div class="body">
+          <div class="nm"><span>姐姐</span>七年级</div>
+          <p class="mt2">人教版七上 · 喜欢浅蓝 · 画漫画、下国际象棋</p>
+          <p class="small" style="margin-top:8px">她愿意把时间花在"难"上，不愿花在"多"上。答错时不要安慰，要解析；夸张的奖励音效反而让她觉得幼稚。</p>
+          <div class="q">"这个词为什么在这里是名词？"</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="rule">一条主线，两个分支</div>
+    <div class="flow c4">
+      <div class="nd"><span class="n">1</span><h4>选档案</h4><p>同一台设备，两份进度</p></div>
+      <div class="nd"><span class="n">2</span><h4>选单元</h4><p>对齐手里那本教材</p></div>
+      <div class="nd"><span class="n">3</span><h4>词卡</h4><p>图 / 音 / 释义 / 例句</p></div>
+      <div class="nd"><span class="n">4</span><h4>练习</h4><p>当场反馈，不抢节奏</p></div>
+    </div>
+    <div class="g2" style="margin-top:12px;gap:12px">
+      <div class="card soft" style="border-radius:14px;padding:13px 15px">
+        <p class="tiny" style="color:var(--vd);font-weight:700">妹妹的分支</p>
+        <p class="small" style="margin-top:4px">词卡 → 自然拼读 → 随堂小测 → <b>星星变成店里的装饰</b></p>
+      </div>
+      <div class="card" style="border-radius:14px;padding:13px 15px;background:var(--bl);border-color:rgba(39,118,216,.2)">
+        <p class="tiny" style="color:var(--bd);font-weight:700">姐姐的分支</p>
+        <p class="small" style="margin-top:4px">漫画词卡 → 词性辨析 → 当日语法 → <b>星星变成棋盘上的步数</b></p>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:10px">同一条主线上，只有"拿到星星之后去哪儿"分叉——这是两套动机在结构上的最小差异，也是我唯一的差异化成本。</p>
+  <button data-launch="switch">试试切换档案　⇄</button></div>
+</section><section class="sec" id="s5" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">05</span><span class="kick">Product requirement · PRD</span>
+      <h2>第一版想做两个世界，<br>第二版只留下一条能走完的<span class="mark">路</span>。</h2>
+    </div>
+
+    <div class="g2" style="align-items:start">
+      <p class="lead"><b>第一版 12 章、706 段</b>：魔法宠物家园、智慧冒险学院、宠物养成、自研小游戏、AI 生成题目、拍照解题。开发到一半我发现，它做的游戏还不如现成的，它生成的题目离教材很远——范围越写越大，孩子每天那 10 分钟却没变。</p>
+      <p class="lead"><b>第二版收回到三件事</b>：教材同步、练习同步、游戏只集成开源的。PRD 也从"想做多少"，改成了"哪 14 项必须完成、哪 8 项明确不做"。</p>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:10px;padding-right:10px">
+      <span class="stk v" style="position:relative;transform:rotate(-1.6deg);font-size:17px">范围不是我加了什么，是我敢删掉什么 ↴</span>
+    </div>
+
+    <div class="g2 mt" style="gap:12px">
+      <div class="card" style="background:#EFEDF3;border-color:rgba(35,26,63,.08);box-shadow:none">
+        <p class="tiny" style="letter-spacing:.14em">PRD 1.0 ｜ 想做</p>
+        <h4 style="margin-top:4px;color:#6C6486;font-size:19px">12 章 · 706 段</h4>
+        <p class="tiny" style="margin-top:2px">9 个玩法 · 2 套世界 · 游戏与题目全自研</p>
+      </div>
+      <div class="card" style="border-color:var(--violet);box-shadow:0 5px 0 rgba(116,74,234,.18)">
+        <p class="tiny" style="letter-spacing:.14em;color:var(--violet)">PRD 2.0 ｜ 做完</p>
+        <h4 style="margin-top:4px;font-size:19px">14 项必须完成</h4>
+        <p class="tiny" style="margin-top:2px">8 项明确不做 · 4 项待核实 · 12 条验收</p>
+      </div>
+    </div>
+
+    <div class="tblwrap mt" style="background:#fff;border:1.5px solid var(--line);box-shadow:0 5px 0 rgba(35,26,63,.05)">
+      <table class="tbl">
+        <thead><tr><th style="width:13%">维度</th><th style="width:31%">PRD 1.0 的范围</th><th style="width:9%">判断</th><th>PRD 2.0 的范围</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>游戏</b></td>
+            <td>自研 5 款：跑酷、解谜、收集、宠物互动、竞技，美术玩法从零做</td>
+            <td><span class="chip cut">砍</span></td>
+            <td>集成开源小游戏，我只做入口、激励与学习数据的打通</td>
+          </tr>
+          <tr>
+            <td><b>题目</b></td>
+            <td>AI 实时生成 + 拍照识别，"想练什么就生成什么"</td>
+            <td><span class="chip chg">改</span></td>
+            <td>教材同步的固定题库：696 条词条、282 道语法题。AI 只在<b>生产阶段</b>用</td>
+          </tr>
+          <tr>
+            <td><b>内容范围</b></td>
+            <td>两个世界、多个年级，想到哪儿补到哪儿</td>
+            <td><span class="chip keep">收</span></td>
+            <td>只做两个孩子当下的两本教材：20 个单元</td>
+          </tr>
+          <tr>
+            <td><b>世界结构</b></td>
+            <td>魔法宠物家园 + 智慧冒险学院：两套地图、角色、成长线</td>
+            <td><span class="chip keep">收</span></td>
+            <td>一套产品两个主题，切换只换 6 个颜色变量</td>
+          </tr>
+          <tr>
+            <td><b>社交与商店</b></td>
+            <td>排行榜、商店、收集、成就墙，按"一个完整游戏"来设计</td>
+            <td><span class="chip cut">砍</span></td>
+            <td>全部去掉。只留星星与装饰，单机、不比较——妹妹会因为排名放弃</td>
+          </tr>
+          <tr>
+            <td><b>交付标准</b></td>
+            <td>功能清单式：列完算写完，做完算通过</td>
+            <td><span class="chip chg">改</span></td>
+            <td>12 条能被指认的验收 + 8 项不做 + 4 项待核实。指不出来的不算完成</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small" style="margin-top:12px;max-width:82ch">这三个判断都不是写文档时想到的，是开发到一半、看到真实反应之后才改的：游戏做出来不如现成的、生成的题目孩子做不了、首页越加越像作业。<b>产品边界是被开发过程打回来的，不是坐在桌前想清楚的。</b></p>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">06</span><span class="kick">Interaction + visual · Design.md</span>
+      <h2>我把"好看"写成了一份<br>AI 能执行的 <span class="mark">Design.md</span>。</h2>
+    </div>
+
+    <div class="g2" style="align-items:start">
+      <div>
+        <p class="lead">我把设计决策写成可执行的规则：色值、字号、圆角、状态、文案语气、什么不许做。</p>
+        <p class="lead" style="margin-top:10px">Design.md 就是设计系统的文本版。有了它，AI 的初稿从"要改三轮"变成"改一轮"——也再不会有人（包括 AI）随手给我一个新的紫色。</p>
+        <p class="hand" style="margin-top:14px;color:var(--vd)">↑ 这份文档现在是 1.4 版，随 App 一起长大</p>
+      </div>
+      <div class="card" style="background:#fff;padding-left:34px;position:relative">
+        <span style="position:absolute;left:20px;top:0;bottom:0;width:1px;background:rgba(116,74,234,.2)"></span>
+        <div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:8px">
+          <h4 style="font-size:14.5px">WonderWords · Design.md</h4>
+          <span class="tiny" style="letter-spacing:.14em;color:var(--violet)">V1.4</span>
+        </div>
+        <div class="g3 doclist" style="gap:4px 12px;margin-top:10px;font-size:12px;color:var(--ink2);line-height:1.9">
+          <span>00 一句话原则</span><span>01 色彩（双主题）</span><span>02 字体与字号</span>
+          <span>03 间距与圆角</span><span>04 组件规范</span><span>05 状态</span>
+          <span>06 动效</span><span>07 文案规则</span><span>08 无障碍</span>
+          <span>09 给 AI 的交付规则</span><span>10 已知偏差</span><span></span>
+        </div>
+        <p class="tiny" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px">规则 0：一个屏幕一个主动作；游戏区和学习区必须长得不一样。</p>
+      </div>
+    </div>
+
+    <div class="rule">色彩 token：两套主题，六个变量</div>
+    <div class="tokgrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+      <div class="card" style="padding:0;overflow:hidden;border-radius:12px"><div style="height:44px;background:#744AEA"></div><p class="tiny" style="padding:5px 8px 7px"><b>#744AEA</b><br>主按钮 / 进度</p></div>
+      <div class="card" style="padding:0;overflow:hidden;border-radius:12px"><div style="height:44px;background:#522FC5"></div><p class="tiny" style="padding:5px 8px 7px"><b>#522FC5</b><br>按下 / 硬投影</p></div>
+      <div class="card" style="padding:0;overflow:hidden;border-radius:12px"><div style="height:44px;background:#EEE7FF"></div><p class="tiny" style="padding:5px 8px 7px"><b>#EEE7FF</b><br>卡片 / 未选</p></div>
+      <div class="card" style="padding:0;overflow:hidden;border-radius:12px"><div style="height:44px;background:#DCF5FF"></div><p class="tiny" style="padding:5px 8px 7px"><b>#DCF5FF</b><br>蓝色浅底</p></div>
+      <div class="card" style="padding:0;overflow:hidden;border-radius:12px"><div style="height:44px;background:#2776D8"></div><p class="tiny" style="padding:5px 8px 7px"><b>#2776D8</b><br>姐姐主题</p></div>
+      <div class="card" style="padding:0;overflow:hidden;border-radius:12px"><div style="height:44px;background:#FFC83F"></div><p class="tiny" style="padding:5px 8px 7px"><b>#FFC83F</b><br>只用于"获得"</p></div>
+    </div>
+    <p class="tiny" style="margin-top:8px">另有三色：<b>#14846D</b> 答对 / 完成、<b>#71331E</b> 答错（不用红，红色会让她觉得被批评）、<b>#E39818</b> 星星描边。</p>
+
+    <div class="rule">组件：三分之二的界面由这三个拼出来</div>
+    <div class="g3">
+      <figure><div class="shot"><img src="card-tall.webp" data-zoom="" alt="词卡组件"></div>
+        <figcaption>WordCard ｜ 图 4:3 · 单词 30 · 音标 14 · 例句 16</figcaption></figure>
+      <figure><div class="shot"><img src="quiz-new.webp" data-zoom="" alt="选项与反馈态"></div>
+        <figcaption>Choice ｜ 选中 2px 描边；对错用绿与暖棕</figcaption></figure>
+      <figure><div class="shot"><img src="toc.webp" data-zoom="" alt="课程目录任务行"></div>
+        <figcaption>TaskRow ｜ 图标 40 · 高 64 · 右侧箭头</figcaption></figure>
+    </div>
+
+    <div class="rule">最后四条，是写给 AI 的</div>
+    <div class="g4" style="gap:10px">
+      <div class="card soft" style="padding:12px 14px"><h4 style="font-size:13.5px">① 引用，不发明</h4><p class="tiny">颜色字号圆角必须引 token，不出现裸值。</p></div>
+      <div class="card soft" style="padding:12px 14px"><h4 style="font-size:13.5px">② 先变体，再组件</h4><p class="tiny">不为一次性需求改结构。</p></div>
+      <div class="card soft" style="padding:12px 14px"><h4 style="font-size:13.5px">③ 复用三件套</h4><p class="tiny">新页面必须复用 TaskRow / GameCard / WordCard。</p></div>
+      <div class="card soft" style="padding:12px 14px"><h4 style="font-size:13.5px">④ 交付说清三件事</h4><p class="tiny">截图 · 变更点 · 未完成项，缺一退回。</p></div>
+    </div>
+  </div>
+</section><section class="band blue" id="s7">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">07</span><span class="kick">Design in progress</span>
+      <h2>第一次能跑，不等于能用。<br>三次改版，改的都是"<span style="color:#FFC83F">顺手</span>"。</h2>
+      <p class="sub2">没有人给我提设计需求。我是每天坐在孩子旁边看她们卡在哪儿，回来改界面——所以这一章的证据全是"改前 / 改后"同一台手机上的截图。</p>
+    </div>
+
+    <div class="g2" style="align-items:start;gap:clamp(14px,2.4vw,30px)">
+      <div>
+        <div class="pair">
+          <figure><p class="tiny" style="margin-bottom:6px;color:rgba(255,255,255,.55)">改前 · V1.3</p>
+            <div class="shot"><img src="card-tall-old.webp" data-zoom="" alt="V1.3 纯文字词卡"></div></figure>
+          <figure><p class="tiny" style="margin-bottom:6px;color:#FFC83F">改后 · V1.8</p>
+            <div class="shot"><img src="card-tall.webp" data-zoom="" alt="V1.8 图解词卡"></div></figure>
+        </div>
+        <h4 style="margin-top:14px">① 词卡：从"能读"到"看得懂"</h4>
+        <p class="small" style="margin-top:6px">妹妹卡在 <b>tall</b> 上，不是不认识词，是不知道"高"到什么程度。加一张身高对比图，她一秒就笑了。文字没变，理解了。</p>
+      </div>
+
+      <div>
+        <div class="pair">
+          <figure><p class="tiny" style="margin-bottom:6px;color:rgba(255,255,255,.55)">改前 · V1.1</p>
+            <div class="shot"><img src="quiz-old.webp" data-zoom="" alt="V1.1 手动下一题"></div></figure>
+          <figure><p class="tiny" style="margin-bottom:6px;color:#FFC83F">改后 · V1.7</p>
+            <div class="shot"><img src="quiz-new.webp" data-zoom="" alt="V1.7 题号与暂停"></div></figure>
+        </div>
+        <h4 style="margin-top:14px">② 练习：七道题之间，少点六次"下一题"</h4>
+        <p class="small" style="margin-top:6px">原来每题都要点一下才继续。改成答对后等 0.95 秒，答错后留 3.6 秒看解析，同时补上题号和暂停——<b>自动是为了顺手，暂停是为了她敢中断。</b></p><button data-launch="quiz">试一次自动切题　→</button>
+      </div>
+    </div>
+
+    <div class="rule">③ 首页减负：从一排任务到一个起点</div>
+    <div class="g2" style="gap:clamp(16px,3vw,40px);align-items:center">
+      <div class="cmp" id="cmp" style="--x: 45.591328938802086%;">
+        <img class="base" src="home-teen-old.webp" alt="姐姐首页 V1.7">
+        <img class="top" src="home-teen.webp" alt="姐姐首页 V1.8" style="clip-path: inset(0px 0px 0px 45.5913%);">
+        <span class="lab l">V1.7</span><span class="lab r">V1.8</span>
+      </div>
+      <div>
+        <p class="lead">旧版把妹妹的 5 项任务、姐姐的 6 项任务分别列在首页。“开始学习”和“单词卡片”还可能打开同一组词卡。新版给每人一条三步计划，游戏有了独立入口。</p>
+        <p class="lead" style="margin-top:10px">我想验证的是，孩子打开首页后，<b>能不能自己找到上次停下的位置？</b>下一轮试用，我会先观察她的第一次点击。</p>
+        <p class="hand" style="margin-top:14px;color:#FFC83F">拖动中间的分割线，左右是同一台手机的两个版本</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s8">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">08</span><span class="kick">Testing · evidence</span>
+      <h2>一个人，也得有一条<br>能重复的<span class="mark">测试线</span>。</h2>
+    </div>
+
+    <p class="lead" style="max-width:66ch">没有测试同学，所以我把"验收"写成三条固定路径，每条都能重跑。跑不过就不发版——这条规矩在整个项目里没有破过。</p>
+
+    <div class="g3 mt">
+      <div class="card"><p class="tiny" style="letter-spacing:.14em;color:var(--violet)">PATH 01 · 自动检查</p>
+        <h4 style="margin-top:6px"><span class="num" style="font-size:26px">163</span> 项结构检查</h4>
+        <p class="small" style="margin-top:6px">用脚本扫代码与资源：路由是否存在、单元数与资料是否一致、颜色是否都来自 token、文案是否有未替换的占位符。</p>
+        <p class="tiny" style="margin-top:8px;color:var(--teal);font-weight:700">163 通过 · Lint 0 error（保留 1 条已知警告）</p></div>
+      <div class="card"><p class="tiny" style="letter-spacing:.14em;color:var(--blue)">PATH 02 · 用例</p>
+        <h4 style="margin-top:6px"><span class="num" style="font-size:26px">13</span> 组功能用例</h4>
+        <p class="small" style="margin-top:6px">每组写清"正确行为"，而不是"点一下没报错"。例：切档案后星星数量必须不变；交卷后答题卡能回看每一题。</p>
+        <p class="tiny" style="margin-top:8px;color:var(--teal);font-weight:700">13 / 13 通过，其中 2 组在修复后才通过</p></div>
+      <div class="card"><p class="tiny" style="letter-spacing:.14em;color:var(--gd)">PATH 03 · 布局</p>
+        <h4 style="margin-top:6px"><span class="num" style="font-size:26px">5</span> 种屏幕</h4>
+        <p class="small" style="margin-top:6px">320 窄屏、390 主流、横屏、系统放大字号、平板。每种都看三处：按钮是否可点、文字是否截断、底部是否被安全区压住。</p>
+        <p class="tiny" style="margin-top:8px;color:var(--teal);font-weight:700">5 / 5 通过</p></div>
+    </div>
+
+    <div class="rule">发版前必跑的三次回归</div>
+    <div class="tblwrap" style="background:#fff;border:1.5px solid var(--line)">
+      <table class="tbl">
+        <thead><tr><th style="width:22%">回归项</th><th>为什么它必须每次都重跑</th><th style="width:14%">结果</th></tr></thead>
+        <tbody>
+          <tr><td><b>退出再进，题目与选项能还原</b></td><td>选项顺序会被重新洗牌，答对的选项跑到别处，看着像答案错了——一个 bug 会让整套题失去可信度</td><td><span class="chip keep">通过</span></td></tr>
+          <tr><td><b>切换档案后进度不串</b></td><td>共用一台设备，任何一次共享字段都会伤到另一个孩子三周的积累</td><td><span class="chip keep">通过</span></td></tr>
+          <tr><td><b>覆盖安装不丢进度</b></td><td>模拟器全新安装永远发现不了数据库迁移问题，只有真机覆盖装会</td><td><span class="chip chg">修复后通过</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g3 mt shotrow" style="gap:8px">
+      <figure><div class="shot"><img src="narrow-young.webp" data-zoom="" alt="320 宽妹妹界面"></div><figcaption>320 窄屏 · 妹妹</figcaption></figure>
+      <figure><div class="shot"><img src="zoom-text.webp" data-zoom="" alt="系统放大字号"></div><figcaption>系统放大字号 · 卡片不截断</figcaption></figure>
+      <figure><div class="shot"><img src="restart.webp" data-zoom="" alt="重启后回到原处"></div><figcaption>重启后 · 回到原处</figcaption></figure>
+    </div>
+
+    <div class="card mt" style="background:var(--gl);border-color:rgba(227,152,24,.35)">
+      <p class="small"><b>没做完的部分我也写在这里：</b>TalkBack 完整审计与实体设备人工走查尚未完成。无障碍我做了对比度、字号缩放和触控区，但读屏的完整链路还没走通——这是我下一个版本的第一件事，不是"以后再说"。</p>
+    </div>
+  <div class="handoff"><div><b>她翻完词卡，接下来会点哪里？</b><br>这段实拍保留了翻卡、停留和进入练习的过程。回看时，我关注她在哪一步停下来找按钮。</div><button data-launch="field">▶　看试用实拍 · 16 秒</button></div></div>
+</section>
+
+<section class="sec" id="s9" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">09</span><span class="kick">Feedback from the two users</span>
+      <h2>用户反馈，是一句<br>只有十个字的<span class="mark">差评</span>。</h2>
+    </div>
+
+    <div class="kq" style="max-width:620px">"要把首页的兔子拟人化。"<i>—— 妹妹，试用后的反馈</i></div>
+
+    <div class="g2 mt" style="gap:clamp(12px,2vw,22px);align-items:start">
+      <figure>
+        <div class="shot" style="background:#E9E7EE"><img src="rabbit-plane.webp" data-zoom="" alt="早期飞行兔插画" class="fx"></div>
+        <figcaption>改前 · 飞行兔：云朵、螺旋桨、童话小屋<br><span style="color:var(--warn)">我原先把"低年级 = 紫色 = 童话飞行"绑在了一起</span></figcaption>
+      </figure>
+      <figure style="position:relative">
+        <div class="shot"><img src="rabbit-shop.webp" data-zoom="" alt="兔子店长插画" class="fx"></div>
+        <figcaption>改后 · 甜品店店长：围裙、托盘、柠檬挞<br><span style="color:var(--teal)">保留她喜欢的紫色，让首页和游戏是同一个角色</span></figcaption>
+        <span class="stk" style="right:6px;top:-12px;transform:rotate(3deg)">第 101 只</span>
+      </figure>
+    </div>
+
+    <p class="lead" style="margin-top:16px;max-width:76ch">她接着说：她更喜欢姐姐的漫画风格，也不喜欢云朵和蓝天。这句话推翻了我的一个假设——<b>我以为"可爱"是低龄的通用语言，其实她要的是"这像我"。</b>于是兔子从"会飞的吉祥物"变成"店里的人"：它有了工作、有了柜台、有了要说的话。</p>
+
+    <div class="g3 mt" style="gap:10px">
+      <div class="card" style="background:#fff"><p class="hand" style="font-size:17px;color:var(--ink)">"我不喜欢这个云。"</p><p class="tiny" style="margin-top:6px">妹妹 · 关于配色</p></div>
+      <div class="card" style="background:#fff"><p class="hand" style="font-size:17px;color:var(--ink)">"这个我早就会了，能不能跳过。"</p><p class="tiny" style="margin-top:6px">姐姐 · 关于难度分层</p></div>
+      <div class="card" style="background:#fff"><p class="hand" style="font-size:17px;color:var(--ink)">"为什么它要在天上飞？"</p><p class="tiny" style="margin-top:6px">妹妹 · 关于角色的合理性</p></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">孩子的反馈从不给方案，只给感受。把感受翻译成设计决定，是我的活——这也是我坚持"我自己在场听"的原因，转述一次就丢一半。</p>
+  </div>
+</section>
+
+<section class="sec" id="s10">
+  <div class="wrap">
+    <div class="trybox">
+      <div class="trygrid">
+        <div>
+          <span class="kick" style="color:#FFE9A8">Try it · V1.9</span>
+          <h2 style="margin-top:10px">别只看截图，<br>现在就能玩。</h2>
+          <p class="lead" style="margin-top:10px">这是跑在浏览器里的 V1.9 体验版：选教材、翻词卡、做练习、去开店、走棋局都可以点。右上角切换档案，分别看看妹妹和姐姐的世界。</p>
+          <ul class="steps">
+            <li>点下面按钮，建议在手机上打开，或把窗口拉窄</li>
+            <li>看到"档案"就切换——两套进度、两套配色</li>
+            <li>去"柠檬甜品店"下一单：每份订单都要先听懂一句英文</li>
+          </ul>
+          <div class="cta" style="margin-top:20px">
+            <a class="btn" href="#play" data-launch="home" style="background:#FFC83F;border-color:#E39818;color:#3A2612;box-shadow:0 5px 0 #E39818">打开体验版 <span class="ar">↗</span></a>
+          </div>
+          <p class="tiny" style="margin-top:12px;color:rgba(255,255,255,.72)">真机版本是 Android 原生（Kotlin + Compose + Room）。这里是同一套规则与文案的 Web 复刻，只为方便面试官在两分钟内看到交互。</p>
+        </div>
+        <div class="ph3">
+          <img src="home-teen-v19.webp" alt="姐姐首页 V1.9">
+          <img src="course-v19.webp" alt="V1.9 课程页">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s11">
+  <div class="wrap">
+    <div class="hd">
+      <span class="no">11</span><span class="kick">What I learned</span>
+      <h2>AI 很快。<br>但快不是<span style="color:var(--gold)">方向</span>。</h2>
+    </div>
+
+    <div class="g2" style="align-items:start;gap:clamp(16px,3vw,40px)">
+      <div style="display:grid;gap:clamp(14px,2.2vw,22px)">
+        <div class="mv" style="border-top:none;padding-top:0;grid-template-columns:1fr;gap:4px">
+          <p class="mk">01 · 强 大</p>
+          <h3>它把我从"实现"里解放出来，我第一次把时间几乎全花在判断上。</h3>
+          <p>从最初的词卡到 V1.9，696 条内容、298 个关卡、163 项检查——换作以前，这些工作量足够让我在画完界面之后就停手。这次我做完了整个产品。</p>
+        </div>
+        <div class="mv" style="grid-template-columns:1fr;gap:4px">
+          <p class="mk">02 · 焦 虑</p>
+          <h3>当"实现"变便宜，我最值钱的那部分忽然被标价了。</h3>
+          <p>有一周我一直在想：如果 AI 能照着 Design.md 生成界面，我的十年经验还剩什么？「像素级还原」这种能力是不是正在贬值。</p>
+        </div>
+      </div>
+      <div style="display:grid;gap:clamp(14px,2.2vw,22px)">
+        <div class="mv" style="grid-template-columns:1fr;gap:4px">
+          <p class="mk">03 · 人</p>
+          <h3>我的价值不在画得快，在于决定不做什么，以及判断什么算对了。</h3>
+          <p>删掉世界观、砍掉九个玩法、把 AI 讲题推到 1.1、把"更丰富"翻译成"有身份"——这些决定没有一个能由模型替我做，因为它们全都关于取舍和后果。</p>
+          <p>设计师的工作正在从"产出物"变成"约束与验收标准"。文档不是流程的副产品，它就是这个时代的设计交付物。</p>
+        </div>
+        <div class="mv" style="grid-template-columns:1fr;gap:4px">
+          <p class="mk">04 · 体 验</p>
+          <h3>技术让"能做"变简单，体验让"愿意用"依旧很难。</h3>
+          <p>0.95 秒的自动切题在演示里是流畅，在孩子手里是"我没看清"。13 MB 的页面在我的电脑上是瞬间，在面试官手机上是等待。<b>所以到最后，我还是得坐到她旁边，看她点。</b></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign"><p class="pull" style="margin-top:clamp(24px,3.4vw,40px)">“AI 能生成一百只兔子，<br>只有我知道第 <em>101</em> 只该系上围裙。”</p><img src="portrait.webp" alt="抱着笔记本电脑的 Serena"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="fl">
+      <img src="logo.webp" alt="WonderWords">
+      <span>WonderWords ｜ 2026 · 一个人 + AI 的完整交付</span>
+    </div>
+    <div>Serena Sha · 产品定义 / UX·UI / 验收</div>
+    <a href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<dialog id="light"><div id="lbody"></div><div class="close"><button type="button">关闭</button></div></dialog>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('#nlinks a'), secs=[];
+  links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)secs.push({a:a,t:t});});
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var y=window.scrollY+120, cur=null;
+    secs.forEach(function(o){ if(o.t.offsetTop<=y) cur=o; });
+    links.forEach(function(a){a.classList.remove('on');});
+    if(cur) cur.a.classList.add('on');
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // comparison slider
+  var cmp=document.getElementById('cmp');
+  if(cmp){
+    var top=cmp.querySelector('.top'), down=false;
+    function set(x){
+      var r=cmp.getBoundingClientRect();
+      var p=Math.min(100,Math.max(0,(x-r.left)/r.width*100));
+      top.style.clipPath='inset(0 0 0 '+p+'%)';
+      cmp.style.setProperty('--x',p+'%');
+    }
+    set(cmp.getBoundingClientRect().left+cmp.getBoundingClientRect().width*0.42);
+    cmp.addEventListener('pointerdown',function(e){down=true;cmp.setPointerCapture&&cmp.setPointerCapture(e.pointerId);set(e.clientX);});
+    cmp.addEventListener('pointermove',function(e){if(down)set(e.clientX);});
+    window.addEventListener('pointerup',function(){down=false;});
+  }
+
+  // lightbox
+  var dlg=document.getElementById('light');
+  if(dlg && dlg.showModal){
+    var body=document.getElementById('lbody');
+    document.addEventListener('click',function(e){
+      var img=e.target.closest?e.target.closest('img[data-zoom]'):null;
+      if(!img) return;
+      body.innerHTML='';
+      var b=document.createElement('img');
+      b.src=img.currentSrc||img.src; b.alt=img.alt||'';
+      body.appendChild(b);
+      dlg.showModal();
+    });
+    dlg.addEventListener('click',function(e){ dlg.close(); });
+  }
+})();
+;(()=>{
+const yellow='#ffd353',blue='#83d7ff',vio='#ae94ff',ink='#33255e'
+const path=(d,c='none',a='')=>'<path '+a+' d="'+d+'" fill="'+c+'"/>',circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const star=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><g class="twinkle">'+path('M0 -18Q3 -3 15 0Q3 3 0 18Q-3 3 -15 0Q-3 -3 0 -18Z',yellow)+'</g></g>'
+const bunny='<g class="peek">'+path('M109 126Q70 120 84 80Q87 71 103 63C71 2 121 -6 132 59L147 58C148 -8 203 -1 172 65C210 83 202 125 165 129Z','#fff')+path('M110 36L118 51M170 31L164 49','none','stroke="#ffafbb" stroke-width="8"')+'<g class="blink">'+circle(119,90,3,ink)+circle(160,90,3,ink)+'</g>'+path('M133 98Q136 105 140 98Q144 105 147 98M138 96h4')+circle(102,99,6,'#ffbdc6')+circle(176,99,6,'#ffbdc6')+'</g>'
+const phone=(x,y,r,c,body)=>'<g transform="translate('+x+' '+y+') rotate('+r+' 33 55)"><rect width="66" height="111" rx="11" fill="'+c+'"/>'+path('M24 7h18M25 104h16')+body+'</g>'
+const wire=path('M9 17H56V48H9ZM10 47L54 17M10 17L54 47M10 60H54M10 70H42M10 80H54M10 90H35')
+const ui=path('M8 16H58V51H8Z',vio)+star(33,34,.72)+path('M11 62H54M11 71H39M9 81H57V94H9Z',yellow)
+const arrow=path('M93 80Q131 49 169 79M158 77L170 80L166 67','none','class="trace" stroke="currentColor"')
+const pencil='<g class="pen">'+path('M85 135L184 36L202 54L103 151L77 160Z',yellow)+path('M78 159L86 136L103 151Z','#fff')+path('M178 42L196 60L211 45Q215 40 209 34L202 28Q197 24 192 28Z','#ff94b4')+path('M94 142L182 54M81 151L87 157')+'</g>'
+const pad=path('M35 51L199 26L223 126L52 151Z','#fff')+path('M57 72L144 58M60 85L120 75M64 105L94 101M68 118L111 111','none','stroke="#9285cb"')
+const scene={
+s2:circle(129,87,63,vio)+circle(129,87,52,'white')+path('M113 23V9H145V23Z M77 40L64 31L77 17L91 30Z',yellow)+path('M129 42V49M85 87H92M129 124V131M166 87H173M129 61V87L149 98')+path('M129 87V45','none','class="tick" stroke="#7962e4" stroke-width="4"')+circle(129,87,5,yellow),
+s3:pad+path('M135 56Q138 42 154 44L214 47Q230 49 228 66L225 91Q223 106 205 103L180 102L157 115L159 101Q130 102 132 85Z',blue)+path('M179 44V30')+circle(179,26,6,yellow)+path('M155 69V78M201 69V78M171 80Q179 89 187 80','none','stroke-width="5"')+pencil,
+s4:bunny+path('M51 105Q98 98 137 120Q168 95 217 100L216 147Q175 141 137 159Q111 141 53 148Z',vio)+path('M137 120V159M137 120Q168 95 217 100L216 147Q175 141 137 159Z',blue)+star(92,126,.77)+path('M168 119H197M168 128H188'),
+s5:phone(23,25,-9,'white',wire)+arrow+phone(182,26,7,'white',ui),
+s6:pad+circle(78,120,18,vio)+circle(108,115,18,blue)+circle(138,110,18,yellow)+pencil,
+s7:phone(57,29,-12,'white',wire)+phone(129,25,10,'white',ui)+star(211,55,1),
+s8:phone(72,29,-12,'white',wire)+path('M170 102L218 143Q222 153 209 157L162 116Z',vio)+circle(151,80,46,blue)+circle(151,80,36,'white')+path('M132 80L145 93L169 66','none','class="trace" stroke="#6747d4" stroke-width="7"'),
+s9:bunny+path('M74 120Q132 110 199 120L189 148Q137 158 84 148Z',yellow)+path('M79 121Q85 94 105 111Q126 84 146 108Q172 92 191 119Z','#fff6d1')+circle(147,107,10,'#ff8b91'),
+s11:bunny+path('M60 117Q139 103 218 118L215 152Q125 145 57 156Z',yellow)+'<text x="138" y="141" text-anchor="middle" fill="'+ink+'" stroke="none" font-size="23" font-weight="900">Nº 101</text>'
+}
+for(let [id,d] of Object.entries(scene)){
+const hd=document.querySelector('#'+id+' .hd')
+hd.insertAdjacentHTML('beforeend','<svg class="sketch" viewBox="0 0 270 180" aria-hidden="true" fill="none" stroke="'+ink+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M31 127Q-4 36 116 29T234 127Q168 187 31 127" fill="currentColor" opacity=".08" stroke="none"/>'+path('M13 131Q-6 85 39 73T75 112T13 114Q-1 148 100 155T254 132','none','class="trace" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6"')+d+star(37,51,.9)+star(228,83,.54)+star(216,23,.8)+'</svg>')
+}
+const obs=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.08})
+document.querySelectorAll('.hd,.flow,.persona,.pair,.trybox,.pull,#s9 figure,.ph3').forEach(t=>obs.observe(t))
+const cmp=document.querySelector('#cmp')
+cmp.tabIndex=0;cmp.role='slider';cmp.setAttribute('aria-label','拖动比较首页改版前后')
+function split(n){n=Math.min(98,Math.max(2,n));cmp.style.setProperty('--x',n+'%');cmp.querySelector('.top').style.clipPath='inset(0 0 0 '+n+'%)';cmp.setAttribute('aria-valuenow',Math.round(n))}
+split(42)
+cmp.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();split(+cmp.getAttribute('aria-valuenow')+(e.key==='ArrowRight'?5:-5))}}
+cmp.addEventListener('pointerup',()=>cmp.setAttribute('aria-valuenow',Math.round(parseFloat(cmp.style.getPropertyValue('--x')))))
+document.querySelector('#back').onclick=e=>{if(parent!==window){e.preventDefault();parent.postMessage('ww-work',location.origin)}}
+})()
+</script><dialog id="play" aria-labelledby="playTitle"><header><strong id="playTitle"></strong><button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></header></dialog>
+<script>
+(()=>{
+const box=document.querySelector('#play'),titles={home:'WonderWords · 网页体验版',switch:'切换档案 · 选一位学习者',quiz:'随堂小测 · 点选答案后自动切题',film:'改版复盘 · 原型复演',field:'用户试用 · 实拍节选（静音）'};
+box.onclose=()=>{box.querySelector('iframe,video')?.remove();window.speechSynthesis?.cancel()};
+box.onclick=e=>{if(e.target===box)box.close()};
+document.querySelectorAll('[data-launch]').forEach(btn=>btn.onclick=e=>{
+ e.preventDefault();const k=btn.dataset.launch;
+ box.className=k;box.querySelector('strong').textContent=titles[k];box.showModal();
+ if(k==='film'||k==='field'){
+ const v=document.createElement('video');v.controls=v.playsInline=v.muted=true;v.src=k==='film'?'Task017.mp4':'field.mp4';box.append(v);v.play().catch(()=>{});return}
+ const f=document.createElement('iframe');f.title=titles[k];
+ f.onload=()=>{const w=f.contentWindow;if(!w?.home)return;if(k==='switch')w.switcher();if(k==='quiz')w.run('test')};
+ f.src='try.html';box.append(f);
+})
+})()
+</script></body></html>
