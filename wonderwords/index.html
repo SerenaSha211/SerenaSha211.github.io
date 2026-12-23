@@ -407,9 +407,9 @@ body:has(#play[open]){overflow:hidden}
 #play.field{height:min(94dvh,630px)}
 @media(max-width:640px),(orientation:landscape) and (max-height:580px){#play:not(.film,.field){width:100vw;height:100dvh;border-radius:0}.sign,.handoff{flex-direction:column;gap:12px;align-items:start}.sign img{width:55%;align-self:center}.handoff{padding:20px}.sign .pull{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.dust i{animation:none}}
-</style><body><header class="nav">
+</style><link rel="stylesheet" href="/case-nav.css"><link rel="stylesheet" href="refinement.css"><body><header class="nav">
   <div class="nav-in">
-    <a class="brand" href="#top">
+    <a id="back" class="case-home" href="../#/">← Home</a><a class="brand" href="#top">
       <img src="logo.webp" alt="WonderWords">
       <span><b>WonderWords</b><i>PROJECT 02 · 2026</i></span>
     </a>
@@ -425,17 +425,17 @@ body:has(#play[open]){overflow:hidden}
       <a href="#s10" class=""><span>10</span>试玩</a>
       <a href="#s11" class=""><span>11</span>思考</a>
     </nav>
-    <a id="back" href="../#/work">← 作品</a><div id="prog" style="width: 0%;"></div>
+    <button class="case-menu" aria-haspopup="dialog" aria-label="菜单" onclick="document.querySelector('#site-menu').showModal()">☰</button><div id="prog" style="width: 0%;"></div>
   </div>
-</header>
+</header><dialog id="site-menu" aria-label="站点导航"><div><b>UX Portfolio</b><button onclick="this.closest('dialog').close()" aria-label="关闭">×</button></div><a href="../#/" data-site="home">Home</a><a href="../#/work" data-site="work">Work</a><a href="../#/profile" data-site="profile">Profile</a></dialog>
 
 <section class="cover" id="top">
   <div class="wrap">
     <div class="cv">
       <div>
         <span class="kick">02 / Family project · 2026</span>
-        <div class="logo"><b>Wonder</b><i>Words</i></div>
-        <p class="sub">我和 AI 给两个女儿做了款英语 App。<br>她们愿意<em>每天</em>都打开吗？</p>
+        <div class="logo"><b>Wonder</b><i>Words</i><small>APP</small></div>
+        <p class="sub">想让两个女儿发现自己学英语的乐趣，也想给自己留点自由时间。于是，我用 AI 做了这款英语学习 App。</p>
         <p class="lead">从一段家庭需求，到能跑在她手机上的 Android 应用——我第一次独立负责产品取舍、界面设计和版本验收。</p>
 
         <div class="cta">
@@ -453,7 +453,7 @@ body:has(#play[open]){overflow:hidden}
 
       <div class="art">
         <span class="tape"></span>
-        <img class="illus" src="illus-cover.webp" alt="兔耳帽的妹妹和爱画画的姐姐共读一本书，书页里冒出柠檬挞和国际象棋">
+        <img width="1536" height="1024" fetchpriority="high" srcset="cover-small.webp 824w, illus-cover.webp 1536w" sizes="(max-width:850px) 94vw, 55vw" class="illus" src="illus-cover.webp" alt="兔耳帽的妹妹和爱画画的姐姐共读一本书，书页里冒出柠檬挞和国际象棋">
         <span class="dust" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✦</i></span>
               </div>
     </div>
@@ -518,7 +518,7 @@ body:has(#play[open]){overflow:hidden}
 
     <div class="g4">
       <div class="card gold">
-        <p class="tiny" style="color:var(--gd);font-weight:700;letter-spacing:.12em">ME · 观察与取舍</p>
+        <p class="tiny" style="color:#794300;font-weight:700;letter-spacing:.12em">ME · 观察与取舍</p>
         <h4 style="margin-top:6px">我</h4>
         <ul style="margin:6px 0 0;padding-left:15px">
           <li class="small" style="color:var(--ink2)">定四条硬约束，砍掉九个玩法</li>
@@ -574,7 +574,7 @@ body:has(#play[open]){overflow:hidden}
         <p style="font-size:12.2px;margin-top:6px;color:var(--gold)">我的处理：把"丰富"翻译成"有身份"。</p>
       </div>
     </div>
-  <div class="handoff"><div><b>一次真实的任务交接</b><br>合并首页入口前，我请 Codex 列出每个按钮通往哪里、进度存在哪里。验收时，从两个入口学完同一组词，只能领一次星星。</div><button data-launch="film">▶　看改版复盘</button></div></div>
+  <div class="handoff"><div><b>一次真实的任务交接</b><br>合并首页入口前，我请 Codex 列出每个按钮通往哪里、进度存在哪里。验收时，从两个入口学完同一组词，只能领一次星星。</div><button data-launch="film">看改版复盘 ↗</button></div></div>
 </section>
 
 <section class="sec" id="s4">
@@ -589,7 +589,7 @@ body:has(#play[open]){overflow:hidden}
     <div class="persona mt">
       <article class="pc">
         <div class="ph">
-          <img src="scene-shop.webp" alt="妹妹在柠檬甜品店端出蛋挞">
+          <img loading="lazy" width="1774" height="887" src="scene-shop.webp" alt="妹妹在柠檬甜品店端出蛋挞">
           <span class="tag">10 分钟 / 天</span>
         </div>
         <div class="body">
@@ -602,7 +602,7 @@ body:has(#play[open]){overflow:hidden}
 
       <article class="pc b">
         <div class="ph">
-          <img src="scene-manga.webp" alt="姐姐在窗边画漫画">
+          <img loading="lazy" width="1536" height="1024" src="scene-manga.webp" alt="姐姐在窗边画漫画">
           <span class="tag">20 分钟 / 天</span>
         </div>
         <div class="body">
@@ -752,11 +752,11 @@ body:has(#play[open]){overflow:hidden}
 
     <div class="rule">组件：三分之二的界面由这三个拼出来</div>
     <div class="g3">
-      <figure><div class="shot"><img src="card-tall.webp" data-zoom="" alt="词卡组件"></div>
+      <figure><div class="shot"><img loading="lazy" width="721" height="1560" src="card-tall.webp" data-zoom="" alt="词卡组件"></div>
         <figcaption>WordCard ｜ 图 4:3 · 单词 30 · 音标 14 · 例句 16</figcaption></figure>
-      <figure><div class="shot"><img src="quiz-new.webp" data-zoom="" alt="选项与反馈态"></div>
+      <figure><div class="shot"><img loading="lazy" width="390" height="844" src="quiz-new.webp" data-zoom="" alt="选项与反馈态"></div>
         <figcaption>Choice ｜ 选中 2px 描边；对错用绿与暖棕</figcaption></figure>
-      <figure><div class="shot"><img src="toc.webp" data-zoom="" alt="课程目录任务行"></div>
+      <figure><div class="shot"><img loading="lazy" width="721" height="1560" src="toc.webp" data-zoom="" alt="课程目录任务行"></div>
         <figcaption>TaskRow ｜ 图标 40 · 高 64 · 右侧箭头</figcaption></figure>
     </div>
 
@@ -779,10 +779,10 @@ body:has(#play[open]){overflow:hidden}
     <div class="g2" style="align-items:start;gap:clamp(14px,2.4vw,30px)">
       <div>
         <div class="pair">
-          <figure><p class="tiny" style="margin-bottom:6px;color:rgba(255,255,255,.55)">改前 · V1.3</p>
-            <div class="shot"><img src="card-tall-old.webp" data-zoom="" alt="V1.3 纯文字词卡"></div></figure>
+          <figure><p class="tiny" style="margin-bottom:6px;color:#ffffff">改前 · V1.3</p>
+            <div class="shot"><img loading="lazy" width="390" height="844" src="card-tall-old.webp" data-zoom="" alt="V1.3 纯文字词卡"></div></figure>
           <figure><p class="tiny" style="margin-bottom:6px;color:#FFC83F">改后 · V1.8</p>
-            <div class="shot"><img src="card-tall.webp" data-zoom="" alt="V1.8 图解词卡"></div></figure>
+            <div class="shot"><img loading="lazy" width="721" height="1560" src="card-tall.webp" data-zoom="" alt="V1.8 图解词卡"></div></figure>
         </div>
         <h4 style="margin-top:14px">① 词卡：从"能读"到"看得懂"</h4>
         <p class="small" style="margin-top:6px">妹妹卡在 <b>tall</b> 上，不是不认识词，是不知道"高"到什么程度。加一张身高对比图，她一秒就笑了。文字没变，理解了。</p>
@@ -790,10 +790,10 @@ body:has(#play[open]){overflow:hidden}
 
       <div>
         <div class="pair">
-          <figure><p class="tiny" style="margin-bottom:6px;color:rgba(255,255,255,.55)">改前 · V1.1</p>
-            <div class="shot"><img src="quiz-old.webp" data-zoom="" alt="V1.1 手动下一题"></div></figure>
+          <figure><p class="tiny" style="margin-bottom:6px;color:#ffffff">改前 · V1.1</p>
+            <div class="shot"><img loading="lazy" width="390" height="844" src="quiz-old.webp" data-zoom="" alt="V1.1 手动下一题"></div></figure>
           <figure><p class="tiny" style="margin-bottom:6px;color:#FFC83F">改后 · V1.7</p>
-            <div class="shot"><img src="quiz-new.webp" data-zoom="" alt="V1.7 题号与暂停"></div></figure>
+            <div class="shot"><img loading="lazy" width="390" height="844" src="quiz-new.webp" data-zoom="" alt="V1.7 题号与暂停"></div></figure>
         </div>
         <h4 style="margin-top:14px">② 练习：七道题之间，少点六次"下一题"</h4>
         <p class="small" style="margin-top:6px">原来每题都要点一下才继续。改成答对后等 0.95 秒，答错后留 3.6 秒看解析，同时补上题号和暂停——<b>自动是为了顺手，暂停是为了她敢中断。</b></p><button data-launch="quiz">试一次自动切题　→</button>
@@ -802,15 +802,19 @@ body:has(#play[open]){overflow:hidden}
 
     <div class="rule">③ 首页减负：从一排任务到一个起点</div>
     <div class="g2" style="gap:clamp(16px,3vw,40px);align-items:center">
+      <div class="pair home-pair">
+        <figure><p class="tiny">改前 · V1.7</p><div class="shot"><img loading="lazy" width="721" height="1560" src="home-teen-old.webp" data-zoom alt="改前 · 姐姐首页 V1.7"></div></figure>
+        <figure><p class="tiny">改后 · V1.8</p><div class="shot"><img loading="lazy" width="721" height="1560" src="home-teen.webp" data-zoom alt="改后 · 姐姐首页 V1.8"></div></figure>
+      </div>
       <div class="cmp" id="cmp" style="--x: 45.591328938802086%;">
-        <img class="base" src="home-teen-old.webp" alt="姐姐首页 V1.7">
-        <img class="top" src="home-teen.webp" alt="姐姐首页 V1.8" style="clip-path: inset(0px 0px 0px 45.5913%);">
+        <img loading="lazy" width="721" height="1560" class="base" src="home-teen-old.webp" alt="姐姐首页 V1.7">
+        <img loading="lazy" width="721" height="1560" class="top" src="home-teen.webp" alt="姐姐首页 V1.8" style="clip-path: inset(0px 0px 0px 45.5913%);">
         <span class="lab l">V1.7</span><span class="lab r">V1.8</span>
       </div>
       <div>
         <p class="lead">旧版把妹妹的 5 项任务、姐姐的 6 项任务分别列在首页。“开始学习”和“单词卡片”还可能打开同一组词卡。新版给每人一条三步计划，游戏有了独立入口。</p>
         <p class="lead" style="margin-top:10px">我想验证的是，孩子打开首页后，<b>能不能自己找到上次停下的位置？</b>下一轮试用，我会先观察她的第一次点击。</p>
-        <p class="hand" style="margin-top:14px;color:#FFC83F">拖动中间的分割线，左右是同一台手机的两个版本</p>
+        <p class="hand drag-note" style="margin-top:14px;color:#FFC83F">拖动中间的分割线，左右是同一台手机的两个版本</p>
       </div>
     </div>
   </div>
@@ -853,9 +857,9 @@ body:has(#play[open]){overflow:hidden}
     </div>
 
     <div class="g3 mt shotrow" style="gap:8px">
-      <figure><div class="shot"><img src="narrow-young.webp" data-zoom="" alt="320 宽妹妹界面"></div><figcaption>320 窄屏 · 妹妹</figcaption></figure>
-      <figure><div class="shot"><img src="zoom-text.webp" data-zoom="" alt="系统放大字号"></div><figcaption>系统放大字号 · 卡片不截断</figcaption></figure>
-      <figure><div class="shot"><img src="restart.webp" data-zoom="" alt="重启后回到原处"></div><figcaption>重启后 · 回到原处</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" width="640" height="1400" src="narrow-young.webp" data-zoom="" alt="320 宽妹妹界面"></div><figcaption>320 窄屏 · 妹妹</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" width="640" height="1400" src="zoom-text.webp" data-zoom="" alt="系统放大字号"></div><figcaption>系统放大字号 · 卡片不截断</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" width="721" height="1560" src="restart.webp" data-zoom="" alt="重启后回到原处"></div><figcaption>重启后 · 回到原处</figcaption></figure>
     </div>
 
     <div class="card mt" style="background:var(--gl);border-color:rgba(227,152,24,.35)">
@@ -875,11 +879,11 @@ body:has(#play[open]){overflow:hidden}
 
     <div class="g2 mt" style="gap:clamp(12px,2vw,22px);align-items:start">
       <figure>
-        <div class="shot" style="background:#E9E7EE"><img src="rabbit-plane.webp" data-zoom="" alt="早期飞行兔插画" class="fx"></div>
+        <div class="shot" style="background:#E9E7EE"><img loading="lazy" width="1536" height="1024" src="rabbit-plane.webp" data-zoom="" alt="早期飞行兔插画" class="fx"></div>
         <figcaption>改前 · 飞行兔：云朵、螺旋桨、童话小屋<br><span style="color:var(--warn)">我原先把"低年级 = 紫色 = 童话飞行"绑在了一起</span></figcaption>
       </figure>
       <figure style="position:relative">
-        <div class="shot"><img src="rabbit-shop.webp" data-zoom="" alt="兔子店长插画" class="fx"></div>
+        <div class="shot"><img loading="lazy" width="1774" height="887" src="rabbit-shop.webp" data-zoom="" alt="兔子店长插画" class="fx"></div>
         <figcaption>改后 · 甜品店店长：围裙、托盘、柠檬挞<br><span style="color:var(--teal)">保留她喜欢的紫色，让首页和游戏是同一个角色</span></figcaption>
         <span class="stk" style="right:6px;top:-12px;transform:rotate(3deg)">第 101 只</span>
       </figure>
@@ -912,22 +916,22 @@ body:has(#play[open]){overflow:hidden}
           <div class="cta" style="margin-top:20px">
             <a class="btn" href="#play" data-launch="home" style="background:#FFC83F;border-color:#E39818;color:#3A2612;box-shadow:0 5px 0 #E39818">打开体验版 <span class="ar">↗</span></a>
           </div>
-          <p class="tiny" style="margin-top:12px;color:rgba(255,255,255,.72)">真机版本是 Android 原生（Kotlin + Compose + Room）。这里是同一套规则与文案的 Web 复刻，只为方便面试官在两分钟内看到交互。</p>
+          <p class="tiny" style="margin-top:12px;color:#ffffff">真机版本是 Android 原生（Kotlin + Compose + Room）。这里是同一套规则与文案的 Web 复刻，只为方便面试官在两分钟内看到交互。</p>
         </div>
         <div class="ph3">
-          <img src="home-teen-v19.webp" alt="姐姐首页 V1.9">
-          <img src="course-v19.webp" alt="V1.9 课程页">
+          <img loading="lazy" width="721" height="1560" src="home-teen-v19.webp" data-zoom alt="姐姐首页 V1.9">
+          <img loading="lazy" width="390" height="844" src="course-v19.webp" data-zoom alt="V1.9 课程页">
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="s11">
+<section class="sec" id="s11">
   <div class="wrap">
     <div class="hd">
       <span class="no">11</span><span class="kick">What I learned</span>
-      <h2>AI 很快。<br>但快不是<span style="color:var(--gold)">方向</span>。</h2>
+      <h2>AI 很快。<br>但快不是<span style="color:var(--vd)">方向</span>。</h2>
     </div>
 
     <div class="g2" style="align-items:start;gap:clamp(16px,3vw,40px)">
@@ -958,18 +962,18 @@ body:has(#play[open]){overflow:hidden}
       </div>
     </div>
 
-    <div class="sign"><p class="pull" style="margin-top:clamp(24px,3.4vw,40px)">“AI 能生成一百只兔子，<br>只有我知道第 <em>101</em> 只该系上围裙。”</p><img src="portrait.webp" alt="抱着笔记本电脑的 Serena"></div>
+    <div class="sign"><p class="pull" style="margin-top:clamp(24px,3.4vw,40px)">“AI 能生成一百只兔子，<br>只有我知道第 <em>101</em> 只该系上围裙。”</p><img loading="lazy" width="1086" height="1448" src="portrait.webp" alt="抱着笔记本电脑的 Serena"></div>
   </div>
 </section>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="fl">
-      <img src="logo.webp" alt="WonderWords">
+      <img loading="lazy" width="288" height="288" src="logo.webp" alt="WonderWords">
       <span>WonderWords ｜ 2026 · 一个人 + AI 的完整交付</span>
     </div>
     <div>Serena Sha · 产品定义 / UX·UI / 验收</div>
-    <a href="#top">回到顶部 ↑</a>
+    <nav class="next-case"><a href="../#/work/justfab" data-site="justfab">阅读下一个作品<strong>JustFab EU Rebranding ↗</strong></a><a href="../#/work" data-site="work">← Work</a></nav>
   </div>
 </footer>
 
@@ -981,10 +985,18 @@ body:has(#play[open]){overflow:hidden}
   links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)secs.push({a:a,t:t});});
   var prog=document.getElementById('prog');
   function onScroll(){
-    var y=window.scrollY+120, cur=null;
+    var y=window.scrollY+document.querySelector('.nav').offsetHeight+24, cur=null;
     secs.forEach(function(o){ if(o.t.offsetTop<=y) cur=o; });
-    links.forEach(function(a){a.classList.remove('on');});
-    if(cur) cur.a.classList.add('on');
+    if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-1)cur=secs.at(-1);
+    const active=cur?.a;
+    if(document.querySelector('#nlinks .on')!==active){
+      links.forEach(a=>{a.classList.toggle('on',a===active);a.removeAttribute('aria-current')});
+      if(active){
+        active.setAttribute('aria-current','location');
+        const nav=active.parentElement;
+        nav.scrollLeft+=active.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-active.offsetWidth)/2;
+      }
+    }
     var h=document.documentElement.scrollHeight-window.innerHeight;
     prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
   }
@@ -1003,24 +1015,44 @@ body:has(#play[open]){overflow:hidden}
     set(cmp.getBoundingClientRect().left+cmp.getBoundingClientRect().width*0.42);
     cmp.addEventListener('pointerdown',function(e){down=true;cmp.setPointerCapture&&cmp.setPointerCapture(e.pointerId);set(e.clientX);});
     cmp.addEventListener('pointermove',function(e){if(down)set(e.clientX);});
-    window.addEventListener('pointerup',function(){down=false;});
+    cmp.addEventListener('lostpointercapture',()=>{down=false});
   }
 
-  // lightbox
-  var dlg=document.getElementById('light');
-  if(dlg && dlg.showModal){
-    var body=document.getElementById('lbody');
-    document.addEventListener('click',function(e){
-      var img=e.target.closest?e.target.closest('img[data-zoom]'):null;
-      if(!img) return;
-      body.innerHTML='';
-      var b=document.createElement('img');
-      b.src=img.currentSrc||img.src; b.alt=img.alt||'';
-      body.appendChild(b);
-      dlg.showModal();
-    });
-    dlg.addEventListener('click',function(e){ dlg.close(); });
+  const dlg=document.querySelector('#light'), body=document.querySelector('#lbody')
+  const controls=document.querySelector('#light .close')
+  controls.insertAdjacentHTML('afterbegin','<button aria-label="上一张">←</button> <span aria-live="polite"></span> <button aria-label="下一张">→</button> ')
+  let photos=[],current=0
+  function show(i){
+    current=(i+photos.length)%photos.length
+    const [src,label]=photos[current]
+    const image=new Image()
+    image.src=src
+    image.alt=label
+    body.replaceChildren(image)
+    controls.querySelector('span').textContent=label+'　'+(current+1)+' / '+photos.length
+    if(!dlg.open)dlg.showModal()
   }
+  controls.children[0].onclick=()=>show(current-1)
+  controls.children[2].onclick=()=>show(current+1)
+  controls.lastElementChild.onclick=()=>dlg.close()
+  dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+  dlg.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+  let x,y
+  body.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+  body.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>Math.max(42,Math.abs(e.changedTouches[0].clientY-y)))show(current+(dx<0?1:-1))}
+  document.querySelector('[data-launch=film]').onclick=()=>{
+    photos=[['before5.webp','妹妹 · 改版前'],['after5.webp','妹妹 · 改版后'],['before7.webp','姐姐 · 改版前'],['after7.webp','姐姐 · 改版后']]
+    show(0)
+  }
+  document.querySelectorAll('img[data-zoom]').forEach(img=>{
+    img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog')
+    img.onclick=()=>{
+      const group=[...img.closest('.pair,.ph3,.g3,.shotrow,section').querySelectorAll('img[data-zoom]')]
+      photos=group.map(i=>[i.src,i.alt])
+      show(group.indexOf(img))
+    }
+    img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
+  })
 })();
 ;(()=>{
 const yellow='#ffd353',blue='#83d7ff',vio='#ae94ff',ink='#33255e'
@@ -1056,7 +1088,9 @@ function split(n){n=Math.min(98,Math.max(2,n));cmp.style.setProperty('--x',n+'%'
 split(42)
 cmp.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();split(+cmp.getAttribute('aria-valuenow')+(e.key==='ArrowRight'?5:-5))}}
 cmp.addEventListener('pointerup',()=>cmp.setAttribute('aria-valuenow',Math.round(parseFloat(cmp.style.getPropertyValue('--x')))))
-document.querySelector('#back').onclick=e=>{if(parent!==window){e.preventDefault();parent.postMessage('ww-work',location.origin)}}
+document.querySelectorAll('#back,[data-site]').forEach(a=>a.onclick=e=>{
+ if(parent!==window){e.preventDefault();parent.postMessage('ww-'+(a.dataset.site||'home'),location.origin)}
+})
 })()
 </script><dialog id="play" aria-labelledby="playTitle"><header><strong id="playTitle"></strong><button type="button" onclick="this.closest('dialog').close()">关闭 ×</button></header></dialog>
 <script>
@@ -1064,11 +1098,11 @@ document.querySelector('#back').onclick=e=>{if(parent!==window){e.preventDefault
 const box=document.querySelector('#play'),titles={home:'WonderWords · 网页体验版',switch:'切换档案 · 选一位学习者',quiz:'随堂小测 · 点选答案后自动切题',film:'改版复盘 · 原型复演',field:'用户试用 · 实拍节选（静音）'};
 box.onclose=()=>{box.querySelector('iframe,video')?.remove();window.speechSynthesis?.cancel()};
 box.onclick=e=>{if(e.target===box)box.close()};
-document.querySelectorAll('[data-launch]').forEach(btn=>btn.onclick=e=>{
+document.querySelectorAll('[data-launch]:not([data-launch=film])').forEach(btn=>btn.onclick=e=>{
  e.preventDefault();const k=btn.dataset.launch;
  box.className=k;box.querySelector('strong').textContent=titles[k];box.showModal();
- if(k==='film'||k==='field'){
- const v=document.createElement('video');v.controls=v.playsInline=v.muted=true;v.src=k==='film'?'Task017.mp4':'field.mp4';box.append(v);v.play().catch(()=>{});return}
+ if(k==='field'){
+ const v=document.createElement('video');v.controls=v.playsInline=v.muted=true;v.src='field.mp4';box.append(v);v.play().catch(()=>{});return}
  const f=document.createElement('iframe');f.title=titles[k];
  f.onload=()=>{const w=f.contentWindow;if(!w?.home)return;if(k==='switch')w.switcher();if(k==='quiz')w.run('test')};
  f.src='try.html';box.append(f);
