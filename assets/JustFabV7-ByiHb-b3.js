@@ -1,4 +1,4 @@
-import{r as m,u as k,a as I,j as r,b as C,g as P}from"./index-c7GU-Wri.js";const S=`<html><head><style>
+import{r as m,u as k,a as I,j as r,b as C,g as P}from"./index-Bu-0sck3.js";const S=`<html><head><style>
 .material-symbols-outlined {
 display: inline-block;
 width: 1em;
@@ -1672,16 +1672,26 @@ document.getElementById('moodboard-modal').close();
   const reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const stage=root.querySelector('.impact-stage')
   const delivery=document.querySelector('.impact-delivery')
-  let start,frame
+  const starts=new WeakMap()
+  let frame
+  function timed(node,rect,trigger,delay=0){
+    if(reduced.matches)return 1
+    if(rect.bottom < -48 || rect.top > innerHeight+48)starts.delete(node)
+    if(!starts.has(node)){
+      if(trigger < 90 || trigger > innerHeight-60)return 0
+      starts.set(node,performance.now())
+    }
+    const t=clamp((performance.now()-starts.get(node)-delay)/900)
+    if(t<1)queue()
+    return 1-(1-t)**2
+  }
   function draw(){
     const rect=root.getBoundingClientRect()
     const pin=sticky.matches
     const p=pin?clamp((stage.getBoundingClientRect().top-rect.top)/Math.max(1,root.clientHeight-stage.clientHeight)):0
     const compact=clamp((p-.2)/.27)
-    const visible=plot.getBoundingClientRect().top<innerHeight-30
-    if(visible && start===undefined)start=performance.now()
-    const enter=reduced.matches?1:start===undefined?0:1-(1-clamp((performance.now()-start)/590))**3
-    if(start!==undefined && enter<1)queue()
+    const bounds=plot.getBoundingClientRect()
+    const zero=(bounds.top+bounds.bottom)/2
     business.inert=pin && p>.25
     voc.inert=pin && p<.58
     business.style.setProperty('--copy',1-clamp((p-.2)/.09))
@@ -1690,7 +1700,8 @@ document.getElementById('moodboard-modal').close();
     plot.querySelectorAll('.impact-group').forEach((group,i)=>{
       group.style.transform='translateX('+((1.5-i)*68*compact)+'%)'
     })
-    bars.forEach(({rate,bar,label})=>{
+    bars.forEach(({rate,bar,label},i)=>{
+      const enter=timed(plot,bounds,zero,Math.floor(i/2)*85)
       bar.style.height=Math.abs(rate)*2.5*enter*(1-.94*compact)+'%'
       label.textContent=pct(Math.round(rate*enter))
     })
@@ -1698,7 +1709,8 @@ document.getElementById('moodboard-modal').close();
     voc.style.opacity=reveal
     voc.style.transform='translateY('+(1-reveal)*36+'px)'
     voc.querySelectorAll('.tracks').forEach((track,i)=>{
-      const growth=pin?clamp((p-.57-i*.016)/.11):reduced.matches?1:clamp((innerHeight-track.getBoundingClientRect().top)/82)
+      const row=track.getBoundingClientRect()
+      const growth=pin?clamp((p-.57-i*.016)/.11):timed(track,row,row.top)
       track.style.setProperty('--growth',growth)
       track.parentElement.style.setProperty('--numbers',clamp(growth*2))
     })
