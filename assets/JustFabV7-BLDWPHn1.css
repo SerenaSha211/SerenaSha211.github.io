@@ -1,0 +1,1 @@
+.jf-enter,.jf-exit{animation:jf-up .41s cubic-bezier(.42,0,.25,1) both}.jf-exit{animation-name:jf-away}@keyframes jf-up{0%{transform:translateY(100%)}to{transform:translateY(0)}}@keyframes jf-away{0%{transform:translateY(0)}to{transform:translateY(-100%)}}

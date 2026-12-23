@@ -435,7 +435,7 @@ body:has(#play[open]){overflow:hidden}
       <div>
         <span class="kick">02 / Family project · 2026</span>
         <div class="logo"><b>Wonder</b><i>Words</i><small>APP</small></div>
-        <p class="sub">想让两个女儿发现自己学英语的乐趣，也想给自己留点自由时间。于是，我用 AI 做了这款英语学习 App。</p>
+        <p class="sub">还宝妈自由，我用AI开发的一款英语学习APP，让宝贝女儿发现自主学习英语的乐趣</p>
         <p class="lead">从一段家庭需求，到能跑在她手机上的 Android 应用——我第一次独立负责产品取舍、界面设计和版本验收。</p>
 
         <div class="cta">
@@ -802,14 +802,10 @@ body:has(#play[open]){overflow:hidden}
 
     <div class="rule">③ 首页减负：从一排任务到一个起点</div>
     <div class="g2" style="gap:clamp(16px,3vw,40px);align-items:center">
-      <div class="pair home-pair">
-        <figure><p class="tiny">改前 · V1.7</p><div class="shot"><img loading="lazy" width="721" height="1560" src="home-teen-old.webp" data-zoom alt="改前 · 姐姐首页 V1.7"></div></figure>
-        <figure><p class="tiny">改后 · V1.8</p><div class="shot"><img loading="lazy" width="721" height="1560" src="home-teen.webp" data-zoom alt="改后 · 姐姐首页 V1.8"></div></figure>
-      </div>
-      <div class="cmp" id="cmp" style="--x: 45.591328938802086%;">
+      <div class="cmp" id="cmp" style="--x: 50%;">
         <img loading="lazy" width="721" height="1560" class="base" src="home-teen-old.webp" alt="姐姐首页 V1.7">
-        <img loading="lazy" width="721" height="1560" class="top" src="home-teen.webp" alt="姐姐首页 V1.8" style="clip-path: inset(0px 0px 0px 45.5913%);">
-        <span class="lab l">V1.7</span><span class="lab r">V1.8</span>
+        <img loading="lazy" width="721" height="1560" class="top" src="home-teen.webp" alt="姐姐首页 V1.8" style="clip-path: inset(0px 0px 0px 50%);">
+        <span class="lab l">改前 · V1.7</span><span class="lab r">改后 · V1.8</span>
       </div>
       <div>
         <p class="lead">旧版把妹妹的 5 项任务、姐姐的 6 项任务分别列在首页。“开始学习”和“单词卡片”还可能打开同一组词卡。新版给每人一条三步计划，游戏有了独立入口。</p>
@@ -973,7 +969,7 @@ body:has(#play[open]){overflow:hidden}
       <span>WonderWords ｜ 2026 · 一个人 + AI 的完整交付</span>
     </div>
     <div>Serena Sha · 产品定义 / UX·UI / 验收</div>
-    <nav class="next-case"><a href="../#/work/justfab" data-site="justfab">阅读下一个作品<strong>JustFab EU Rebranding ↗</strong></a><a href="../#/work" data-site="work">← Work</a></nav>
+    <nav class="next-case"><a href="../#/work" data-site="work">← 返回 Work</a></nav>
   </div>
 </footer>
 
@@ -1003,20 +999,39 @@ body:has(#play[open]){overflow:hidden}
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
   // comparison slider
-  var cmp=document.getElementById('cmp');
-  if(cmp){
-    var top=cmp.querySelector('.top'), down=false;
-    function set(x){
-      var r=cmp.getBoundingClientRect();
-      var p=Math.min(100,Math.max(0,(x-r.left)/r.width*100));
-      top.style.clipPath='inset(0 0 0 '+p+'%)';
-      cmp.style.setProperty('--x',p+'%');
-    }
-    set(cmp.getBoundingClientRect().left+cmp.getBoundingClientRect().width*0.42);
-    cmp.addEventListener('pointerdown',function(e){down=true;cmp.setPointerCapture&&cmp.setPointerCapture(e.pointerId);set(e.clientX);});
-    cmp.addEventListener('pointermove',function(e){if(down)set(e.clientX);});
-    cmp.addEventListener('lostpointercapture',()=>{down=false});
+const cmp=document.querySelector('#cmp')
+cmp.tabIndex=0;cmp.role='slider';cmp.setAttribute('aria-label','拖动比较首页改版前后')
+function split(n){n=Math.min(100,Math.max(0,n));cmp.style.setProperty('--x',n+'%');cmp.querySelector('.top').style.clipPath='inset(0 0 0 '+n+'%)';cmp.setAttribute('aria-valuenow',Math.round(n))}
+split(50)
+cmp.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();split(+cmp.getAttribute('aria-valuenow')+(e.key==='ArrowRight'?5:-5))}}
+  // Commit only a horizontal drag or a tap. Leave vertical pans to the browser.
+  let gesture
+  const compare=document.getElementById('cmp')
+  function moveSplit(e){
+    const rect=compare.getBoundingClientRect()
+    split((e.clientX-rect.left)*100/rect.width)
   }
+  compare.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0)return
+    gesture={x:e.clientX,y:e.clientY,id:e.pointerId}
+    compare.setPointerCapture(e.pointerId)
+  }
+  compare.onpointermove=e=>{
+    if(gesture?.id!==e.pointerId)return
+    const x=Math.abs(e.clientX-gesture.x),y=Math.abs(e.clientY-gesture.y)
+    if(!gesture.drag){
+      if(Math.max(x,y)<6)return
+      if(x<=y){gesture=null;return}
+      gesture.drag=true
+    }
+    moveSplit(e)
+  }
+  compare.onpointerup=e=>{
+    if(gesture?.id===e.pointerId)moveSplit(e)
+    gesture=null
+  }
+  compare.onpointercancel=compare.onlostpointercapture=()=>{gesture=null}
+
 
   const dlg=document.querySelector('#light'), body=document.querySelector('#lbody')
   const controls=document.querySelector('#light .close')
@@ -1082,12 +1097,7 @@ hd.insertAdjacentHTML('beforeend','<svg class="sketch" viewBox="0 0 270 180" ari
 }
 const obs=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.08})
 document.querySelectorAll('.hd,.flow,.persona,.pair,.trybox,.pull,#s9 figure,.ph3').forEach(t=>obs.observe(t))
-const cmp=document.querySelector('#cmp')
-cmp.tabIndex=0;cmp.role='slider';cmp.setAttribute('aria-label','拖动比较首页改版前后')
-function split(n){n=Math.min(98,Math.max(2,n));cmp.style.setProperty('--x',n+'%');cmp.querySelector('.top').style.clipPath='inset(0 0 0 '+n+'%)';cmp.setAttribute('aria-valuenow',Math.round(n))}
-split(42)
-cmp.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();split(+cmp.getAttribute('aria-valuenow')+(e.key==='ArrowRight'?5:-5))}}
-cmp.addEventListener('pointerup',()=>cmp.setAttribute('aria-valuenow',Math.round(parseFloat(cmp.style.getPropertyValue('--x')))))
+
 document.querySelectorAll('#back,[data-site]').forEach(a=>a.onclick=e=>{
  if(parent!==window){e.preventDefault();parent.postMessage('ww-'+(a.dataset.site||'home'),location.origin)}
 })
