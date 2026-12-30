@@ -760,6 +760,18 @@ html.tocLock27{overflow:hidden}
  main>section>div>.key.arrive26{animation-duration:.9s}
  main>section>div>.lead.arrive26{animation-delay:.065s}
 }
+</style><style>
+#review button.next8{width:100%;text-align:left;margin-top:var(--pad);display:flex;gap:4vw;align-items:center;border-top:1px solid var(--rule-dark);padding:28px 0 0;color:#fff}
+.next8 span{color:#aeb5bf;font-size:14px}.next8 b{font-size:clamp(22px,2.1vw,36px);transition:color .25s}
+.next8 i{display:grid;place-items:center;border-radius:50%;margin-left:auto;width:56px;aspect-ratio:1;background:var(--hint);color:var(--night);font:28px/1 Arial;transition:transform .35s,background .35s}
+.next8:hover i,.next8:focus-visible i{transform:rotate(45deg);background:var(--sky)}
+.next8:hover b{color:var(--sky)}
+@media(max-width:660px){
+.next8 b{font-size:clamp(16px,4.6vw,22px)}
+ .next8 span{font-size:12px}.next8 i{width:38px;font-size:21px}
+ #review button.next8{padding-top:22px;gap:12px}
+.next8 span{white-space:nowrap}}
+#review .next8:hover b{color:var(--brand)}#review .next8:is(:hover,:focus-visible) i{background:var(--brand)}
 </style></head><body><header><a class="logo" href="/#/work" target="_top" aria-label="返回作品集">WMS / 2.0</a>
 <nav aria-label="项目章节"><a href="./index.html">01　概述</a><a class="on" href="#top" aria-current="page">02　质检工作台</a><button data-dev>03　补货与分拣</button><button data-dev>04　FBA 装箱</button><button data-dev>05　管理与业务</button><button data-dev>06　设计规范</button><button data-dev>07　项目回顾</button></nav><div class="arrows"><a aria-label="上一章" href="./index.html">←</a><button data-dev aria-label="下一章">→</button></div><button id="tocOpen27" aria-label="打开章节目录，当前第 2 章，共 7 章" aria-controls="toc27" aria-expanded="false" aria-haspopup="dialog"><span><strong>02</strong> / 07　章节</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22M2 12H22M2 19H22" stroke="currentColor" stroke-width="2"/></svg></button></header><dialog id="toc27" aria-labelledby="tocTitle27"><article><h2 id="tocTitle27">WMS / 章节目录<button class="close27" aria-label="关闭目录" autofocus>×</button></h2><button class="row27" data-jump="0"><span>01</span>概述</button><button class="row27" data-jump="1" aria-current="page"><span>02</span>质检工作台</button><button class="row27" data-jump="2"><span>03</span>补货与分拣<small>开发中</small></button><button class="row27" data-jump="3"><span>04</span>FBA 装箱<small>开发中</small></button><button class="row27" data-jump="4"><span>05</span>管理与业务<small>开发中</small></button><button class="row27" data-jump="5"><span>06</span>设计规范<small>开发中</small></button><button class="row27" data-jump="6"><span>07</span>项目回顾<small>开发中</small></button></article></dialog>
 <main id="top"><section id="needs" class=""><div>
@@ -871,8 +883,7 @@ html.tocLock27{overflow:hidden}
 <div><h2>人判断成色，<br><em>系统记清每一件。</em></h2>
 <p>第一版里，我把整张单当成设计的起点。再看工位录像，我开始从质检员手里的这一双鞋出发。每增加一次确认，我都会问，错过这一步会有什么后果？现在谁最有条件判断？</p></div></div>
 <div class="lessons"><article><h3>给重复动作固定位置</h3><p>入库复核也可以沿用这套布局。扫下一件时，更新商品，保留上一件的反馈。盘点时，最先要核对的可能是库位，主屏就应先突出库位。</p></article><article><h3>按出错的后果决定是否打断</h3><p>实物破损需要当场留下原因，错过后很难补判。退货单里的差异可以先记录，再由业务核查。两者都要留痕，处理时机不同。</p></article><article><h3>把检查实物的时间留给人</h3><p>如果新手更少求助、熟手查找更快，但破损漏判增加，我会先回看误判发生在哪一步，再决定是否推广。</p></article></div>
-</div></section>
-</main><footer><a href="./index.html">←　01　概述</a><button data-dev>03　补货与分拣　→</button></footer>
+<button class="next8" type="button" data-dev><span>下一章　/　03</span><b>补货与分拣</b><i aria-hidden="true">↗</i></button></div></section></main>
 <div id="toast" role="status"></div>
 <script>'use strict';
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
