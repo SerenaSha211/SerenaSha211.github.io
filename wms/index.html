@@ -907,8 +907,23 @@ header .home13:hover{color:var(--brand)}
 @media(min-width:851px) and (max-width:1050px){.process7 .study9 article[hidden]{grid-template-columns:50fr 48fr;gap:2%}}
 @media(max-width:850px){.process7 .study9 article[hidden]{display:grid;grid-template-columns:1fr;gap:26px}}
 @media(prefers-reduced-motion:no-preference){main .unit6 .float13.anim{animation:drift13 1.05s cubic-bezier(.21,.65,.23,1) backwards}}
+</style><style>
+:root{--font11:"Source Han Sans SC","思源黑体","Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--space11:clamp(50px,4.25vw,84px);--ease25:cubic-bezier(.19,.85,.25,1)}
+body,body *:not(svg *){font-family:var(--font11)!important}
+body header{height:60px;gap:24px;font-size:14px;line-height:1.5}
+header .home13,header .logo{font-size:16px;font-weight:800}
+header nav{gap:1.9vw;min-width:0;flex:1;justify-content:safe center;overflow-x:auto}
+header nav a,header nav button{font-size:14px;line-height:56px;flex:none}
+header nav .on{color:var(--link);font-weight:700;border-bottom:3px solid var(--brand)}
+header>div,header .arrows{display:flex;gap:6px;flex:none}
+header>div>*{font-size:18px;width:32px;height:32px;line-height:32px;padding:0;text-align:center}
+.toast13,#toast{bottom:max(30px,env(safe-area-inset-bottom));white-space:nowrap;font-size:clamp(13px,1vw,16px);padding:12px 18px;background:#232326;transform:translate(-50%,14px);transition:opacity .3s,transform .45s var(--ease25)}
+.toast13.show13,#toast.show{transform:translate(-50%,0)}
+@media(max-width:930px){:root{--space11:40px}body header{gap:14px;height:54px}header nav{gap:20px}header nav a,header nav button{line-height:50px}header>div,header .arrows{display:none}}
+@media(prefers-reduced-motion:no-preference){header a,header button,footer a,footer button{transition:color .24s,background-color .3s var(--ease25)}}
+@media(prefers-reduced-motion:reduce){.toast13,#toast{transition:none}}
 </style></head>
-<body id="ch1"><header><a class="home13" href="/#/work" target="_top" aria-label="返回作品集"><b>WMS / 2.0</b></a><nav aria-label="章节"><a href="#ch1" class="on" aria-current="page">01　概述</a><a href="#ch2" data-soon="2">02　质检工作台</a><a href="#ch3" data-soon="3">03　补货与分拣</a><a href="#ch4" data-soon="4">04　FBA 装箱</a><a href="#ch5" data-soon="5">05　管理与业务</a><a href="#ch6" data-soon="6">06　设计规范</a><a href="#ch7" data-soon="7">07　项目回顾</a></nav><div><button aria-label="上一章" id="prev" disabled>←</button> <button aria-label="下一章" id="next" data-soon="2">→</button></div></header><main><div class="screen10"><section class="hero cover5"><div class="words5"><h1>WMS 2.0<em>.</em></h1><h3 lang="en">From complex rules<br>to simple actions.</h3><p>WMS 2.0 不是一次孤立的视觉美化，而是把复杂的仓储规则、角色任务和现场动作，转成用户能够直接理解并执行的界面反馈。</p></div><figure class="world5"><img src="./global-13.webp" alt="全球供应链示意，供应商、跨境运输与质量追溯连接到 WMS 仓储作业"><svg class="sea10" aria-hidden="true" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg">
+<body id="ch1"><header><a class="home13" href="/#/work" target="_top" aria-label="返回作品集"><b>WMS / 2.0</b></a><nav aria-label="章节"><a href="#ch1" class="on" aria-current="page">01　概述</a><a href="./inspection.html">02　质检工作台</a><a href="#ch3" data-soon="3">03　补货与分拣</a><a href="#ch4" data-soon="4">04　FBA 装箱</a><a href="#ch5" data-soon="5">05　管理与业务</a><a href="#ch6" data-soon="6">06　设计规范</a><a href="#ch7" data-soon="7">07　项目回顾</a></nav><div><button aria-label="上一章" id="prev" disabled>←</button> <button aria-label="下一章" id="next" data-soon="2">→</button></div></header><main><div class="screen10"><section class="hero cover5"><div class="words5"><h1>WMS 2.0<em>.</em></h1><h3 lang="en">From complex rules<br>to simple actions.</h3><p>WMS 2.0 不是一次孤立的视觉美化，而是把复杂的仓储规则、角色任务和现场动作，转成用户能够直接理解并执行的界面反馈。</p></div><figure class="world5"><img src="./global-13.webp" alt="全球供应链示意，供应商、跨境运输与质量追溯连接到 WMS 仓储作业"><svg class="sea10" aria-hidden="true" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="ocean10" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9ed8fd"/><stop offset=".68" stop-color="#9bd6fd"/><stop offset="1" stop-color="#99d4fc"/></linearGradient>
  <linearGradient id="mirror10" gradientUnits="userSpaceOnUse" x1="816" y1="542" x2="833" y2="610"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
@@ -1070,7 +1085,7 @@ header .home13:hover{color:var(--brand)}
 </article></div></div></section>
 <section class="unit6 notes7 dark8 finish9"><div><div class="index6"><b>08</b>我的设计思考<span></span>DESIGN DECISIONS</div><div class="reflect9"><figure><img src="./serena-13.webp" alt="设计师一手托着鞋盒，一手拿扫码枪核对条码的漫画"></figure><div><h2>如果手里正拿着这双鞋，<br>我现在需要<em>屏幕告诉我什么？</em></h2>
 <p>每次看原型，我都会先问自己这个问题。系统能根据条码找到商品，却不能替质检员判断鞋面有没有破损。我把查找和校验交给系统，把实物判断留给人。</p>
-</div></div><a class="next8" href="#ch2" data-soon="2"><span>下一章　/　02</span><b>退货质检工作台</b><i aria-hidden="true">↗</i></a></div></section></main>
+</div></div><a class="next8" href="./inspection.html"><span>下一章　/　02</span><b>退货质检工作台</b><i aria-hidden="true">↗</i></a></div></section></main>
 <div class="toast13" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>(()=>{
 'use strict';
@@ -1079,8 +1094,9 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const note=q('.toast13');
 let hide;
 function preview(n){
+ if(+n===2){location.href='./inspection.html';return}
  const name=q('nav [data-soon="'+n+'"]');
- note.textContent=(name?name.textContent.slice(3)+' · ':'')+'正在开发中';
+ note.textContent=(name?name.textContent.slice(3)+'，':'')+'正在开发中，敬请期待';
  note.classList.add('show13');clearTimeout(hide);
  hide=setTimeout(()=>note.classList.remove('show13'),2600);
 }
