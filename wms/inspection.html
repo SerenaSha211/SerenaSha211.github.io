@@ -715,12 +715,53 @@ html,body,main,main>section:not(.pale):not(.dark){background:#fff}
 .pick [data-ref]{position:relative}
 .pick [data-ref].playing26:before{content:'';position:absolute;inset:-1px 0 auto;height:2px;background:var(--brand);transform-origin:left;animation:progress 2.5s linear both}
 @media(prefers-reduced-motion:no-preference){
- @keyframes drift26{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
- main>section>div>.arrive26{animation:drift26 1.05s cubic-bezier(.21,.65,.23,1) backwards}
+ @keyframes drift26{from{opacity:0;transform:translate3d(0,clamp(46px,4.5vw,76px),0)}to{opacity:1;transform:translate3d(0,0,0)}}
+ main>section>div>.arrive26{animation:drift26 1.16s cubic-bezier(.18,.74,.23,1) backwards}
 }
 @media(prefers-reduced-motion:reduce){.pick [data-ref].playing26:before{animation:none}}
+</style><style>
+#tocOpen27{display:none}
+#toc27{border:0;padding:0;margin:0 0 0 auto;width:min(360px,94vw);max-width:100%;max-height:100%;height:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;color:#1d1d1f;background:#fff}
+#toc27::backdrop{background:rgba(20,28,45,.36)}
+#toc27 article{padding:max(8px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+#toc27 h2{display:flex;align-items:center;justify-content:space-between;letter-spacing:0;margin:0 0 14px;font-size:18px;font-weight:700;line-height:56px}
+#toc27 button{background:none;color:inherit;border:none;padding:0;cursor:pointer}
+#toc27 .close27{width:44px;height:44px;margin-right:-10px;font-size:26px;line-height:1}
+#toc27 .row27{display:flex;width:100%;align-items:center;gap:16px;padding:16px 12px;font-size:16px;line-height:1.6;text-align:left;border-radius:10px}
+#toc27 .row27 span{font-size:13px;color:#71717a;font-variant-numeric:tabular-nums}
+#toc27 .row27 small{margin-left:auto;font-size:12px;color:#74757d}
+#toc27 .row27[aria-current],#toc27 .row27[aria-current] span{background:#eff5ff;color:#0958d9;font-weight:700}
+#toc27 .row27:active{background:#f5f5f7}
+html.tocLock27{overflow:hidden}
+@media(max-width:1050px){
+ body header{height:56px;gap:10px;justify-content:space-between;padding-inline:5.6vw}
+ header nav,body header>div,header .arrows{display:none!important}
+ header .home13,header .logo{display:block;font-size:15px}
+ header #tocOpen27{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:14px;line-height:1.3;height:44px;width:auto;min-width:44px;padding:0;border:0;background:transparent;color:var(--ink);border-radius:0}
+ #tocOpen27 svg{width:22px;height:22px;flex:none}
+ #tocOpen27 strong{color:var(--link)}
+}
+@media(prefers-reduced-motion:no-preference){#toc27[open]{animation:slide27 .36s cubic-bezier(.19,.85,.25,1)}}
+@keyframes slide27{from{transform:translateX(100%)}to{transform:translateX(0)}}
+</style><style>
+@media(max-width:800px){
+ #needs .opening h1{font-size:clamp(22px,7.65vw,56px)}
+ #needs .opening img{width:100%}
+ .bar{flex-wrap:wrap}
+ #lookup .pick .bar{margin-top:0}
+ #result .steps button{min-height:52px}
+ .grid>*{max-width:100%}
+ #playRefs26,#play24,#auto,#toggleReel,#prev24,#next24{min-height:44px}
+ #lookup .references{gap:14px}
+ #wireWrap .wtable{overscroll-behavior-inline:contain}
+ .loop22>div{font-size:clamp(12px,3.65vw,17px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ main>section>div>.key.arrive26{animation-duration:.9s}
+ main>section>div>.lead.arrive26{animation-delay:.065s}
+}
 </style></head><body><header><a class="logo" href="/#/work" target="_top" aria-label="返回作品集">WMS / 2.0</a>
-<nav aria-label="项目章节"><a href="./index.html">01　概述</a><a class="on" href="#top" aria-current="page">02　质检工作台</a><button data-dev>03　补货与分拣</button><button data-dev>04　FBA 装箱</button><button data-dev>05　管理与业务</button><button data-dev>06　设计规范</button><button data-dev>07　项目回顾</button></nav><div class="arrows"><a aria-label="上一章" href="./index.html">←</a><button data-dev aria-label="下一章">→</button></div></header>
+<nav aria-label="项目章节"><a href="./index.html">01　概述</a><a class="on" href="#top" aria-current="page">02　质检工作台</a><button data-dev>03　补货与分拣</button><button data-dev>04　FBA 装箱</button><button data-dev>05　管理与业务</button><button data-dev>06　设计规范</button><button data-dev>07　项目回顾</button></nav><div class="arrows"><a aria-label="上一章" href="./index.html">←</a><button data-dev aria-label="下一章">→</button></div><button id="tocOpen27" aria-label="打开章节目录，当前第 2 章，共 7 章" aria-controls="toc27" aria-expanded="false" aria-haspopup="dialog"><span><strong>02</strong> / 07　章节</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22M2 12H22M2 19H22" stroke="currentColor" stroke-width="2"/></svg></button></header><dialog id="toc27" aria-labelledby="tocTitle27"><article><h2 id="tocTitle27">WMS / 章节目录<button class="close27" aria-label="关闭目录" autofocus>×</button></h2><button class="row27" data-jump="0"><span>01</span>概述</button><button class="row27" data-jump="1" aria-current="page"><span>02</span>质检工作台</button><button class="row27" data-jump="2"><span>03</span>补货与分拣<small>开发中</small></button><button class="row27" data-jump="3"><span>04</span>FBA 装箱<small>开发中</small></button><button class="row27" data-jump="4"><span>05</span>管理与业务<small>开发中</small></button><button class="row27" data-jump="5"><span>06</span>设计规范<small>开发中</small></button><button class="row27" data-jump="6"><span>07</span>项目回顾<small>开发中</small></button></article></dialog>
 <main id="top"><section id="needs" class=""><div>
 <div class="grid opening"><div><h1>退货质检工作台<br><em>新人易上手，熟手检得快</em></h1>
 <p>包裹拆开后，质检员要一双双核对鞋款、检查成色，仓库还要对得上每一笔收货记录。两轮设计中，我把整单明细让出的空间交给了手里这双鞋，让质检员抬头就能核对，低头验货时也不用记住进度。</p></div><img data-src="hero" alt="退货仓里，质检员站在工作台旁扫码，对照电脑上的商品图验鞋"></div><div id="wire" class="wireintro"><div><small>01　/　原型图</small><h2>扫单、验货、登记结果</h2>
@@ -1019,7 +1060,7 @@ if(window.IntersectionObserver){
     visible26.delete(target);
     if(!target.getAnimations?.().some(a=>a.animationName==='drift26'&&a.playState==='running'))target.classList.remove('arrive26');
    }
-  }),{rootMargin:'-54px 0px -3% 0px'});
+  }),{rootMargin:'-60px 0px -44px 0px'});
   all('main>section>div>*').forEach(el=>{
    el.addEventListener('animationend',e=>{
     if(e.animationName==='drift26'&&!visible26.has(el))el.classList.remove('arrive26')
@@ -1065,4 +1106,24 @@ if(window.IntersectionObserver){
  init()
 })();
 
+</script><script>
+(()=>{
+ const opener=document.getElementById('tocOpen27'),panel=document.getElementById('toc27');
+ const links=[...document.querySelectorAll('header nav > *')];
+ const mq=matchMedia('(max-width:1050px)');
+ const close=()=>{panel.close();document.documentElement.classList.remove('tocLock27');opener.setAttribute('aria-expanded','false')};
+ opener.onclick=()=>{
+  if(!mq.matches||panel.open)return;
+  panel.showModal();opener.setAttribute('aria-expanded','true');
+  document.documentElement.classList.add('tocLock27')
+ };
+ panel.addEventListener('close',()=>{document.documentElement.classList.remove('tocLock27');opener.setAttribute('aria-expanded','false')});
+ panel.onclick=e=>{
+  const row=e.target.closest('button');
+  if(row){close();if(row.dataset.jump!==undefined)links[Number(row.dataset.jump)].click()}
+  else if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)close()
+ };
+ mq.addEventListener?.('change',()=>{if(panel.open&&!mq.matches)close()});
+ document.addEventListener('keydown',e=>{if(panel.open&&['ArrowLeft','ArrowRight'].includes(e.key))e.stopImmediatePropagation()},true)
+})();
 </script></body></html>
