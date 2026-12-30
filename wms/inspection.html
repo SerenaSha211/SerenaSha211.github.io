@@ -706,9 +706,22 @@ header>div>*{font-size:18px;width:32px;height:32px;line-height:32px;padding:0;te
 #opening.wide .chrome22{transform:translateY(-18%)}
 #strips24{animation-duration:1s}#strips24 i{animation-duration:.92s;animation-timing-function:cubic-bezier(.28,.05,.16,1)}
 }
+
+html,body,main,main>section:not(.pale):not(.dark){background:#fff}
+#needs{background:#fff}
+#lookup .pick .bar{align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 .75em}
+#lookup .pick .bar span{margin:0;font-size:inherit}
+#playRefs26{display:inline-block;padding:.4em 0;width:auto;text-align:right;border:0;white-space:nowrap}
+.pick [data-ref]{position:relative}
+.pick [data-ref].playing26:before{content:'';position:absolute;inset:-1px 0 auto;height:2px;background:var(--brand);transform-origin:left;animation:progress 2.5s linear both}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes drift26{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+ main>section>div>.arrive26{animation:drift26 1.05s cubic-bezier(.21,.65,.23,1) backwards}
+}
+@media(prefers-reduced-motion:reduce){.pick [data-ref].playing26:before{animation:none}}
 </style></head><body><header><a class="logo" href="/#/work" target="_top" aria-label="返回作品集">WMS / 2.0</a>
 <nav aria-label="项目章节"><a href="./index.html">01　概述</a><a class="on" href="#top" aria-current="page">02　质检工作台</a><button data-dev>03　补货与分拣</button><button data-dev>04　FBA 装箱</button><button data-dev>05　管理与业务</button><button data-dev>06　设计规范</button><button data-dev>07　项目回顾</button></nav><div class="arrows"><a aria-label="上一章" href="./index.html">←</a><button data-dev aria-label="下一章">→</button></div></header>
-<main id="top"><section id="needs" class=""><div><div class="key"><b>CH. 02</b>WMS 2.0<i></i><span>RETURN INSPECTION</span></div>
+<main id="top"><section id="needs" class=""><div>
 <div class="grid opening"><div><h1>退货质检工作台<br><em>新人易上手，熟手检得快</em></h1>
 <p>包裹拆开后，质检员要一双双核对鞋款、检查成色，仓库还要对得上每一笔收货记录。两轮设计中，我把整单明细让出的空间交给了手里这双鞋，让质检员抬头就能核对，低头验货时也不用记住进度。</p></div><img data-src="hero" alt="退货仓里，质检员站在工作台旁扫码，对照电脑上的商品图验鞋"></div><div id="wire" class="wireintro"><div><small>01　/　原型图</small><h2>扫单、验货、登记结果</h2>
 <p>我按首版需求整理了这张交互原型。表格能列出每个 SKU。可质检员拿着一双紫色凉鞋，只凭款号、颜色和尺码，怎么知道鞋面和搭扣应该长什么样？</p></div>
@@ -798,9 +811,9 @@ header>div>*{font-size:18px;width:32px;height:32px;line-height:32px;padding:0;te
 <ul><li><b>现场操作</b>核对实物，照常确认成色。</li><li><b>后续审核</b>系统把这件商品归入 No RMA，由业务核查是否多退、能否退款。</li></ul></div>
 <div class="defer"><small>02　/　条码无法识别 · 设计建议</small><h3>暂停本件，先确认身份</h3>
 <ul><li><b>现场操作</b>先重扫条码，仍无法识别时转人工核对。</li><li><b>防止误记</b>确认商品身份后再登记成色，避免覆盖上一件的记录。</li></ul></div></div></div></section>
-<section id="lookup" class="pale"><div><div class="key"><b>06.4</b>信息分层与后台记录<i></i><span>INFO · NOTES · HISTORY</span></div><div class="grid lead"><h2>主屏聚焦质检，<br><em>后台完整留档。</em></h2><p>核对一双鞋，质检员关心的是外观、款式、颜色和尺码。后台保留完整记录，核对退货单、SKU 和应收数量时再打开 Info。备注和操作历史各有入口，查完回到当前商品。</p></div><div class="grid references">
+<section id="lookup" class="pale"><div><div class="key"><b>06.4</b>信息分层与后台记录<i></i><span>INFO · NOTES · HISTORY</span></div><div class="grid lead"><h2>主屏聚焦质检，<br><em>后台完整留档。</em></h2><p>核对一双鞋，质检员关心的是外观、款式、颜色和尺码。后台保留完整记录，核对退货单、SKU 和应收数量时再打开 Info。备注和操作历史各有入口，查完回到当前商品。</p></div><div class="grid references" id="references26">
 <div class="visual"><div class="shot" id="refShot"><img id="refImg" data-src="info" alt="Info 商品明细表"></div><div class="cap"><span id="refTitle">Info　/　商品明细</span></div></div>
-<div class="pick"><div class="bar"><span><i class="pulse"></i> 查看明细、备注与记录</span></div>
+<div class="pick"><div class="bar"><span><i class="pulse"></i> 明细、备注与记录</span><button id="playRefs26" aria-controls="refShot">暂停演示</button></div>
 <button data-ref="info" aria-pressed="true"><b>Info　商品与订单明细</b><span>需要查编码时，打开明细表。同一行列出退货单号、SKU、颜色、尺码、UPC 和质检状态。</span></button>
 <button data-ref="notes" aria-pressed="false"><b>Notes　补充备注</b><span>遇到需要额外说明的情况，单独打开备注窗口。常规质检不用逐件填写。</span></button>
 <button data-ref="history" aria-pressed="false"><b>History　操作记录</b><span>按时间回看谁扫了商品、补过标签，以及最后确认了什么结果。</span></button>
@@ -954,7 +967,17 @@ if(window.IntersectionObserver&&!reduce){
  const benchObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){benchObserver.disconnect();if(runId===1)compare()}},{threshold:.25});
  benchObserver.observe($('lab'));
 }
-const groups=[reel,story24,walk];
+const refnames={info:'Info　/　商品明细',notes:'Notes　/　补充备注',history:'History　/　操作记录'};
+const refList=all('[data-ref]');
+const refs26={el:$('references26'),btn:$('playRefs26'),name:'演示',list:refList,cl:'playing26',render(i){
+ const k=refList[i].dataset.ref;
+ refList.forEach((b,n)=>press(b,n===i));
+ $('refTitle').textContent=refnames[k];
+ $('refImg').alt=refnames[k];$('refImg').src=media[k];
+ if(refs26.seen)fade($('refImg'))
+}};
+refList.forEach((b,i)=>b.onclick=()=>choose(refs26,i));
+const groups=[reel,story24,walk,refs26];
 function schedule(g){
  clearTimeout(g.timer);g.list.forEach(b=>b.classList.remove(g.cl));
  g.btn.textContent=(g.play?'暂停':'自动')+g.name;
@@ -983,18 +1006,29 @@ if(window.IntersectionObserver){
   const g=groups.find(g=>e.target===g.el);
   if(g){const show=e.isIntersecting&&e.intersectionRatio>=.25;if(g.seen!==show){g.seen=show;schedule(g)}}
   else if(e.target===movie){inMovie=e.isIntersecting&&e.intersectionRatio>=.25;movieStatus()}
-  else if(e.isIntersecting){if(e.boundingClientRect.top>=-40)e.target.classList.add('enter');io.unobserve(e.target)}
+
  }),{threshold:[0,.25]});
  io.observe(movie);groups.forEach(g=>io.observe(g.el));
- if(!reduce)all('section>div, #wire, .findings, .route22, #start .demoBox, .lessons').forEach(x=>io.observe(x))
+ if(!reduce){
+  const visible26=new WeakSet();
+  const appear26=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+   if(isIntersecting){
+    visible26.add(target);
+    target.classList.add('arrive26');
+   }else{
+    visible26.delete(target);
+    if(!target.getAnimations?.().some(a=>a.animationName==='drift26'&&a.playState==='running'))target.classList.remove('arrive26');
+   }
+  }),{rootMargin:'-54px 0px -3% 0px'});
+  all('main>section>div>*').forEach(el=>{
+   el.addEventListener('animationend',e=>{
+    if(e.animationName==='drift26'&&!visible26.has(el))el.classList.remove('arrive26')
+   });
+   appear26.observe(el)
+  })
+ }
 }else{inMovie=true;movieStatus()}
-const refnames={info:'Info　/　商品明细',notes:'Notes　/　补充备注',history:'History　/　操作记录'};
-all('[data-ref]').forEach(b=>b.onclick=()=>{
- const k=b.dataset.ref;
- all('[data-ref]').forEach(x=>press(x,x===b));
- $('refTitle').textContent=refnames[k];
- $('refImg').alt=refnames[k];$('refImg').src=media[k];fade($('refImg'))
-});
+
 
 (()=>{
  const el=k=>document.getElementById('w'+k);
