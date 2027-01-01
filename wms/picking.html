@@ -1,0 +1,1094 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1"><title>03 拣货与补货 · WMS 2.0</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}body{margin:0;color:#1d1d1f;font:clamp(16px,1.16vw,21px)/1.8 "Source Han Sans SC","思源黑体","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--blue:#1677ff;--line:#dcdce1}header{position:sticky;top:0;z-index:4;background:#fffffff5;border-bottom:1px solid var(--line)}nav,section,footer{width:min(88.8%,1440px);margin:auto}nav,nav div,footer,.line,.tabs{display:flex;align-items:center;gap:20px}nav,footer{justify-content:space-between;height:60px}nav div{font-size:15px}a{color:inherit;text-decoration:none}a:hover,b,em{color:var(--blue);font-style:normal}section{padding:clamp(44px,5vw,82px) 0;border-bottom:1px solid var(--line)}.line{font-size:14px;gap:12px;margin-bottom:36px}.line:before{content:'';width:9px;height:9px;border-radius:2px;background:var(--blue)}.line i{height:1px;background:var(--line);flex:1}small{color:#68686e;font-size:14px}h1,h2{font-size:clamp(34px,3.5vw,64px);letter-spacing:-.045em;line-height:1.22;margin:0 0 22px}h1{font-size:clamp(44px,5vw,82px)}p{color:#515154;max-width:32em;margin:16px 0 24px}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.stage{display:flex;position:relative;align-items:center;justify-content:center;background:#f5f7fb;border-radius:22px;padding:30px 0;overflow:hidden}.phone{position:relative;width:clamp(210px,17vw,286px);aspect-ratio: .468;overflow:hidden;border:7px solid #1b1d22;border-radius:22px;box-shadow:0 14px 26px #27375b26;background:white}.phone img{position:absolute;max-width:none}button{font:inherit;font-size:15px;cursor:pointer;border-radius:30px;background:white;color:#25262b;padding:9px 19px;border:1px solid var(--line);min-height:44px}button:hover{border-color:var(--blue)}button[aria-pressed=true],.main{background:#0958d9;color:white;border-color:#0958d9}.tabs{gap:8px;flex-wrap:wrap;margin:12px 0}.tabs small{min-width:66px}h3{margin:24px 0 0;font-size:1.32em}.copy{min-height:5.6em}.steps{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);margin:28px 0 16px}.steps button{border:0;border-top:3px solid var(--line);border-radius:0;padding:10px 0;background:none}.steps button[aria-pressed=true]{color:#0958d9;border-color:var(--blue);font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0;width:min(100%,340px);background:#24334d;padding:10px;border-radius:14px}.grid div{background:#f0f4fa;text-align:center;border-radius:5px;padding:14px 0;font-weight:bold}.grid .hot{background:#ffad25;color:#221d12;animation:pulse .7s ease-out}.dark{background:#111113;color:white;--line:#404044}.dark p,.dark small{color:#ccc}footer{height:94px}.in{animation:rise .85s cubic-bezier(.18,.78,.21,1) both}@keyframes rise{from{opacity:.18;transform:translateY(48px)}}@keyframes pulse{50%{box-shadow:0 0 0 6px #ffc65a77}}#menu{display:none}
+@media(max-width:800px){.pair{grid-template-columns:1fr;gap:24px}.stage{padding:20px 0}.phone{width:174px}.stage{padding:12px 0}.pair{gap:16px}.tabs{gap:5px}.line{margin-bottom:24px}.line small{font-size:11px}nav div{display:none}#menu{display:block;border:0;font-size:23px;padding:0}nav.open div{display:grid;position:absolute;top:60px;left:0;width:100%;padding:24px 6%;background:white;box-shadow:0 14px 20px #0001}.steps button{font-size:13px}.tabs button{padding:8px 10px;font-size:14px}.copy{min-height:0}footer{font-size:14px}.grid div{padding:7px}.stage{order:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+nav div>a:first-child{font-weight:700;color:#0958d9}nav a:hover{color:var(--blue)}
+#start{padding-block:clamp(42px,5vw,92px)}.hero{grid-template-columns:43fr 57fr;gap:3vw}.hero img{width:100%;display:block}.hero h1{font-size:clamp(19px,1.65vw,28px);margin-bottom:24px}.hero h2{font-size:clamp(34px,3.7vw,64px)}.hero p:last-child{margin-bottom:0}
+.lead{margin-bottom:32px}.lead p,.lead h2{margin:0}.pair>*{min-width:0}.pathbar{display:flex;margin:22px 0 26px;gap:9px}.pathbar button{flex:1;font-size:clamp(14px,1.16vw,20px);padding:14px 0;border:0;border-top:3px solid #dfe3ea;border-radius:0;color:#535a69;background:white;text-align:left}.pathbar button[aria-pressed=true]{color:#0958d9;border-color:var(--blue);font-weight:700}
+.walkbox{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center}figure{margin:0}figcaption{font-size:13px;color:#68686e;margin-top:8px}figure svg{width:100%;display:block}.walkbox h3{font-size:clamp(22px,1.8vw,32px);margin:8px 0}.walkbox p{margin:6px 0 18px}.answer{border-top:1px solid var(--line);padding-top:18px}#pos,.three small{color:#0958d9;font-weight:600}#worker,#trail,#face,#sight,#putbin,#target{transition:all .82s cubic-bezier(.2,.8,.25,1)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.three article{border-top:1px solid var(--line);padding-top:24px}.three h3{font-size:1.21em;margin:8px 0}.three p{font-size:.95em;margin:10px 0 14px}.three strong{font-size:.95em}
+.dark .three small{color:#91caff}.last img{display:block;align-self:end;justify-self:center;width:min(76%,340px);border-radius:48% 48% 0 0}.last h2{font-size:clamp(31px,3vw,54px)}#end{padding-bottom:0}.last{grid-template-columns:4fr 6fr}.last article{padding-bottom:24px}.dark footer{justify-content:flex-start}.dark footer strong{font-size:1.5em}.dark footer a{margin-left:auto;background:white;color:black;border-radius:50%;width:46px;height:46px;display:grid;place-items:center}.stage{background:linear-gradient(145deg,#f6f7f9,#edf1f8)}.grid .hot{animation:pulse 1.4s ease-out infinite}.anchor{color:#0958d9;font-size:14px}.tabs small{color:#484854}
+@media(min-width:801px){#walkNext{min-width:124px}.walkbox article{min-height:350px}nav div{gap:clamp(10px,1.7vw,32px)}}
+@media(max-width:940px){nav div{font-size:13px}.three{gap:2.6vw}}
+@media(max-width:800px){.hero,.walkbox,.last,.three{grid-template-columns:1fr}.hero img{max-width:530px;margin:auto}.hero h1{margin-bottom:12px}.hero h2{font-size:clamp(31px,7.8vw,50px)}.walkbox{gap:20px}.pathbar{gap:5px;margin-bottom:12px}.pathbar button{white-space:pre-line;text-align:center;line-height:1.6;font-size:13px;padding:8px 0}.walkbox h3{margin:0}.walkbox p{margin:4px 0 10px}.three article{padding-top:15px}.last img{order:2;width:62%}.last article{padding:0}.dark footer{gap:10px}.dark footer strong{font-size:18px}.dark footer small{font-size:12px}.dark footer small:first-child{display:none}#menu{font-size:16px;font-weight:600}.grid{max-width:235px;margin:10px 0}.pair h2{font-size:clamp(28px,7.8vw,42px)}.line{gap:7px}.line small{font-size:10px}.stage{padding:17px 0}.lead{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){#worker,#trail,#face,#sight,#putbin,#target{transition:none}.grid .hot{animation:none}}
+.mapLayout{display:grid;grid-template-columns:1.7fr 1fr;gap:6%;align-items:center;margin-top:48px}
+.tree{position:relative;width:100%;aspect-ratio:1000/488}
+.routes{position:absolute;width:100%;height:100%;inset:0}
+.routes>path{fill:none;stroke:#9bacc2;stroke-width:1.5;marker-end:url(#arr3);transition:stroke .25s;vector-effect:non-scaling-stroke}
+.routes>path.chosen{stroke:#1677ff;stroke-width:2.3}
+.tree button,.shared{position:absolute;top:var(--y);left:var(--x);width:25%;height:13.5%;display:grid;place-items:center;transform:translate(-50%,-50%);min-height:0;border-radius:13px;padding:0;white-space:nowrap;color:#105492;font-size:clamp(14px,1.24vw,21px);font-weight:600;background:#e8f5ff;border:1px solid #d2e5f2;transition:background .25s}
+.tree button:nth-last-child(-n+4){width:17.7%}
+.tree button[aria-pressed=true]{background:#0958d9;border-color:#0958d9;color:white}
+.tree button:hover{border-color:#1677ff}
+.shared{--x:14.2%;--y:65%;width:22%;height:auto;background:#fff;border-radius:30px;font-size:clamp(11px,.96vw,16px);padding:3px 0}
+.caption{display:block;margin-top:24px;color:#666}.scene{border-left:1px solid var(--line);padding:25px 0 25px 9%}.scene small,.scene a{color:#0958d9;font-weight:600}.scene h3{margin:15px 0 12px;line-height:1.4;font-size:clamp(23px,2vw,35px)}.scene p{margin:0 0 23px;min-height:7.2em}.scene a{display:inline-block;padding:7px 0;border-bottom:1px solid #9ec3ff}
+.branch{display:flex;align-items:center;gap:32px;margin:0 0 38px}.branch h2{font-size:clamp(38px,4.2vw,74px);margin:0;line-height:1.25;flex-shrink:0}.branch p{max-width:37em;margin:0;padding-left:32px;border-left:1px solid var(--line)}
+.branch + .pair h3:first-child{font-size:clamp(25px,2.15vw,40px);margin:0;line-height:1.35}
+#base .line,#modes .line{margin-bottom:22px}
+#base .stage,#modes .stage{position:relative}
+#cart .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 7px;background:none;width:245px;padding:15px 9px 28px;border-radius:0;position:relative;margin:7px 0 10px;isolation:isolate}
+#slots:before{content:'';position:absolute;inset:24px 0 21px;border:5px solid #52667f;border-top:0;background:linear-gradient(transparent calc(50% - 5px),#52667f calc(50% - 5px) 50%,transparent 50%);z-index:-2}
+#slots:after{content:'';position:absolute;bottom:2px;left:15px;width:18px;height:18px;border-radius:50%;background:#34465e;box-shadow:196px 0 #34465e;z-index:-1}
+#slots>div{border-radius:2px 2px 7px 7px;background:#d8ebff;border:1px solid #a3c8f9;color:#154f87;padding:12px 0 8px;position:relative;box-shadow:inset 0 -4px #19487913;font-size:16px}
+#slots>div:before{content:'';position:absolute;left:-3px;right:-3px;top:-5px;height:8px;background:#96bcf6;border-radius:2px}
+#slots>div.hot{background:#ffc758;color:#4b3200;border-color:#ffad25}#slots>div.hot:before{background:#ef941c}
+.caution{display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-top:1px solid var(--line);margin-top:40px;padding-top:28px}.caution h3{margin:0}.caution p{margin:8px 0 0}
+#cart article>p{margin:10px 0}.mini{font-size:.89em;color:#56565b}
+#cart .stage{align-self:stretch}
+#hint{min-height:2em}
+#base,#modes,#walk,#cart{padding-block:clamp(44px,4.4vw,72px)}
+@media(max-width:960px){.mapLayout{grid-template-columns:1fr;gap:20px;max-width:710px;margin:28px auto 0}.scene{border:0;border-top:1px solid var(--line);padding:16px 0 0}.scene p{min-height:0;margin-bottom:8px}.scene h3{margin:6px 0}.tree button{font-size:16px}.branch h2{font-size:38px}}
+@media(max-width:800px){.branch,.caution{display:grid;gap:14px}.branch{margin-bottom:24px}.branch p{border:0;padding:0}.branch h2{font-size:clamp(33px,8.6vw,49px)}.branch+.pair h3:first-child{font-size:22px}.tree{height:clamp(288px,61vw,350px);aspect-ratio:auto}.tree button{font-size:clamp(12px,3.5vw,17px);border-radius:9px;min-height:40px}.shared{font-size:clamp(10px,2.8vw,14px);width:23.5%}.caption{font-size:12px;margin-top:14px}.scene p{font-size:15px}.scene{min-height:225px}#slots{margin-inline:auto!important}.caution{gap:26px}.mapLayout{margin-top:20px}.caution h3{font-size:20px}.tree button:nth-last-child(-n+4){width:18%}#cart .pair{gap:12px}}
+section,#base,#modes,#walk,#replen,#verify{border:0;padding-block:clamp(35px,3.5vw,64px)}
+#start{padding-bottom:2vw}.branch p,.scene,.answer,.three article{border:0;padding:0}.scene{padding-right:3%}.scene p{min-height:6em}.mapLayout{margin-top:32px}
+.tree{aspect-ratio:1000/400}.tree button{height:14%;width:28%;border-radius:10px}.tree button.leaf{width:14.7%}
+.branch{gap:5vw}.branch p{max-width:42em}
+#after .line,#walk .line{margin-bottom:26px}
+.demo h3,.entry h3,.cartintro h3,.runhead h3,.sync h3{font-size:clamp(22px,1.9vw,32px);line-height:1.38;margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0 22px}
+.flow button,.play{border:0;padding:6px 0;border-radius:0;background:transparent;color:#56585f;position:relative;font-size:clamp(14px,1.06vw,18px)}
+.flow button[aria-pressed=true],.play,.play:hover{background:none;color:#0958d9;font-weight:600}
+.flow button[aria-pressed=true]::after{content:'';position:absolute;bottom:0;left:0;height:2px;width:100%;background:#1677ff}
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px}.status small,#guideTitle+small,.cartintro small,.sync small{font-weight:600;color:#0958d9}
+.readout{min-height:9em}.readout h4{margin:6px 0;font-size:1.26em;line-height:1.42}.readout p{margin:6px 0}.stage{min-width:0}
+.phone{box-sizing:content-box;aspect-ratio:1/2.164;border:6px solid #202226;border-radius:21px;width:clamp(204px,16.5vw,274px);box-shadow:0 12px 24px #1d365523}
+.phone img{display:block}.phone:before{content:none}
+.stage.duo{gap:1.3vw}.duo .phone,.cartintro .phone{width:clamp(148px,13.8vw,235px);border:4px solid #252831;border-radius:14px}
+.duo span{color:var(--blue);font-size:1.4em}
+.aside{margin-top:24px}.aside summary{color:#0958d9;font-weight:600;cursor:pointer;display:flex;gap:12px;align-items:center;list-style:none;padding:12px 0}.aside summary::-webkit-details-marker{display:none}.aside summary:before{content:'＋';border-radius:50%;color:#0958d9;background:#eef6ff;display:grid;place-items:center;width:34px;height:34px;flex:none}.aside[open] summary:before{content:'−'}.aside .entry{margin-top:22px}
+.cartintro{display:grid;grid-template-columns:1.6fr auto 1fr;gap:3.2vw;align-items:center}.cartintro>img{width:100%}.cartintro h3,.sync h3{margin-top:8px}.cartintro p:last-child,.entry p:last-child{margin-bottom:0}
+#cart{margin-top:clamp(32px,4vw,64px)}.runhead{display:flex;justify-content:space-between;align-items:center;gap:14px}.play{flex:none}
+.sync{display:grid;grid-template-columns:1.8fr auto 1fr;gap:3.2vw;align-items:center}
+.sync article{min-height:18em}.sync p{margin:10px 0 14px}.sync .phone{width:clamp(171px,15.6vw,254px)}
+.sync b{color:#0958d9}.sync figure{min-width:0}
+#putbin.lit,.blink{animation:shine 1.2s ease-in-out infinite}
+.blink{position:absolute;top:33.6%;left:61%;width:31%;height:10%;border-radius:4px;box-shadow:inset 0 0 10px 3px #ffeabc;background:#ffd4604d}
+@keyframes shine{0%,100%{opacity:1}50%{opacity:.36}}
+#cart.hold *{animation-play-state:paused!important}
+.guides{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin-bottom:32px}
+.guides button{background:transparent;border:0;color:#222;border-radius:0;text-align:left;display:block;padding:0;min-width:0}
+.guides button strong{display:block;font-size:1.22em;margin:12px 0 3px}.guides button>span:last-child{font-size:.97em;color:#565860}
+.guides button[aria-pressed=true] strong{color:#0958d9}.guides button[aria-pressed=true] strong:after{content:'　●';font-size:.6em;vertical-align:middle}
+.art{display:block;position:relative;aspect-ratio:1.7;overflow:hidden;border-radius:13px;background:#f5f7fb;transition:transform .35s}
+.art img{position:absolute;width:100%;top:-70.5%;left:0}.guides button:hover .art{transform:translateY(-4px)}.art.icons{display:flex;align-items:center;justify-content:center;gap:10%}.art.icons span{width:32%;aspect-ratio:1;overflow:hidden;position:relative;border-radius:50%}.art.icons img{width:468.75%;left:-30%;top:-310%}
+.cardSummary{display:grid;gap:16px;justify-items:center;width:82%;padding-block:55px;text-align:center}.cardSummary small{font-size:13px}.cardSummary strong{font-size:1.16em}.pile{width:min(270px,92%);min-height:166px;display:grid;align-content:center;gap:6px;background:white;box-shadow:0 9px 0 -4px #e2e7ed,0 17px 0 -8px white,0 16px 26px #2138571f;border-radius:13px;margin-bottom:20px}.pile b{font-size:1.5em}.pile.done{box-shadow:none}.pile.done b{color:#237804}
+.demo .stage{min-height:calc(clamp(204px,16.5vw,274px) * 2.164 + 72px)}
+#verify .three{margin-top:38px}.dark footer{border-top:1px solid #36363b}
+@media(max-width:1100px){.sync{grid-template-columns:1.4fr auto 1fr;gap:2vw}.cartintro{gap:2vw}.sync p,.cartintro p{font-size:15px}.sync h3{font-size:21px}.tree button{font-size:14px}.duo{gap:7px!important}.guides button>span:last-child{font-size:13px}}
+@media(max-width:960px){.mapLayout{gap:16px}.scene{min-height:138px;padding:0}.scene p{min-height:0;max-width:100%}.tree{height:clamp(265px,41vw,320px)}}
+@media(max-width:800px){
+section,#base,#modes,#walk,#replen,#verify,#start{padding-block:32px}
+.branch{gap:10px}.branch p{margin:0}.tree button{font-size:clamp(12px,3.4vw,16px);min-height:36px}.tree button.leaf{width:14.7%}.scene{min-height:158px}
+.pair.entry,.demo{grid-template-columns:1fr;gap:18px}.stage.duo{gap:3vw!important}.stage.duo .phone{width:min(33vw,205px);border-width:3px;border-radius:11px}.phone{width:min(54vw,228px)}
+.demo .stage{min-height:calc(min(54vw,228px) * 2.164 + 46px)}.flow{margin:12px 0 8px;gap:3px 14px}.flow button{min-height:38px;font-size:14px}.readout{min-height:8em}.readout p{font-size:15px}.demo h3,.runhead h3,.cartintro h3,.entry h3{font-size:21px}.demo p{margin-bottom:8px}
+.cartintro{grid-template-columns:1.55fr auto;gap:16px}.cartintro article{grid-column:1/-1}.cartintro .phone{width:min(30vw,168px);border-width:3px}.sync{grid-template-columns:minmax(0,1fr) auto;gap:18px 12px}.sync article{grid-column:1/-1;min-height:13.5em}.sync .phone{width:min(32vw,170px);border-width:3px;border-radius:12px}.sync figcaption{font-size:11px}.pathbar button{white-space:normal;line-height:1.5;font-size:12px}.pathbar{margin-top:12px}.runhead h3{font-size:19px}.sync h3{font-size:19px}.sync p{margin:3px 0 7px}
+.guides{grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}.guides button strong{margin:6px 0 0;font-size:16px}.guides button>span:last-child{font-size:12px}.art{border-radius:8px}
+.aside summary{font-size:15px}.three{gap:22px}.three article{padding:0}.line{margin-bottom:20px}
+}
+@media(max-width:420px){.tree button{font-size:12px}.line small{font-size:9px}.sync{grid-template-columns:minmax(0,1fr) auto}.sync .phone{width:29vw}.sync figcaption{line-height:1.45}.flow{gap:3px 12px}}
+@media(prefers-reduced-motion:reduce){#putbin.lit{opacity:1!important}}
+.diagram{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f3f7fb}.diagram strong{font-size:clamp(25px,3vw,42px)}.diagram span,.diagram small{font-size:clamp(11px,1.1vw,14px)}.diagram span{color:#995715}
+.tree,.mapLayout>*{min-width:0;max-width:100%}
+@media(max-width:960px){.tree{aspect-ratio:auto}.mapLayout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.pair,.hero,.last{grid-template-columns:minmax(0,1fr)}.tree button{border-radius:7px}.tree .leaf{font-size:clamp(12px,3.3vw,16px)}.art{width:100%}.sync>.phone{min-width:0}.sync figure svg{width:100%}}
+
+#cart.hold #putbin.lit{animation:none;opacity:1!important}
+.aside+.aside{margin-top:0}
+@media(max-width:480px){.pathbar button{padding-inline:0}.runhead h3{font-size:clamp(16px,5vw,19px)}.sync article{min-height:235px}.readout{min-height:150px}}
+.lane{margin:2.6vw 0 0}.laneTitle{display:flex;align-items:center;gap:3.4vw;margin-bottom:20px}.laneTitle h3{font-size:clamp(24px,2.1vw,34px);letter-spacing:-.035em;line-height:1.4;margin:0;flex:none}.laneTitle p{max-width:none;margin:0;line-height:1.72;font-size:.96em}
+.rail{display:grid;position:relative;align-items:stretch;gap:15px 3.1%;grid-template-columns:repeat(5,minmax(0,1fr));isolation:isolate}
+.rail svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bRoute{grid-auto-flow:column;grid-template-rows:1fr 1fr}
+.node{font-size:clamp(15px,1.22vw,20px);display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.5;gap:3px;min-height:clamp(74px,6.3vw,102px);padding:12px 2px;background:#f4f6fa;border-radius:12px;font-weight:650}
+.node small{color:#525e71;font-size:.82em;font-weight:400}
+.node.pick{background:#1266df;color:white}.pick small{color:white}.node.finish{color:#0958d9;background:#ebf4ff}
+.node.units{font-size:clamp(13px,1.06vw,18px);font-weight:500}.units span{display:flex;gap:10px;width:8em;padding-left:.2em}
+.cRoute{padding-bottom:44px}.again{font-size:13px;color:#0958d9;background:white;position:absolute;transform:translate(-50%,-50%);padding-inline:8px;white-space:nowrap}
+.explain small{color:#0958d9;font-weight:600}.explain h3{margin-top:8px}.explain p{margin:10px 0 20px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}.parts h3{margin:18px 0 6px;font-size:1.18em}.parts p{margin:0;font-size:.97em}.spec{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:175px;background:#f5f7fa;border-radius:15px;line-height:1.3;font-size:17px}
+.spec strong{font-size:38px;letter-spacing:-.025em}.spec>span{font-size:14px;color:#495565}.meter{width:66%;height:6px;border-radius:5px;background:#dce1ea;overflow:hidden}.meter i{display:block;height:100%;width:60%;background:#1677ff;transition:width .55s ease}
+.binEx{display:grid;grid-template-columns:1fr 1fr;gap:5px}.binEx span{font-weight:600;min-width:62px;background:#deebff;text-align:center;padding:8px;border-radius:5px;color:#234774}
+.hasScan #placeEx strong{color:#22843c}.hasScan .meter i{width:80%}.hasScan .binEx span:nth-child(2){background:#ffb338;color:#291900}
+.sampleCtrl{display:flex;justify-content:center;gap:22px;align-items:center;margin-top:24px}.sampleCtrl button{min-width:140px;color:#0958d9;font-weight:600;background:white;border-color:#b4d1ff}.sampleCtrl button:hover{background:#eef6ff}
+.sampleCtrl button:focus-visible,.flow button:focus-visible,.guides button:focus-visible{outline:3px solid #1677ff;outline-offset:3px}
+nav div>a:first-child{color:inherit;font-weight:inherit}nav div>a[aria-current=location]{color:#0958d9;font-weight:700}
+#topBar{position:absolute;bottom:-1px;height:2px;background:var(--blue);width:100%;transform:scaleX(0);transform-origin:left;pointer-events:none}
+#map a{color:#0958d9}.dark .three h3{line-height:1.5}
+@media(max-width:1050px){.node small{font-size:12px}.laneTitle{gap:20px}.parts{gap:20px}.sync .phone{width:16vw}}
+@media(max-width:900px){
+nav div{display:none}#menu{display:block;border:0;font-size:16px;padding:0;font-weight:600}nav.open div{display:grid;position:absolute;top:60px;left:0;width:100%;padding:12px 6% 24px;background:white;box-shadow:0 14px 20px #0001;max-height:calc(100dvh - 60px);overflow:auto;gap:0;font-size:16px}nav.open div a{display:block;padding-block:8px;min-height:44px}
+.node small{font-size:11px}.node.units{font-size:12px}.again{font-size:12px;padding-inline:4px}.laneTitle p{font-size:15px}
+}
+@media(max-width:800px){.sync .phone{width:min(31vw,178px)}.laneTitle{display:block}.laneTitle p{margin:6px 0}.lane{margin-top:26px}.parts{grid-template-columns:1fr}.parts article{display:grid;grid-template-columns:35% 1fr;column-gap:16px;align-items:center}.parts h3{margin:0 0 4px;align-self:end;font-size:18px}.parts p{font-size:14px;align-self:start;line-height:1.7;max-width:none}.spec{height:100%;min-height:130px;grid-row:1/3;gap:8px}.spec strong{font-size:26px}.binEx span{min-width:36px;padding:6px}.spec>span{font-size:12px}.sampleCtrl{justify-content:space-between;gap:8px}.sampleCtrl button{min-width:102px;font-size:14px;padding:6px 11px}.sampleCtrl small{font-size:12px}.branch{margin-bottom:20px}.entry p{margin:12px 0}.entry p:last-child{margin-bottom:0}.reveal5.in{animation-duration:.78s}}
+@media(max-width:740px){
+.rail{row-gap:22px}.node{border-radius:9px;min-height:60px;padding:8px 3px}.node small{font-size:12px}
+.cRoute{grid-template-columns:minmax(0,1fr);padding:0 32% 0 0}.cRoute .node{flex-direction:row;gap:10px}.cRoute .node small{font-size:12px}.again{width:3.2em;padding:0;text-align:center;white-space:normal;line-height:1.4}
+.bRoute{grid-template-columns:1fr 1fr;grid-auto-flow:row;grid-template-rows:auto}.node.units{font-size:14px}
+}
+@media(max-width:360px){.node{font-size:14px}.node small,.cRoute .node small{font-size:11px}.node.units{font-size:13px}.parts article{column-gap:12px}.cRoute .node{gap:6px}.spec>span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+p{text-wrap:pretty}.rail .node small{line-height:1.45}.hero img,.cartintro>img,.last img{height:auto}#swap{touch-action:manipulation}#start .hero{grid-template-columns:42fr 58fr;gap:1.6vw}
+#start .hero h2{font-size:clamp(32px,3.67vw,60px);letter-spacing:-.052em}
+#start .hero p{max-width:28em}
+.questions{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:clamp(32px,3.2vw,52px)}
+.questions small,.cartPair6 small,#trip small{color:#0958d9;font-weight:650}
+.questions h3,.cartPair6 h3,#trip h3{margin:9px 0;line-height:1.45;font-size:clamp(20px,1.65vw,30px);letter-spacing:-.025em}
+.questions p,.cartPair6 p,#trip p{margin:6px 0 0;font-size:.98em}
+.track{display:flex;gap:0;counter-reset:stage6;margin:0 0 clamp(24px,2.8vw,48px)}
+.track button{counter-increment:stage6;border:none;background:transparent;color:#444953;position:relative;flex:1;display:grid;justify-items:center;gap:9px;font-size:clamp(15px,1.18vw,21px);padding:0 0 6px;line-height:1.5;font-weight:550;border-radius:6px}
+.track button:before{display:grid;place-items:center;content:counter(stage6);font-size:16px;font-weight:650;color:#0958d9;background:white;border:1.5px solid #a7cafa;width:38px;height:38px;box-sizing:border-box;border-radius:100%;transition:background .4s,color .4s;z-index:1}
+.track button:not(:last-child):after{position:absolute;content:'';top:18px;left:50%;width:100%;background:#cfe1f9;height:2px}
+.track button[aria-pressed=true],.track button:hover{color:#0958d9}
+.track button[aria-pressed=true]:before{background:#1677ff;border-color:#1677ff;color:#fff;box-shadow:0 0 0 6px #eaf3ff}
+.tripGrid{display:grid;align-items:center;grid-template-columns:1.32fr 1fr;gap:6vw}
+.tripGrid article{min-width:0;padding-bottom:18px}.tripGrid figcaption{font-size:13px}.tripGrid p{min-height:5.6em}
+#trip h3{font-size:clamp(22px,2vw,32px);min-height:1.5em;margin-bottom:0;text-wrap:balance}
+.feedback6{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f4f7fc;border-radius:12px;padding:16px 22px;margin-top:20px}
+.feedback6 strong{font-size:clamp(21px,2.2vw,36px);letter-spacing:-.04em;line-height:1.35}.feedback6 span{font-size:clamp(14px,1.12vw,18px);color:#405474;text-align:right}
+#plan6 rect,#plan6 text,#data6{transition:fill .38s,color .38s}
+#base .cRoute{margin-bottom:24px}
+.cartPair6{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:26px 3vw 0;align-items:start;justify-items:center}
+.cartPair6 figure{grid-column:1/-1;width:100%;margin-bottom:-3vw}
+.tote6{margin:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4vw;justify-items:center}
+.tote6 div{width:min(84%,250px);overflow:hidden;aspect-ratio:1/1;position:relative}
+.tote6 img{display:block;height:100%;width:200%;position:absolute;left:0;object-fit:contain}.tote6 div+div img{left:-100%}
+.cartPair6 figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cartPair6 article{max-width:25em;width:100%;text-align:center}.cartPair6 article p{margin-inline:auto;font-size:.95em}
+.compare6 .rail{margin-top:24px}.compare6{margin-top:32px}.resume6 .phone{width:min(16vw,220px)}
+#replen .guides button>span:last-child{display:block}
+@media(min-width:901px) and (max-width:1060px){nav div{gap:1.25vw;font-size:13px}}
+@media(max-width:1000px){.questions{gap:24px}.questions h3{font-size:19px}.tripGrid{gap:3vw}.feedback6{padding:14px}.tripGrid p{min-height:7.3em}.method6 p{font-size:15px}}
+@media(max-width:800px){
+#start .hero{grid-template-columns:minmax(0,1fr);gap:18px}#start .hero h2{font-size:clamp(29px,8.2vw,46px)}#start .hero p{max-width:none;margin-top:10px;margin-bottom:10px}#start img{justify-self:center;max-width:570px}
+.questions{grid-template-columns:1fr;gap:21px;margin-top:22px}.questions h3,.cartPair6 h3{margin:4px 0}.questions p{max-width:none;margin:4px 0}.questions small{font-size:13px}
+.tripGrid{grid-template-columns:1fr;gap:14px}.tripGrid p{min-height:5.5em;max-width:none}#trip h3{font-size:21px;min-height:0;margin-top:3px}.tripGrid article{padding:0}.tripGrid figure{max-width:545px;justify-self:center}.tripGrid figcaption{font-size:12px}.feedback6{margin-top:10px}
+.track button{font-size:clamp(12px,2.7vw,16px);line-height:1.4}.track button:before{width:30px;height:30px;font-size:13px}.track button:not(:last-child):after{top:14px}
+.cartPair6{padding:22px 0 0;gap:12px 14px}.cartPair6 article{text-align:left}.cartPair6 figure{margin:0}.cartPair6 small{font-size:12px}.cartPair6 h3{font-size:17px}.cartPair6 article p{font-size:14px;line-height:1.68;margin-left:0}.cartPair6 small span{display:block}.cartPair6 small i{display:none}.resume6 .phone{width:min(55vw,220px)}
+#base .cRoute{margin:20px 0 24px}.method6 article h3{margin-top:3px}.method6 article p{margin-top:6px;margin-bottom:14px}
+}
+@media(max-width:460px){.track{margin-left:-5px;margin-right:-5px;margin-bottom:14px}.track button{font-size:12px;letter-spacing:-.04em}.tripGrid p{min-height:6em;font-size:15px}.cartPair6 h3{font-size:16px}.cartPair6 small{font-size:13px}.feedback6 strong{font-size:20px}.feedback6 span{font-size:13px}.feedback6{padding:13px 11px}}
+@media(max-width:355px){#start .hero h2{font-size:8vw}.track button{font-size:11px}.cartPair6 h3{font-size:15px}.tripGrid p{min-height:7.2em}}
+.hero img{height:auto}
+.questions{gap:30px 3vw}
+.questions article{padding:0}
+.method6{margin-block:40px}
+.deck7{perspective:940px;isolation:isolate;background:radial-gradient(ellipse at 50% 85%,#d3e0f7,#f3f6fb 75%)}
+.deck7>div{position:absolute;inset:0;display:grid;place-items:center;transition:transform .87s cubic-bezier(.2,.76,.17,1),opacity .58s;pointer-events:none}
+.deck7 .cardSummary{max-width:290px}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw;margin-top:28px}
+.pieces article>div{height:clamp(185px,17vw,270px);background:#f4f7fb;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;margin-bottom:20px}
+.pieces img{width:93%;height:100%;object-fit:cover;object-position:50% 21%}
+.pieces [data-pic=goods]{object-fit:contain;mix-blend-mode:multiply;padding:18px}
+.pieces [data-pic=confirm]{object-position:50% 51%;width:100%}
+.pieces small{color:#0958d9;font-weight:600}
+.pieces h3,.caption7 h3{margin:6px 0;font-size:1.24em}
+.pieces p,.caption7 p{margin:6px 0}
+#filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+#filters [aria-pressed=true]{background:#0958d9;color:white;border-color:#0958d9}
+#sheet{background:linear-gradient(120deg,#eaf1fc,#f4f7fb 70%,#dbe6fb);border-radius:20px;overflow:clip;perspective:1500px}
+.strip7{display:flex;justify-content:center;gap:2%;transform:rotateX(12deg) rotateZ(-9deg);padding:4% 0}
+#sheet button{display:block;border:none;padding:0;border-radius:9px;overflow:hidden;cursor:zoom-in;transition:transform .54s cubic-bezier(.2,.85,.25,1);box-shadow:0 18px 28px #28487521,0 3px 2px #34548229}
+.strip7 button{width:17%;flex:none;transform:translateY(calc((var(--j) - 2)*4%))}
+#sheet img{display:block;width:100%;height:auto}
+.prints7{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:3%}
+#sheet .prints7 img{height:clamp(130px,12vw,210px);object-fit:contain;padding:12px}
+#sheet button:is(:hover,:focus-visible){transform:translateY(-4%) scale(1.07);z-index:3}
+@media(prefers-reduced-motion:no-preference){
+.in #sheet button{animation:stack7 .82s cubic-bezier(.17,.78,.15,1) calc(var(--j)*65ms) backwards}
+@keyframes stack7{from{transform:translate3d(-45px,135px,-100px) rotate(10deg);opacity:0}}
+}
+.caption7{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:20px 0}
+.caption7 p{max-width:44em}.caption7 small{flex:none;color:#0958d9}
+#zoom{border:none;border-radius:16px;padding:12px;width:min(550px,95vw)}
+#zoom::backdrop{background:#091123bf}
+#zoom img{height:72vh;object-fit:contain;width:100%}
+#zoom>div{display:flex;align-items:center;justify-content:space-between;font-size:14px;text-align:center}
+#close7{position:absolute;top:10px;right:10px;font-size:20px}
+.num7{font-size:clamp(23px,2.35vw,43px);font-weight:650;letter-spacing:-.04em;line-height:1.55;margin-top:22px}
+.num7 b{color:#67acff}.num7+small{font-size:13px;color:#b5bac4!important}
+#verify details{font-size:.9em;color:#c8cdd6}#verify summary{color:#91caff;cursor:pointer}
+#verify .note7{max-width:none;font-size:14px;margin:32px 0 0;color:#aaaeb7}
+@media(max-width:800px){
+.pieces{grid-template-columns:1fr;gap:22px}.pieces article>div{height:46vw;max-height:270px;margin-bottom:10px}
+.method6{margin-block:20px}.questions{gap:20px}.caption7{display:block}
+#filters button{padding:6px 10px;font-size:14px}
+.strip7{flex-wrap:wrap;transform:rotate(-5deg);gap:12px 3%;padding:10% 0}
+.strip7 button{width:27%}.prints7{grid-template-columns:repeat(2,1fr);gap:9px}
+.num7{font-size:32px;margin-top:10px}#verify .three{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){.deck7>div,#sheet button{transition:none}}
+.pieces article>div{height:auto;aspect-ratio:1.48}
+.pieces [data-pic=a30],.pieces [data-pic=confirm]{width:65%;height:100%;object-position:50% 40%;border-radius:9px}
+.pieces [data-pic=confirm]{object-position:50% 50%}
+.pieces article:last-child>div{background:#858689}
+.strip7{padding:5.5% 0}
+@media(max-width:800px){.pieces article>div{max-height:none}.flow{gap:4px 12px}.flow button{font-size:13px}.strip7{padding:10% 0}}
+@media(max-width:400px){.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 6px}}
+header nav div a[aria-current]{box-shadow:inset 0 -3px #1677ff;color:#0958d9;font-weight:700}
+nav div a{line-height:60px}
+.dark footer{gap:4vw;height:120px}
+.dark footer strong{font-size:clamp(20px,2.1vw,36px)}
+#dev8{margin-left:auto;background:#eff5ff;color:#13181f;border-radius:50%;width:52px;height:52px;font-size:25px;padding:0}
+#toast8{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:white;color:#222;padding:12px 22px;border-radius:10px;white-space:nowrap;z-index:11}
+#base,#after,#kit{background:#f6f8fc;box-shadow:0 0 0 100vmax #f6f8fc;clip-path:inset(0 -100vmax)}
+#cart{padding:0}
+.tools8,.units8,.key8{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tools8{margin:20px 0 12px}
+.tools8 .play{color:#0958d9;font-weight:600}
+.units8 button{font-weight:650;padding:9px 20px;border:1px solid #dce3ed;border-radius:30px;background:white}
+.units8 [aria-pressed=true]{background:#0958d9;color:white;border-color:#0958d9}
+.row8{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.75%;position:relative;overflow:auto;scrollbar-width:none;padding:4px 0 22px}
+.row8 button,.short8 button{display:block;width:100%;padding:0;border:none;border-radius:0;background:none}
+.row8 .step8{background:#e9eef6;border-radius:10px;padding:10px 0;margin-bottom:20px;color:#252b34;font-size:clamp(15px,1.3vw,20px);transition:.4s}
+.step8 small{display:block;color:inherit;font-size:.78em}
+.row8 [aria-pressed=true]{background:#105ed7;color:white}
+.row8 .phone{border-width:4px;border-radius:16px;box-sizing:content-box;width:90%;margin:auto;box-shadow:0 8px 15px #13284e16}
+.row8 .zoom8{cursor:zoom-in}
+.zoom8:hover .phone{border-color:#166ae3}
+.copy8{margin:0;min-height:3.6em;max-width:52em}
+.next8{position:absolute;inset:8% 2% 12%;border-radius:5px;background:white;display:grid;align-content:center;box-shadow:0 4px 12px #0002;font-size:14px}
+.next8 b{font-size:2em}
+.next8 span{color:#935500}
+.flip8{clip-path:inset(8% 0 11%);animation:fly8 2.5s both}
+@keyframes fly8{0%,24%{opacity:0}28%,54%{opacity:1}82%,100%{opacity:0;transform:translateY(-48%) scale(.93)}}
+.hold .flip8,.hold .blink{animation-play-state:paused}
+.match8{background:#f3f7fd;display:grid;grid-template-columns:29% 61%;justify-content:center;align-items:center;padding:3%;gap:4%;border-radius:18px}
+#gridPhone .phone{width:min(16vw,236px);border-width:4px;margin:auto}
+.match8 svg{width:100%;display:block}
+.key8{padding:2% 5% 0;font-size:clamp(14px,1.25vw,21px)}
+.key8 strong{color:#0958d9}
+.on8>rect,.on8 path,.on8 g rect:first-of-type{fill:#ffa410}
+.on8>rect,.on8 path{stroke:#d97900;stroke-width:2}
+.blink{left:60.4%;top:34%;width:31.35%;height:10.1%;outline:2px solid #fd9400}
+.scan8{position:absolute;left:6%;right:6%;top:10%;height:13%;box-shadow:0 0 0 500px #0a183745;border:2px solid #1677ff;border-radius:6px}
+.lens8{position:absolute;width:75%;top:58%;left:12.5%;overflow:hidden;border-radius:9px;box-shadow:0 0 0 4px white,0 0 0 500px #11214a66;animation:lens8 .6s cubic-bezier(.2,.85,.3,1)}
+@keyframes lens8{from{transform:translate(30%,-80%) scale(.42)}}
+.short8{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;margin:24px 0}
+.short8 button{text-align:left;font-size:.93em;cursor:zoom-in}
+.short8 b{display:block;margin-top:12px;color:#0958d9;font-size:1.1em}
+.short8 span{display:block;aspect-ratio:1.66;overflow:hidden;border-radius:12px;background:#f3f6fa}
+.short8 img{width:62%;margin:auto;display:block;transform:translateY(-28%)}
+.short8 button:first-child img{transform:none}
+#zoom{padding:0;background:none;width:max-content;max-width:94vw;overflow:visible;border-radius:0}
+#zoom img{display:block;width:auto;max-width:90vw;height:auto;max-height:76dvh;margin:auto;border-radius:10px;background:white}
+#zoom>div{color:white;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(90vw,480px);padding-top:6px}
+#zoom button{background:white;color:#191919;border-radius:50%;padding:0;width:38px;height:38px;flex:none}
+#close7{right:0;top:-44px}
+#filters{margin:0}
+#sheet{aspect-ratio:1.75;display:grid;align-items:center}
+.prints7 button{overflow:hidden;aspect-ratio:1.05}
+.prints7 img{object-fit:contain;height:100%;width:100%}
+.caption7{min-height:10em}
+@media(prefers-reduced-motion:no-preference){section .in{animation:glide8 1s cubic-bezier(.16,.78,.21,1) backwards}@keyframes glide8{from{opacity:0;transform:translateY(56px)}}}
+@media(max-width:800px){
+nav div a{line-height:28px}header nav div a[aria-current]{box-shadow:none}
+.row8{grid-template-columns:repeat(5,min(55vw,220px));gap:14px;scroll-snap-type:x mandatory}
+.row8>div{scroll-snap-align:center}
+.units8{gap:6px}.units8 button{font-size:14px;padding:8px 12px}
+.copy8{min-height:8em}
+.match8{grid-template-columns:31% 65%;padding:16px 8px;gap:3%}
+#gridPhone .phone{width:25vw;border-width:2px;border-radius:9px}
+.key8{font-size:11px;gap:4px;padding:0}.key8 strong{font-size:10px}
+.short8{display:block}.short8 button{display:flow-root;margin:14px 0}.short8 span{width:36%;float:left;margin-right:12px;aspect-ratio:1.18}.short8 img{width:88%}.short8 b{margin:2px 0;font-size:15px}
+#sheet{aspect-ratio:.65}.strip7{gap:10px 3%;padding:4% 0}
+.prints7 button{aspect-ratio:1.43}
+.wall7 .tools8{align-items:flex-start}
+.dark footer{gap:14px;height:90px}#dev8{width:40px;height:40px}
+}
+.row8 .step8 b,.row8 .step8 small{color:inherit!important}
+#gridPhone .blink,.on8>rect,.on8 path{animation:pulse8 2.5s infinite ease-in-out}
+@keyframes pulse8{0%,40%,100%{opacity:1}20%,65%{opacity:.52}}
+.map8.hold *{animation-play-state:paused}
+.next8{animation:showNext8 2.5s both}
+@keyframes showNext8{0%,40%{opacity:0}53%,100%{opacity:1}}
+.hold .next8{animation-play-state:paused}
+#gridPhone .blink{box-shadow:0 0 0 2px white;outline:2px solid #d36c00}
+nav .chap8{margin:auto;gap:1.85vw;font-size:14px}
+nav .chap8 button,#arrows8 button{padding:0;border:0;background:none;color:#50535b;font:inherit}
+nav .chap8 button:hover,#arrows8 button:hover{color:#0958d9}
+nav .chap8 #active8{color:#0958d9;border-bottom:3px solid #1677ff;line-height:56px;font-weight:bold}
+#arrows8{display:flex;gap:6px}
+#arrows8 button{width:32px;height:32px;background:#f2f6ff;border-radius:50%;font-size:19px}
+nav #sub8{display:none}
+nav.open #sub8{display:grid;position:absolute;top:60px;left:50%;transform:translateX(-50%);background:white;width:min(92vw,610px);grid-template-columns:1fr 1fr;gap:6px;padding:20px;box-shadow:0 12px 25px #17326119;border-radius:0 0 16px 16px;max-height:75dvh;overflow:auto}
+nav #sub8 a{line-height:44px;padding:0 12px;border-radius:6px;font-size:15px;box-shadow:none}
+nav #sub8 a:hover,nav #sub8 a[aria-current]{background:#edf5ff}
+@media(max-width:1090px){nav .chap8,nav.open .chap8,#arrows8{display:none}#menu{display:block;font-size:16px;border:none;padding:0}nav.open #sub8{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.next8,.flip8{display:none}*{animation:none!important;transition:none!important}}
+nav .chap8 button{border-radius:0}
+/* The foreground stays still. Each panel clips its share of the moving blue sheet. */
+.show8 .row8{gap:1.15%;padding:0 0 14px}
+.row8 .panel9{position:relative;isolation:isolate;border-radius:clamp(10px,1vw,17px);overflow:hidden;background:#e8edf6;--step:clamp(15px,1.29vw,20px);--pad:clamp(10px,1.12vw,18px)}
+.row8 .panel9 .step8,.panel9 .paint9{margin:0;background:none;display:block;font:inherit;font-size:var(--step);line-height:1.55;text-align:left;padding:var(--pad);transition:none;color:#222b39}
+.panel9 .step8 b,.panel9 .paint9 b{display:block;font-weight:700}
+.row8 .panel9 .step8 small,.row8 .panel9 .paint9 small{display:block;font-size:max(.77em,12px);line-height:1.5;margin-top:3px;color:inherit;letter-spacing:0}
+.panel9 .paint9{position:absolute;inset:0;background:#0c63df;color:#fff;pointer-events:none;z-index:1}
+.panel9 .zoom8{position:relative;z-index:2;padding:0 0 var(--pad)}
+.panel9 .zoom8 .phone{width:88%;box-sizing:border-box;aspect-ratio:750/1624;box-shadow:0 6px 16px #17366320;border:3px solid #1d2128;border-radius:12px}
+.panel9 .zoom8 .phone img{object-fit:contain;background:#f6f8fc}
+.panel9:focus-within{outline:2px solid #124eaa;outline-offset:-2px}
+.row8 .zoom8:hover .phone{border-color:#1d2128}
+.row8 button:focus-visible{outline:3px solid #ffad19;outline-offset:-4px;position:relative;z-index:3}
+.panel9 .flip8{animation-name:lift9;animation-duration:2.5s}
+@keyframes lift9{0%,19%{opacity:0}29%,55%{opacity:1}85%,100%{transform:translateY(-55%) scale(.94);opacity:0}}
+.show8.hold .flip8,.show8.hold .next8{animation-play-state:paused}
+.map8 .match8{grid-template-columns:min(70%,680px);padding:clamp(14px,1.5vw,26px) 0}
+.map8 .key8{padding:0 3%}
+.map8 .match8 svg{display:block}
+#cart .units8{margin-right:auto}
+#cart .runhead{gap:24px}
+#cart .blink.spot9{outline:2px solid white;background:none;box-shadow:0 0 0 500px rgba(14,26,46,.36);animation:stay9 1.25s ease-in-out infinite}
+@keyframes stay9{50%{outline-color:#ffa30c;box-shadow:0 0 0 500px rgba(14,26,46,.22)}}
+#cart.hold .blink.spot9{opacity:1}
+#exception .short8{display:grid;max-width:1080px;margin:28px auto 0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:2.4%}
+#exception .short8 button{margin:0;text-align:center;line-height:1.6;color:#525967;text-wrap:balance}
+#exception .short8 span{width:100%;display:flex;justify-content:center;align-items:center;aspect-ratio:auto;border-radius:0;overflow:visible;float:none;margin:0;background:none}
+#exception .short8 img{display:block;transform:none;width:auto;height:auto;max-height:clamp(310px,29vw,415px);max-width:100%;object-fit:contain;border:4px solid #20242d;box-shadow:0 8px 20px #1a31491a;border-radius:15px}
+#exception .short8 b{margin:18px 0 5px;color:#0958d9;display:block}
+#sheet .prints7 img{height:100%;object-fit:contain}
+#sheet .strip7{transform:rotateZ(-5deg);padding:5% 0}
+#sheet .strip7 button{width:16%;transform:none}
+#sheet .strip7 button:hover{transform:translateY(-3%)}
+#sheet .strip7 img{object-fit:contain}
+@media(max-width:800px){
+.show8 .row8{gap:12px;grid-template-columns:repeat(5,min(59vw,224px))}
+.row8 .panel9{--pad:13px;--step:17px}
+.map8 .match8{grid-template-columns:94%}
+.map8 .key8,.map8 .key8 strong{font-size:clamp(12px,2.5vw,16px)}
+#cart .runhead{display:grid;grid-template-columns:1fr auto;gap:12px 6px}
+#cart .runhead h3{grid-column:1/-1}
+#cart .runhead .units8{gap:4px}
+#cart .runhead .units8 button{padding:8px 11px}
+#exception .short8{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:thin;padding:0 0 18px}
+#exception .short8 button{flex:0 0 min(62vw,238px);scroll-snap-align:center;font-size:14px}
+#exception .short8 img{max-height:clamp(280px,88vw,375px)}
+#sheet .strip7{padding:0;transform:none;gap:12px 3%}
+#sheet .strip7 button{width:26%}
+}
+@media(prefers-reduced-motion:reduce){#cart .blink,#putbin.lit{opacity:1!important}}
+
+.row8 .panel9 .paint9 b,.row8 .panel9 .paint9 small{color:#fff!important}
+.row8 .panel9 .step8,.row8 .panel9 .paint9{letter-spacing:normal;font-family:inherit}
+
+#filters button{position:relative;isolation:isolate;overflow:hidden;white-space:nowrap}
+#filters .sweep{position:absolute;inset:0;background:#ffffff30;transform-origin:left;z-index:-1;pointer-events:none}
+.wall7.hold #sheet button{animation-play-state:paused}
+@media(max-width:650px){.wall7 .tools8{display:grid;grid-template-columns:1fr;gap:4px}
+#galleryPlay{grid-row:1;justify-self:end}#filters{display:grid;gap:4px;grid-template-columns:4fr 4fr 2.5fr 4fr 3.4fr}#filters button{padding:8px 1px;font-size:clamp(11px,3.35vw,14px);min-height:38px}}
+.track button:not(:last-child)::after{background:linear-gradient(90deg,#1677ff,#1677ff) left center/0% 100% no-repeat,#d3e2f5;transition:background-size .5s ease}
+.track button.passed::after{background-size:100% 100%}
+.track button.passed::before{border-color:#1677ff;background:#ecf4ff}
+.track button[aria-pressed=true]::before{animation:wave11 1.32s ease-in-out infinite;z-index:2}
+@keyframes wave11{0%,100%{box-shadow:0 0 0 5px #1677ff1f,0 0 0 6px #1677ff18}50%{box-shadow:0 0 0 10px #1677ff2e,0 0 0 18px #1677ff0e;background:#0958d9}}
+#plan6[data-step="1"] #person6 circle:first-child,#plan6[data-step="3"] #person6 circle:first-child{animation:ring11 1.15s ease-out infinite}
+#plan6[data-step="1"] #person6 path,#plan6[data-step="3"] #person6 path{animation:arrow11 1.15s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#plan6[data-step="1"] #origin6{fill:#0958d9}
+#plan6[data-step="3"] #dest6,#plan6[data-step="3"] #badge6{animation:scan11 1.15s ease-in-out infinite}
+#plan6[data-step="4"] #person6 circle:first-child,#plan6[data-step="6"] #person6 circle:first-child{fill:#22843c}
+@keyframes ring11{0%{r:14px;opacity:.48}100%{r:30px;opacity:0}}
+@keyframes arrow11{50%{transform:translateY(-2px) scale(1.38);opacity:.55}}
+@keyframes scan11{50%{opacity:.58;stroke:#1677ff;stroke-width:3px}}
+#cShow .row8{grid-template-columns:repeat(6,minmax(0,1fr));gap:1%}
+.panel9 .zoom8 .phone{width:calc(88% - 6px);aspect-ratio:750/1624;box-sizing:content-box;line-height:0}
+.row8 .panel9 button.zoom8{display:flex;align-items:flex-start;line-height:0}
+.panel9 .zoom8 .phone img{object-position:center top;object-fit:cover}
+.panel9 .zoom8 .phone.home11 img{object-position:center top}
+.target11{position:absolute;top:56.2%;height:10.5%;width:22.5%;left:27.4%;background:#1677ff12;border:2px solid #1677ff;border-radius:5px;box-shadow:0 0 0 200px #142c4e26}
+.panel9:has([aria-pressed=true]) .target11{animation:spot11 1.25s ease-in-out infinite}
+@keyframes spot11{50%{background:#1677ff36;box-shadow:0 0 0 4px #1677ff30,0 0 0 200px #142c4e1a}}
+@media(max-width:980px){#cShow .row8{grid-template-columns:repeat(6,min(59vw,224px));gap:12px}}
+.mobileNext{display:none}
+@media(max-width:1090px){.mobileNext{display:block;text-align:left;color:#0958d9;background:#f0f6ff;border:0;border-radius:6px;padding:10px 12px;font-size:15px}}
+footer strong{cursor:pointer}
+#collection{padding-bottom:20px}
+.exhibit11{text-align:center;container-type:inline-size;position:relative}
+#rings11{--r:32cqw;--h:15.4cqw;position:relative;height:56cqw;max-height:760px;display:grid;align-content:center;gap:1.55cqw;overflow:hidden;perspective:140cqw;background:radial-gradient(ellipse closest-side,#1c293e88,transparent);margin:0 auto 12px;transform-style:preserve-3d}
+.band11{height:var(--h);position:relative;transform-style:preserve-3d;transform:translateZ(calc(0px - var(--r)))}
+.band11 .tile11{position:absolute;top:50%;left:50%;width:calc(var(--h)*.477);height:var(--h);border:none;border-radius:.72cqw;overflow:hidden;background:#fff;padding:0;cursor:zoom-in;box-shadow:0 4px 20px #03050b38}
+.tile11 img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.tile11.art11{height:calc(var(--h)*.64);width:calc(var(--h)*.61);padding:.4cqw}
+.tile11:hover img{transform:scale(1.035)}
+.exhibit11 h2{font-size:clamp(23px,2.3vw,38px);letter-spacing:-.035em;margin:0 0 16px}
+.meta11,.tags11{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;color:#a6adb9;font-size:14px}
+#expand11,.tags11 button{font:inherit;background:none;color:#f8faff;border:1px solid #494b51;border-radius:28px;padding:7px 16px;scroll-margin-top:32px}
+#expand11:hover,.tags11 button[aria-pressed=true]{background:#1766dc;border-color:#1766dc;color:white}
+.tags11{gap:8px;margin:32px auto}
+.prints11{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,46%),1fr));gap:22px 16px}
+.prints11 button{padding:0;border:none;border-radius:0;background:none;color:#d4d9e0;font-size:13px;cursor:zoom-in;line-height:1.45;text-align:left;align-self:start;overflow-wrap:anywhere}
+.prints11 img{display:block;width:100%;aspect-ratio:750/1624;object-fit:contain;background:white;border-radius:9px;margin-bottom:10px}
+.prints11 span{display:block}
+@media(max-width:800px){
+ #rings11{--r:43cqw;--h:24cqw;height:88cqw;gap:2.4cqw;perspective:170cqw}
+ .band11 .tile11{border-radius:1.3cqw}
+ .exhibit11 h2 em{display:block;margin-top:5px}.meta11{gap:10px;font-size:13px}
+ .tags11 button{padding:6px 10px;font-size:13px}
+ .prints11{gap:14px 9px}
+}
+@media(prefers-reduced-motion:reduce){.track button::before,#plan6 *,.target11{animation:none!important}}
+.track button:before{transition:none}
+.track button:not(:last-child):after{pointer-events:none}
+#trip{scroll-margin-top:26px}
+#trip.hold *::before,#trip.hold #plan6 *{animation-play-state:paused}
+.panel9 .zoom8 .phone img{object-fit:fill}
+.panel9 .zoom8 .phone.home11 img{object-fit:cover}
+#zoom>div span{line-height:1.35;overflow-wrap:anywhere}
+#shelf11 .prints11 button:has(img[data-art]) img{aspect-ratio:1}
+
+@media(max-width:365px){.dark footer small:first-child{display:block;font-size:11px}}
+/* Fixed-size targets, including Safari's button defaults. */
+#zoom button,#arrows8 button,#dev8{
+ appearance:none;box-sizing:border-box;display:grid;place-items:center;
+ min-height:0;min-width:0;border:0;flex:none;line-height:1;aspect-ratio:1;
+ padding:0;border-radius:50%;transition:background .18s,color .18s
+}
+#zoom button{width:44px;height:44px;box-shadow:0 2px 12px #08172e22}
+#zoom button:hover{background:#edf5ff;color:#0958d9}
+#zoom button svg{height:21px;width:21px;display:block}
+#zoom #close7{top:-52px;right:0}
+#zoom>div{padding-top:8px;gap:10px}
+#zoom>div span{font-size:14px;text-shadow:0 1px 3px #111b}
+#zoom img{max-height:min(76dvh,calc(100dvh - 146px));max-width:92vw;border-radius:9px}
+#zoom:focus-visible{outline:none}
+#zoom button:focus-visible{outline:3px solid #57a1ff;outline-offset:3px}
+html:has(#zoom[open]){overflow:hidden}
+#toast8{background:#232326;color:white;border:1px solid #ffffff36;font-size:clamp(13px,1vw,16px);border-radius:25px;padding:10px 18px;z-index:100}
+#sub8{max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
+#sub8 .mobileNext{width:100%}
+#sub8 a.mobileNext{color:#0958d9;padding:0 12px}
+@media(min-width:1091px){nav #sub8 .mobileNext{display:none}}
+#rings11 .tile11{min-height:0;min-width:0;padding:0;display:block;border:0;appearance:none;line-height:0;
+ height:var(--h);width:auto;aspect-ratio:var(--ratio);background:transparent}
+#rings11 .tile11.art11{height:calc(var(--h)*.59);background:white}
+#rings11 .tile11 img,.prints11 .photo12 img{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;border-radius:0;transform:none}
+#rings11 .tile11.inset12 img,.prints11 .photo12.inset12 img{top:0;left:-6.4%;width:112.8%;height:103.448276%}
+.prints11 .photo12{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ratio);border-radius:9px;margin-bottom:10px}
+.prints11 .photo12.art11{background:white}
+#rings11 .tile11:hover{box-shadow:0 0 0 2px #98c4ff,0 12px 26px #08173340}
+.paper12{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#zoom .image12{position:relative;display:block;overflow:hidden;border-radius:9px;width:max-content;max-width:92vw}
+#zoom .image12.inset12{width:min(92vw,35.0985dvh,calc((100dvh - 146px)*.46182));aspect-ratio:750/1624;background:#f6f7fb}
+#zoom .image12.inset12 img{position:absolute;top:0;left:-6.4%;width:112.8%;height:103.448276%;max-width:none;max-height:none;border-radius:0;background:transparent}
+@media(max-width:460px){#zoom>div span{font-size:12px}}
+</style>
+<header><nav><strong><a href="/#/work" target="_top" aria-label="返回作品集">WMS / 2.0</a></strong><button id=menu aria-label="章节目录" aria-expanded=false>03 / 06　☰</button><div class=chap8><button>01　概述</button><button>02　质检工作台</button><button id=active8 aria-current=page aria-expanded=false>03　拣货与补货</button><button data-design>04　设计规范</button><button>05　管理与业务</button><button>06　项目回顾</button></div><span id=arrows8><button aria-label="上一章">←</button><button aria-label="下一章">→</button></span><div id=sub8><a class="mobileNext" href="./index.html">01　概述</a><a class="mobileNext" href="./inspection.html">02　质检工作台</a><a href="#start">03　拣货与补货</a><a href="#questions">设计思考</a><a href="#journey">操作路径</a><a href="#base">ToC 拣货</a><a href="#modes">ToB 拣货</a><a href="#after">先拣后分</a><a href="#walk">边拣边分</a><a href="#exception">缺量处理</a><a href="#kit">作业组件</a><a href="#replen">补货与延展</a><a href="#collection">PDA 图集</a><a href="#verify">验证计划</a><a href="#end">复盘</a><button class="mobileNext" data-design>04　设计规范</button><button class="mobileNext" data-dev>05　管理与业务</button><button class="mobileNext" data-dev>06　项目回顾</button></div></nav><div id=topBar></div></header>
+<main>
+<section id=start><div class="pair hero"><article><h1>拣货与补货</h1><h2>偌大的仓库，<br><em>如何快速找到那双鞋？</em></h2>
+<p>从通道口望过去，一排排货架几乎一样。走到跟前，相邻的两盒鞋可能只差半码。拣货员领到任务，得先走对通道，再拿对手里的这双鞋。</p><p>我把视线从一次扫码拉到整趟作业。人从哪里出发？拿完这件，下一件在哪？遇到缺货，能不能先把车上的货交出去？</p></article>
+<img width="1536" height="1024" src="pick/ffe0c0646725a673.webp" alt="拣货员一手推车，一手查看 PDA，穿过成排的鞋盒货架"></div></section>
+<section id=questions><div class=line><b>01</b> 设计前的思考<i></i><small>DESIGN QUESTIONS</small></div>
+<div class="pair lead"><h2>拣一双鞋，<br><em>时间花在哪里？</em></h2><p>我把一趟拣货拆成两段时间。走在通道里，起点和库位顺序决定了要走多远。停在货架前，认款、核对尺码和放货都需要时间。想让人拣得快，先得分清哪些路可以少走，哪些核对不能省。</p></div>
+<div class="questions reveal5">
+<article><small>01　/　路径</small><h3>从哪里出发，能少走一段？</h3><p>人就在待拣库位旁，任务却从通道另一头开始。开拣前，先给她一次就近起拣的机会。</p></article><article><small>02　/　找位</small><h3>在成排货架间，怎么找到这一格？</h3><p>远看通道，近看标签。把目标库位码放大，抬头看货架再低头时，视线能落回同一处。</p></article><article><small>03　/　核对</small><h3>扫过库位，接着扫什么？</h3><p>库位确认后，保留位置，把指令换成扫商品或扫箱码。人不用猜绿色代表哪一步。</p></article><article><small>04　/　认款</small><h3>同款差半码，拿的是哪一双？</h3><p>先看图认款，再对颜色和尺码。扫过条码，核对实拣数与应拣数，还差几件一眼可见。</p></article><article><small>05　/　放货</small><h3>转身时，还能看见目标箱吗？</h3><p>边拣边分时，读完提示到放下货有几秒间隔。格口要留到下一次扫码，让人能回头再看。</p></article><article><small>06　/　异常</small><h3>货没拣齐，这趟能结束吗？</h3><p>有时只想离开当前库位，有时要提前交单。两个动作影响的范围不同，确认时要讲清差额。</p></article></div></section>
+<section id=journey><div class=line><b>02</b> 拣货员的操作路径<i></i><small>ON THE FLOOR</small></div>
+<div class="pair lead"><h2>跟着拣货员，<br><em>走完一趟任务。</em></h2><p>领任务时，拣货员要比较储区和件数，列表最方便。推车走过几排货架再低头看，很容易找丢刚才那一行。所以我把完整清单留给领单和回查，作业时，手持终端（PDA）只展开当前任务卡。</p></div>
+<div id=trip class=reveal5>
+<div class=track role=group aria-label="查看各步的现场动作"><button>领取任务</button><button>走到库位</button><button>扫库位码</button><button>取货扫码</button><button>放货换卡</button><button>完成任务</button></div>
+<div class=tripGrid>
+<figure>
+<svg viewBox="0 0 680 382" id=plan6 role=img aria-label="仓库俯视示意，从领单处沿右侧通道到 L604，经中间横向通道前往 L602，在第二个库位完成取货">
+<defs>
+<g id=bay6><rect x="0" y="4" width="74" height="99" rx="5" fill="#cfdbee"/><rect width="74" height="98" rx="5" fill="#e1eaf6" stroke="#c6d4e6"/><path d="M37 3V95M3 32H71M3 65H71" stroke="#f9fcff" stroke-width="4"/></g>
+<g id=row6><use href="#bay6" x="50"/><use href="#bay6" x="178"/><use href="#bay6" x="306"/><use href="#bay6" x="434"/><use href="#bay6" x="562"/></g>
+</defs>
+<rect width="680" height="382" rx="18" fill="#f4f7fc"/>
+<use href="#row6" y="53"/><use href="#row6" y="224"/>
+<g font-size="18" font-weight="600" fill="#405472" text-anchor="middle">
+<text x="87" y="39">L601</text><text x="215" y="39">L602</text><text x="343" y="39">L603</text><text x="471" y="39">L604</text><text x="599" y="39">L605</text>
+<text x="87" y="356">L606</text><text x="215" y="356">L607</text><text x="343" y="356">L608</text><text x="471" y="356">L609</text>
+</g>
+<path id=track6 d="M599 351H550Q535 351 535 336V107V175Q535 190 520 190H166Q151 190 151 175V107" fill=none stroke="#afc0d8" stroke-width=4 stroke-dasharray="6 7"/>
+<path id=draw6 d="M599 351H550Q535 351 535 336V107V175Q535 190 520 190H166Q151 190 151 175V107" fill=none stroke="#1677ff" stroke-width="5" stroke-linecap=round />
+<g font-size="16" font-weight="650" text-anchor=middle>
+<rect x="430" y="49" width="82" height="112" rx="6" fill="#1677ff" fill-opacity=".08" stroke="#1677ff" stroke-width="2" id=dest6 />
+<rect x="434" y="86" width="74" height="36" rx="4" fill="#1266df" id=badge6 /><text x="471" y="110" fill="white">L604</text>
+<rect x="178" y="86" width="74" height="36" rx="4" fill="#fff" id=badge62 /><text x="215" y="110" fill="#314e7a" id=code62>L602</text>
+<text x="631" y="358" fill="#3b516b" id=origin6>出发</text>
+<circle cx="535" cy="107" r="6" fill="#88abe0" stroke="#fff" stroke-width="2"/><circle cx="151" cy="107" r="6" fill="#88abe0" stroke="#fff" stroke-width="2"/>
+</g>
+<g id=person6><circle r="22" fill="#1677ff" opacity=".14"/><circle r="12" fill="#0958d9" stroke="white" stroke-width="3"/><path d="M-5 4L0 -6L5 4L0 2Z" fill="white"/></g>
+</svg>
+<figcaption>箭头代表拣货员。蓝色闪烁提示扫库位，绿色表示已核对，可以取货。</figcaption></figure>
+<article><div class=status><small id=step6></small></div><h3 id=q6></h3><p id=p6></p>
+<div class=feedback6><strong id=data6></strong><span id=hint6></span></div></article>
+</div></div></section>
+<section id=base><div class=line><b>03</b> 从领任务到换卡<i></i><small>PIECE PICKING</small></div>
+<div class=branch><h2><em>ToC</em> 拣货</h2><p>在 PDA 首页的 Outbound 里，Picking 通往 ToC 拣货，旁边的 2B Picking 是另一条作业路径。进入 Picking 后，先选单品或多品，再领取任务。</p></div><div id=cShow class="show8 reveal5"></div></section><section id=modes><div class=line><b>04</b> 选择方式与领取任务<i></i><small>ORDER PICKING</small></div>
+<div class=branch><h2><em>ToB</em> 拣货</h2><p>ToB 拣货先选分货方式。一只周转箱集中装货，拣完再分。四只周转箱各有固定格口，取货时就要分开装。选好对应方式，再按任务要求整箱拣或逐件拣。</p></div>
+<div class="cartPair6 reveal5">
+<figure><div class=tote6><div><img id=oneCart6 src="pick/c8014c190288e624.webp" alt="先拣后分用的单箱推车"></div><div><img id=fourCart6 alt="边拣边分用的四箱推车，上下两层，每层两个箱子"></div></div><figcaption>两种推车的装载示意</figcaption></figure>
+<article><small>先拣后分<i>　/　</i><span>1 个周转箱</span></small><h3>这一款，还差多少？</h3><p>先集中放进同一个箱子，整趟拣完再按订单分开。屏幕留给每款的应拣量和实拣量。</p></article>
+<article><small>边拣边分<i>　/　</i><span>4 个周转箱</span></small><h3>这一箱，应该放哪里？</h3><p>每个周转箱对应屏幕上一个固定的格口。扫完货，亮起的格口告诉拣货员往哪一箱放。</p></article></div>
+<div class="pair entry method6"><div class="stage duo"><div data-screen=method></div><span>→</span><div data-screen=list></div></div>
+<article class=explain><small>01　/　Pick</small><h3>先确定什么时候分单。</h3><p>集中取货选「先拣后分」，现场分箱选「边拣边分」。入口用车上的箱子做区分，拣货员可以直接对照手边的设备。</p>
+<small>02　/　Picking List</small><h3>在储区里，要拿几箱、几件？</h3><p>任务列表列出储区、库位和应拣数量。整箱任务（by case）扫箱码，按箱计数。散货任务（by piece）扫商品码，按件计数。</p>
+<small>03　/　Location</small><h3>为什么只在开拣前调整起点？</h3><p>在列表扫身边的库位，先看附近的任务。领单后，提交首个库位前，仍能改从任务内更近的位置开始。提交后固定顺序，省得每放下一件货，都要再决定往哪走。</p></article></div>
+<div class="compare6 reveal5">
+<div class="rail bRoute" role=img aria-label="ToB 两条路径。先拣后分和边拣边分都可以领整箱或散货任务，前者拣完后再分单，后者先核对格口，扫码后放入对应箱。">
+<svg aria-hidden=true></svg>
+<div class="node pick" id=b1>先拣后分<small>先集中取货</small></div>
+<div class="node pick" id=b2>边拣边分<small>取货时分单</small></div>
+<div class=node id=b3>领取任务<small>整箱 / 散货</small></div>
+<div class=node id=b4>领取任务<small>核对四格与订单</small></div>
+<div class=node id=b5>扫库位<small>确认取货位置</small></div>
+<div class=node id=b6>扫库位<small>确认取货位置</small></div>
+<div class="node units" id=b7><span><b>整箱</b>扫箱码</span><span><b>散货</b>扫商品码</span></div>
+<div class="node units" id=b8><span><b>整箱</b>扫箱码</span><span><b>散货</b>扫商品码</span></div>
+<div class="node finish" id=b9>拣完再分<small>按订单集中分货</small></div>
+<div class="node finish" id=b10>当场分箱<small>跟着亮起的格口放</small></div>
+</div>
+</div>
+</section>
+<section id=after><div class=line><b>04.1</b> ToB · 先拣后分<i></i><small>PICK THEN SORT</small></div>
+<div class="pair lead"><h2>先拣后分，<br><em>还差哪一款？</em></h2><p>货先放进同一个周转箱，拣完再按订单分开。整箱时，拣货员要比较同一库位的几款鞋。逐件拿货时，更容易混淆的是手里这双鞋的颜色和尺码。</p></div>
+<div id=bShow class="show8 reveal5"><div class=units8><button aria-pressed=true>整箱拣货</button><button aria-pressed=false>散货拣货</button></div></div></section>
+<section id=walk><div class=line><b>04.2</b> ToB · 边拣边分<i></i><small>PICK AND SORT</small></div>
+<div class="pair lead"><h2>边拣边分，<br><em>右上格就是右上箱。</em></h2><p>出发前，先核对四个格口各自对应的订单。取货时，屏幕上的格口按车上的箱位排列。即使这一款只分给三个订单，空格也要留下，避免其余三个位置跟着变。</p></div>
+<div class="map8 reveal5"><div class=match8><div><svg viewBox="0 0 620 335" role=img aria-label="屏幕格口和周转箱上下两排一一对应">
+<defs><linearGradient id=bin8 x2="0" y2="1"><stop stop-color="#589cff"/><stop offset="1" stop-color="#1454bb"/></linearGradient></defs>
+<g stroke="#526889" fill="none" stroke-width="9" stroke-linejoin="round"><path d="M340 275V47Q340 28 358 28H555Q576 28 576 47V275M326 275H590M333 163H583"/><path d="M357 280v12M559 280v12"/></g>
+<g fill="#233d62" stroke="#c1cfe0" stroke-width="5"><circle cx="357" cy="302" r="13"/><circle cx="559" cy="302" r="13"/></g>
+<rect x="12" y="56" width="216" height="222" rx="18" fill="white" stroke="#c9d8ee" stroke-width="2"/><g id=links8></g></svg>
+<div class=key8><span>PDA 格口</span><strong id=key8></strong><span>推车箱位</span></div></div></div></div>
+<div id=cart><div class=runhead><h3>从 L604 到 2 号箱</h3><div class=units8><button aria-pressed=true>整箱拣货</button><button aria-pressed=false>散货拣货</button></div></div>
+<div class=pathbar id=pathbar><button>01 找位</button><button>02 扫库位</button><button>03 扫箱</button><button>04 放货</button><button>05 继续走</button></div>
+<div class=sync><figure><svg viewBox="0 0 640 368" role="img" aria-label="货架通道俯视示意图。拣货员从入口走到 L604，转身把箱子放入拣货车，再去下一处。">
+<defs><pattern id=tile width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#dae2ed"/></pattern>
+<g id=rack><rect width="125" height="83" rx="5" fill="#dce4ef" stroke="#becbde"/><path stroke="#f9fbff" stroke-width="3" d="M5 39H120M31 5V36M94 5V36M64 5V36"/><rect x="8" y="48" width="109" height="28" fill="white" rx="3"/></g>
+<g id=bin><rect width="49" height="33" rx="4" fill="#dae8ff" stroke="#91b9f8"/></g></defs>
+<rect width="640" height="368" rx="14" fill="#f5f8fc"/><rect width="640" height="368" rx="14" fill="url(#tile)"/>
+<use href="#rack" x="36" y="28"/><use href="#rack" x="183" y="28"/><rect id="nextRack" x="191" y="76" width="109" height="28" rx="3" fill="#1677ff" opacity="0"/><use href="#rack" x="330" y="28"/><use href="#rack" x="477" y="28"/>
+<rect id=target x="485" y="76" width="109" height="28" rx="3" fill="#1677ff"/>
+<g font-size="19" text-anchor="middle" font-weight="bold" fill="#465672"><text x="98" y="97">L601</text><text id="r2" x="245" y="97">L602</text><text x="392" y="97">L603</text><text id=loc x="539" y="97" fill="white">L604</text></g>
+<path d="M44 187H540" stroke="#9bb6de" stroke-width="3" stroke-dasharray="7 8"/><path d="M44 187H540" id=trail stroke="#1677ff" stroke-width="4" stroke-dasharray="496" stroke-dashoffset="470" fill="none"/>
+<g id=worker><circle r="31" fill="#1677ff" opacity=".12"/><circle r="17" fill="#0958d9" stroke="white" stroke-width="3"/><path id=face d="M-7 -5L6 0L-7 5Z" fill="white"/>
+<g transform="translate(-59 53)"><rect width="118" height="87" rx="8" fill="#fff" stroke="#415779" stroke-width="3"/>
+<use href="#bin" x="7" y="7"/><use href="#bin" x="62" y="7"/><use href="#bin" x="7" y="47"/><use href="#bin" x="62" y="47"/>
+<rect id=putbin x="62" y="7" width="49" height="33" rx="4" fill="#ffac29" opacity="0"/>
+<g text-anchor="middle" font-size="17" fill="#193f79" font-weight="bold"><text x="31" y="30">1</text><text x="86" y="30">2</text><text x="31" y="70">3</text><text x="86" y="70">4</text></g></g></g>
+<path id=sight d="M540 157V112" stroke="#1677ff" stroke-dasharray="4 4" stroke-width="3"/>
+<text x="36" y="349" font-size="16" fill="#53637b">通道示意　/　蓝点代表操作员</text>
+</svg><figcaption>推车上的橙色仅示意格口对应关系，实际提示在 PDA 上。</figcaption></figure><div id=walkPhone></div><article><small id=pos></small><h3 id=question></h3><p id=motioncopy></p><b id=priority></b><p id=reason></p></article></div></div>
+</section><section id=exception><div class=line><b>04.3</b> ToB · 缺量处理<i></i><small>SHORT PICK</small></div>
+<div class="pair lead"><h2>交了 195 箱，<br><em>还差的 5 箱去哪了？</em></h2><p>在货架前点 Next，可以留下复查，或确认缺货后继续下一张。整趟任务结束时，点 Complete 核对实拣量。即使没有拣齐，也可以按实际数量提交。</p></div>
+<div class="short8 reveal5"></div></section><section id=kit><div class=line><b>05</b> PDA 作业组件<i></i><small>DESIGN PATTERNS</small></div>
+<div class="pair lead"><h2>换一项作业，<br><em>哪些动作可以沿用？</em></h2><p>我把拣货、补货和抽检的界面铺在一起看。操作员每换一项任务，都要先辨认手边的工具，选对作业方式，最后核对做了多少。这三处最值得放在熟悉的位置。</p></div>
+<div class="pieces reveal5">
+<article><div><img data-pic=goods alt="扫码核对实物的插画"></div><small>01　/　动作插画</small><h3>先认出要扫的东西</h3><p>补货先找容器，抽检先找库位。插画帮人认出场景，紧挨着的输入框写清第一步该扫什么。</p></article>
+<article><div><img data-pic=a30 alt="补货上架和下架的入口"></div><small>02　/　作业方式</small><h3>在动手前分清方向和单位</h3><p>补货用上架、下架区分货往哪里走。拣货列表用整箱、散货区分扫码和计数单位，领任务前就能看清。</p></article>
+<article><div><img data-pic=confirm alt="补货下架交单确认"></div><small>03　/　数量确认</small><h3>结束前，看清还差多少</h3><p>确认框把实做数和应做数放在一起。不同任务共用这组数字，能否带着差额结束，要按各自的规则决定。</p></article></div></section>
+<section id=replen><div class=line><b>06</b> 补货与延展<i></i><small>PDA GALLERY</small></div>
+<div class="pair lead"><h2>从空车到满车，<br><em>插画也在带路。</em></h2><p>下架时，空车等着装货。上架时，同一辆车已经装满。把这两张图并排看，操作员出发前就能认出自己正在做哪一段。进入连续扫码后，画面再把空间让给库位和商品。</p></div>
+<div class="wall7 reveal5"><div class=tools8><div id=filters></div></div><div id=sheet></div><div class=caption7><article><h3 id=wallTitle></h3><p id=wallText></p></article><small>选择画面可放大查看　↗</small></div></div>
+<dialog id=zoom aria-label="查看原稿"><button id=close7 aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M6 18L18 6"/></svg></button><span class="image12"><img id=large></span><div><button id=prev7 aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5L4 12L11 19"/></svg></button><span id=tip7></span><button id=next7 aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></dialog></section>
+</main><div class=dark><section id="collection"><div class="line"><b>06.1</b> PDA 界面与插画<i></i><small>PDA COLLECTION</small></div>
+<div class="exhibit11">
+<div id="rings11" aria-hidden="true"></div>
+<h2>一眼认出任务，<em>一张卡看清下一步。</em></h2>
+<div class="meta11"><span id="stats11"></span><button id="expand11" aria-controls="shelf11" aria-expanded="false">查看全部　＋</button></div>
+</div>
+<div id="shelf11" hidden></div></section>
+<section id=verify><div class=line><b>07</b> 验证计划<i></i><small>WHAT TO TEST</small></div>
+<div class="pair lead"><h2>少走了路，<br><em>货也拿对、放对了吗？</em></h2><p>我会让新手和熟手分别试用两套方案，交替安排先后顺序。固定起点、货量和鞋款，分开记录行走、拿货和放货。只看交单时间，容易把后续返工漏掉。</p></div>
+<div class=three>
+<article><small>01　/　路径</small><h3>一趟少走多少路？</h3><div class=num7>126 m → <b>112 m</b></div><small>演示测算，非真实运营数据</small><p>默认起拣与就近起拣相差 14 米，约减少 11.1%。还要计入选择起点的时间，才能判断这一趟是否更快。</p><details><summary>看作业用时</summary>按单商品行计算，平均用时从 46 秒到 39 秒，约减少 15.2%。现场应另记领单到出发的用时。</details></article>
+<article><small>02　/　ToB 分货</small><h3>转身后放对箱了吗？</h3><div class=num7>6.25% → <b>0.75%</b></div><small>演示测算，非真实运营数据</small><p>连续把同款商品分到不同格口，对比短时提示和持续闪烁。逐箱核对实物去向，错放率相差 5.5 个百分点。</p><details><summary>看错放与返工</summary>按每 40 次放货折算，平均错放从 2.5 次到 0.3 次。另记放货耗时、扫码后纠正次数、返工次数和异常格口处理时间。</details></article>
+<article><small>03　/　相似鞋款</small><h3>同款差半码，会拣错吗？</h3><div class=num7>2.0% → <b>0.2%</b></div><small>演示测算，非真实运营数据</small><p>把相邻尺码、相近颜色放进同一任务，对比商品大图、规格和扫码提示。最终拣错率相差 1.8 个百分点。</p><details><summary>看中途纠正</summary>首次拿错率从 12.0% 到 3.0%，扫码后纠正率从 8.0% 到 2.0%。分别记录拿错、扫码后纠正和交单时仍有差错的情况。</details></article>
+</div><p class=note7>以上数字仅演示计算方式与预期方向。现场验证需另列样本量、测试轮次、平均值、标准差及异常情况。</p></section>
+<section id=end><div class=line><b>08</b> 设计复盘<i></i><small>DESIGN REFLECTION</small></div><div class="pair last"><img width="1254" height="1254" src="pick/eb3bd4e90a5ef4ca.webp" alt="设计师拿着 PDA 回看作业界面的插画"><article><h2>找到那双鞋，<br><em>还要把它送对地方。</em></h2><p>做质检台时，我关心的是商品换了，操作员还能不能在同一个位置看清它。到了拣货通道，人也在移动。该什么时候换掉一条提示，取决于她手里的动作。</p><p>库位扫对了，指令就该换成扫商品。箱码扫对了，格口还得留着，因为她正转身往车上放货。这两次扫码只隔几秒，界面的处理却恰好相反。</p></article></div></section><footer><small>下一章　/　04</small><strong>设计规范</strong><button id=dev8 aria-label="查看下一章">↗</button><span id=toast8 role=status hidden>正在开发中，敬请期待</span></footer></div>
+<script>const src={"scan":["pick/69fb22c82c1720af.webp",846,1680],"single":["pick/75831e9776fcf1a2.png",750,1624],"confirmPick":["pick/2b62ae6e84e1890f.png",750,1624],"a6":["pick/80dda3bd9bf6aa32.png",750,1624],"a2":["pick/23f4b24778eae669.png",750,1624],"a3":["pick/19f09453bfdfd0be.png",750,1624],"a4":["pick/1082483c5e774d75.png",750,1624],"a7":["pick/98e8f0dda68dcc39.png",750,1624],"a8":["pick/446c382b13808c83.png",750,1624],"a9":["pick/d87845876c1d5b3e.png",750,1624],"a10":["pick/a9d190aefb954cae.png",750,1624],"a11":["pick/a3c0a2324e40b7d3.png",750,1624],"a16":["pick/12f383a4565d8f46.png",750,1624],"a17":["pick/385ed11d908bc53a.png",750,1624],"a18":["pick/e75892dded318d74.png",750,1624],"a20":["pick/212514036c2ffcde.png",750,1624],"a21":["pick/d73dc3ae9a54b5d3.png",750,1624],"a26":["pick/c7a068d5a9fd3884.png",750,1624],"a27":["pick/1ae7f7586f0d8627.png",750,1624],"a28":["pick/c5fea49d1d236110.png",750,1624],"a29":["pick/dd36de393dfb4631.png",750,1624],"a30":["pick/da3ca06771fd961f.png",750,1624],"picking6":["pick/f77e607cfce16f4d.png",750,1624],"method":["pick/9396557a26210893.png",750,1624],"list":["pick/e9cf1b9426dcb3ce.png",750,1682],"review":["pick/ee5c88ccbb757838.png",750,1720],"short":["pick/c1663614c26d45fe.png",750,1624],"reissue":["pick/dbfdb4fabc585468.png",750,1624],"prep":["pick/dd5858707c6a9863.png",846,1680],"loose1":["pick/e21c2f4c8a26d3d7.png",750,1624],"loose2":["pick/b5c24325a0a56ff4.png",750,1624],"first":["pick/194588a25b3fc3b8.png",750,1624],"claimed":["pick/646baf31fcb2722d.png",750,1624],"loc":["pick/3128083b5f01d252.png",750,1624],"product":["pick/416d34a26109e84f.png",750,1624],"bar":["pick/d35ef1de576a3e09.webp",750,1624],"black":["pick/19170d39d4ec751e.png",750,1624],"green":["pick/fdfe606c6bcb8f10.png",750,1624],"partial":["pick/41ccd929b8517769.png",750,1624],"g0":["pick/35708f52a1c8106b.png",846,1680],"g2":["pick/87796f3340acb86d.png",846,1680],"full":["pick/b8c48db7d84cf6e5.png",750,1624],"check1":["pick/43085e92e4ad02e2.png",750,1624],"confirm":["pick/d67ebf76ee282656.png",750,1624],"goods":["pick/67cfabf4f9d2e0b6.png",301,300],"box":["pick/f840c45cc4cc0ab8.png",600,450],"qc":["pick/6bade1cd62344d57.png",600,450],"alert":["pick/c9ed22d4bf16248a.png",400,300],"ok":["pick/a67ae09475a16142.png",400,300],"search":["pick/07e6b1777ec21f7c.png",400,300],"empty":["pick/00542332fe073c05.png",400,300],"notice":["pick/1aa19b6cee2dd8fe.png",400,300],"9":["pick/0ce94ec2c215d8ef.png",1407,591],"index11":["pick/e03787fb4ec46c4b.webp",730,2048],"sandal11":["pick/95c8f0cc0cca37dc.webp",750,1624],"extra16":["pick/09e6db3e0ba483af.png",750,1624],"extra18":["pick/ef5d6de609f58bbc.png",750,1624],"extra19":["pick/78706f30e9fbb228.png",750,1624],"extra20":["pick/294af196838228fa.png",750,1624],"extra22":["pick/0acdc73f70c300bf.png",750,1624],"extra23":["pick/e9abe92ec5b1b664.png",750,1624],"extra26":["pick/8fd277d472200156.png",750,1624],"extra28":["pick/b5b91be4d7366dae.png",750,1624],"extra29":["pick/46f65e99bd223d61.png",750,1624],"extra32":["pick/daa8a879230bfb3d.png",750,1624],"extra34":["pick/9b60796c221ec8ae.png",750,1624],"extra38":["pick/f2fe8df20c09ca72.png",750,1624],"extra39":["pick/6448a415a2a2c778.png",750,1624],"extra41":["pick/2e6f9243d3c36885.png",750,1624],"extra44":["pick/b7e53c2c3307a6ab.png",750,1624],"extra55":["pick/a23047d56ae5bcf5.png",400,300],"extra6":["pick/dc3c70c46f17e588.png",750,1624],"extra60":["pick/6f395fc55e908a01.png",400,336],"extra62":["pick/12b568a8508ee2e2.png",400,300],"extra7":["pick/3ff60bb714d1dfbd.png",750,1624],"extra71":["pick/e67fef0cc42f35c0.png",750,1624],"extra73":["pick/3b45ce494d34cb8a.png",750,1624],"extra77":["pick/cd47706b8946be2d.png",750,1624],"extra80":["pick/20860534d2646c79.png",750,1624],"extra81":["pick/5e537490f34a5f27.png",750,1624],"extra82":["pick/16467a62f772015f.png",750,1624],"extra83":["pick/862abab238cd2549.png",750,1624],"extra89":["pick/8467a10a364c4b4e.png",750,1624],"extra90":["pick/7b62f8957a0df836.png",750,1624]}, $=id=>document.getElementById(id),motion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))};$('sub8').onclick=()=>{document.querySelector('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sub8').onclick()})
+function drawRail(rail){if(!rail.clientWidth)return;
+ const svg=rail.querySelector('svg'), vertical=matchMedia('(max-width: 740px)').matches
+ const bounds=rail.getBoundingClientRect()
+ const rect=id=>{const a=$(id).getBoundingClientRect();return {x:a.x-bounds.x+a.width/2,y:a.y-bounds.y+a.height/2,w:a.width,h:a.height}}
+ const name=rail.classList.contains('cRoute')?'c':'b',head='arrow'+name
+ let html='<defs><marker id="'+head+'" orient="auto" markerWidth="10" markerHeight="10" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M1 1 7 4 1 7" fill="none" stroke="#6082ac" stroke-width="1.5" stroke-linecap="round"/></marker></defs>'
+ function stroke(d,loop=false){html+='<path d="'+d+'" fill="none" stroke="'+(loop?'#1677ff':'#92aaca')+'" stroke-width="1.6" '+(loop?'stroke-dasharray="4 3"':'')+' marker-end="url(#'+head+')"/>'}
+ function seq(arr){for(let k=1;k<arr.length;k++){
+ const a=rect(name+arr[k-1]),b=rect(name+arr[k])
+ stroke(vertical?'M'+a.x+' '+(a.y+a.h/2)+' V'+(b.y-b.h/2-4):'M'+(a.x+a.w/2)+' '+a.y+' H'+(b.x-b.w/2-4))
+ }}
+ if(name==='b'){seq([1,3,5,7,9]);seq([2,4,6,8,10])}
+ else{
+ seq([1,2,3,4,5]);const a=rect('c4'),b=rect('c3'),label=rail.querySelector('.again')
+ if(vertical){
+ let x=a.x+a.w/2,outer=bounds.width-8
+ stroke('M'+x+' '+a.y+' H'+(outer-9)+' q9 0 9 -9 V'+(b.y+9)+' q0 -9 -9 -9 H'+(x+4),true)
+ label.style.cssText='top:'+((a.y+b.y)/2)+'px;left:'+((outer+x)/2)+'px'
+ }else{
+ let y=a.y+a.h/2
+ stroke('M'+a.x+' '+y+' v18 q0 10 -10 10 H'+(b.x+10)+' q-10 0 -10 -10 V'+(y+4),true)
+ label.style.cssText='left:'+((a.x+b.x)/2)+'px;top:'+(y+28)+'px'
+ }}
+ svg.innerHTML=html
+}
+const railWatcher=new ResizeObserver(entries=>entries.forEach(e=>drawRail(e.target)))
+document.querySelectorAll('.rail').forEach(el=>railWatcher.observe(el))
+const cuts={prep:['prep',48,0,750,1624],g0:['g0',48,0,750,1624],g2:['g2',48,0,750,1624],scan:['scan',48,0,750,1624],g1:[9,882,28,257,556]}
+const labels={picking6:'Picking 列表展示进行中的任务和已拣箱数',loc:'散件卡，黑色库位码等待扫描',product:'散件卡，已核对库位，当前已拣 3 件，共 5 件',method:'选择先拣后分或边拣边分',list:'按箱与按件拣货的任务列表',review:'整单明细，195 箱已拣，200 箱应拣',short:'缺量完成确认',prep:'四个格口与相应出库子单',loose1:'散件核对前的格口分配',loose2:'散货扫描后，格口 2 亮起'}
+function view(el,key,title){
+ if(['turn','end','pass','continue'].includes(key)){
+ const [a,b,c]=({turn:['本卡已拣齐','5 / 5　✓','自动进入下一张卡'],end:['所有卡片已拣齐','任务完成','本次拣货结束'],pass:['本库位拣齐后','自动换卡','还有库位，继续拣货'],continue:['所有库位处理完','核对明细','确认整单数量，提交任务']})[key]
+ el.innerHTML='<div class=cardSummary><small>流程示意</small><div class="pile '+(key==='end'?'done':'')+'"><span>'+a+'</span><b>'+b+'</b><strong>'+c+'</strong></div></div>'
+ }else{
+ const [k,x,y,w,h]=cuts[key]||[key,0,0,src[key][1],src[key][2]], [url,W,H]=src[k]
+ let p=document.createElement('div'),img=document.createElement('img');p.className='phone';img.src=url;img.alt=title||labels[key];img.style.cssText='width:'+100*W/w+'%;height:'+100*H/h+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%';p.append(img);el.replaceChildren(p)
+ if(key==='g2'){let dot=document.createElement('span');dot.className='blink';p.append(dot)}
+ }
+ if(el.classList.contains('zoom8')){pdaFit11(el,key)}
+ if(!motion&&!el.classList.contains('zoom8'))el.firstChild.animate([{transform:'translateY(26px)',opacity:.42},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.18,.8,.22,1)'})
+}
+document.querySelectorAll('[data-screen]').forEach(el=>view(el,el.dataset.screen))
+$('fourCart6').src=$('oneCart6').src
+const tour=[
+['任务列表 → 货架','这一趟先去哪儿？','领到任务后，先看第一张卡上的库位。这里用两个库位、每处一件货，演示一趟按件拣货的操作。','L604','第一张卡 · 待拣 1 件'],
+['通道 → 货架','先找到这一排，再找货架标签。','从主通道转入目标通道。PDA 把当前库位放大，操作员抬头找标签、低头核对时，都能在同一个位置找到它。','L604','请扫库位码'],
+['货架 → PDA','我到对地方了吗？','先对准蓝色闪烁的 L604，扫描货架标签。核对通过，PDA 上的库位码转绿，指令随即切换为「扫商品」。','L604','请扫描库位码'],
+['鞋盒 → 商品卡','同款鞋，哪盒才是我要的？','库位已核对。先看图片认款，再按颜色和尺码对照鞋盒。扫对商品条码，计数从 0 变成 1。','1 / 1 件','黑色 · 8.5 码　已拣齐'],
+['拣货车 → 下一处货架','下一件还在这里吗？','把货放上车，当前卡拣齐后自动换卡。下一件在 L602，拣货员沿横向通道过去，再扫一次库位。','L602','下一张卡 · 请扫库位码'],
+['最后一张卡 → 整条任务','这张拣齐了，整趟结束了吗？','到 L602 后再次核对库位、商品和数量，放好最后一件。两张卡都已拣齐，这条任务就可以结束了。','2 / 2 张','全部卡片已拣齐']]
+const steps6=[...$('trip').querySelectorAll('.track button')], path6=$('draw6'),length6=path6.getTotalLength()
+let first6=0
+for(let i=0;i<length6;i+=.5){if(path6.getPointAtLength(i).y<=107.5){first6=i;break}}
+let prev6=0,frame6
+function draw6phase(n){
+ const next=n===0?0:n<4?first6:length6,from=prev6
+ const [a,b,c,d,e]=tour[n]
+ for(const [id,t] of Object.entries({step6:'0'+(n+1)+'　/　'+a,q6:b,p6:c,data6:d,hint6:e}))$(id).textContent=t
+ $('plan6').dataset.step=n+1
+ steps6.forEach((el,k)=>{el.classList.toggle('passed',k<n);el.setAttribute('aria-pressed',k===n)})
+ $('person6').children[1].style.fill=n===3||n===5?'#22843c':'#0958d9'
+ const green='#22843c',blue='#1266df',done=n===5
+ $('badge6').style.fill=n>=3?green:blue
+ $('badge62').style.fill=done?green:n===4?blue:'white'
+ $('code62').style.fill=n>3?'white':'#314e7a'
+ $('dest6').setAttribute('x',n>3?174:430)
+ $('dest6').style.stroke=n===3||done?green:blue
+ $('data6').style.color=n===2?blue:n===3||done?green:'#20252c'
+ cancelAnimationFrame(frame6)
+ let begin=performance.now()
+ function move(now){
+ const u=motion||n===0||next===from||next<from?1:Math.min(1,Math.max(0,(now-begin)/(n===4?1350:860)))
+ prev6=from+(next-from)*u*u*(3-2*u)
+ let p=path6.getPointAtLength(prev6),q=path6.getPointAtLength(Math.max(prev6-2,0))
+ const angle=u===1?(n===0||n<4?-90:90):Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI+90
+ $('person6').setAttribute('transform','translate('+p.x+','+p.y+') rotate('+angle+')')
+ path6.setAttribute('stroke-dasharray',prev6+' '+(length6+2))
+ if(u<1)frame6=requestAnimationFrame(move)
+ }
+ move(begin)
+}
+const tourTo=clock($('trip'),()=>tour.length,draw6phase)
+steps6.forEach((el,i)=>el.onclick=()=>tourTo(i))
+
+const guides={
+ down:['下架前，先让人知道该扫容器。','货还在架上，空车等着装货。此时能确定的是用哪个容器装，所以先扫容器。等容器号确认后，再去找货。',[
+ ['认任务','a30','选择 Replen Pick','上架和下架放在同一入口，先确认本次要从哪里取货。'],['扫容器','a28','空车旁的第一条指令','插画下方只给出一个扫码位置，提示先绑定这次装货的容器。'],['已绑定','a29','绿色对勾确认这一步','扫过的容器号留在输入框里，操作员可以再核对一次。'],['找库位','a26','视线从插画移到库位','进入下架卡片，原本放插画的空间交给大号库位码和商品实物图。'],['完成','a27','下架完成','完成反馈出现在最后，下一段上架操作重新从容器开始。']]],
+ up:['换成上架，推车上已经有货了。','空车和载货车用同一套画法。上架先扫装货的容器，再扫目标库位。一个库位装不下时，下一步仍有明确的扫码对象。',[
+ ['扫容器','a20','第一步，扫描装有货物的容器','插画里的推车带着货物，指令是 Scan a container to putaway。'],['扫库位','a21','第二步，确认放到哪里','步骤从 1 变为 2，扫码目标从容器换成库位。'],['分批上架','a17','第一处放了 60 件','还有商品要放到别处，选择 Next Location，继续这一次上架。'],['换库位','a18','再次提示扫库位','动作切换时，带货推车和下一条扫码指令重新出现。'],['继续上架','a16','下一处还有 40 件','新库位变绿，下方清单对应剩下的货物。核对完成再点 Complete。']]],
+ check:['抽检从货架开始，第一扫对准库位。','检查鞋子的动作帮助操作员认出抽检。画面里出现鞋，并不意味着要先扫鞋盒，真正的扫码对象写在插画下方。',[
+ ['扫库位','a2','先扫描抽检库位','人物在检查实物，输入区提示扫描库位开始抽检。'],['核对','a3','原位确认库位 L604','库位输入框变绿，并出现对勾，保留刚才扫入的位置。'],['选单号','a4','出现多张抽检单，再选择单号','在原来页面上拉起单号列表，保留刚刚核对的库位背景。']]],
+ move:['同一双鞋，移到哪里，属性怎么变？','从移库入口进入属性变更任务。以次品转良品为例，只显示库位和数量，还看不出转换方向。我把当前状态和变更后的状态并排放在目标库位下方，再逐件核对数量。',[
+ ['辨方向','a11','先看移入还是移出','箭头和文字共同标明方向。这里以移入为例，核对目标库位。'],['整批扫','a10','整批移入，按明细核数量','先扫目标库位。每一行列出商品、数量和本次转换类型，同一张单里的转换方向可能不同。'],['分批扫','a7','分批移入，逐件核对转换方向','换成分批扫描，蓝色区域标出正在扫的商品。目标库位下方保留「次品 → 良品」，避免把方向看反。'],['看差额','a6','这一款还差 2 件','对照另一张明细，48/50 说明这一款还没移完。展开后可回查不同库位的数量。'],['未完成','a8','有商品没移完，返回继续','尝试提前结束时，提示仍有商品未移完。操作员可以返回明细继续处理。']]]}
+function clock(host,count,render,initial=0){
+ let i=initial,auto=true,inside=false,t
+ const target=host.querySelector('.row8,.sync,#sheet')||host
+ const plan=()=>{
+  clearTimeout(t)
+  const live=auto&&inside&&!document.hidden&&!$('zoom').open
+
+  host.classList.toggle('hold',!live)
+  if(live)t=setTimeout(()=>seek((i+1)%count()),host.querySelector('.paper12')?3450:2500)
+ }
+ function seek(k){
+  i=k
+  render(i)
+  plan()
+ }
+
+ seek(initial)
+ new IntersectionObserver(entries=>{
+  const e=entries[entries.length-1]
+  const visible=e.isIntersecting
+  if(visible===inside)return
+  inside=visible
+  if(inside&&auto)seek(0)
+  else plan()
+ },{rootMargin:'-60px 0px -6%'}).observe(target)
+ $('zoom').addEventListener('close',plan)
+ $('zoom').addEventListener('opened',plan)
+ document.addEventListener('visibilitychange',plan)
+ return seek
+}
+let custom8=null
+function popup8(arr,i){custom8=arr;enlarge7(i)}
+function pdaFit11(el,key){
+ const p=el.querySelector('.phone')
+ if(!p)return
+ if(key==='index11'){
+   p.classList.add('home11')
+   p.insertAdjacentHTML('beforeend','<span class="target11" aria-hidden="true"></span>')
+ }
+}
+// Fold the product area only. The header, location, scan prompt and bottom actions stay put.
+function turn12(p,boxes){
+ const face=p.querySelector('img'),under=new Image()
+ under.src=src[boxes?'black':'sandal11'][0]
+ const paper=document.createElement('canvas')
+ paper.className='paper12';paper.setAttribute('aria-hidden','true')
+ const scale=Math.min(1, Math.max(.4,p.clientWidth*Math.max(1.6,devicePixelRatio)/750))
+ paper.width=Math.round(750*scale);paper.height=Math.round(1624*scale)
+ const g=paper.getContext('2d')
+ if(!g||motion)return
+ g.scale(paper.width/750,paper.height/1624)
+ p.appendChild(paper)
+ const startY=boxes?134:375,endY=1310
+ const W=750,H=endY-startY,L=3000
+ const sheet=(ctx,img)=>ctx.drawImage(img,0,startY,W,H,0,0,W,H)
+ const below=document.createElement('canvas')
+ below.width=W;below.height=H
+ const back=below.getContext('2d')
+ function draw(u){
+  g.clearRect(0,0,W,1624)
+  g.save();g.translate(0,startY)
+  g.beginPath();g.roundRect(24,0,702,H,[boxes?14:0,boxes?14:0,19,19]);g.clip()
+  g.drawImage(below,0,0)
+  if(u>=1){g.restore();return}
+  const t=u*u*(3-2*u),a=0.26*(1-t)+0.035,cs=Math.cos(a),sn=Math.sin(a)
+  // The normal follows the leading corner as the fold travels to the binding.
+  const max=W*cs+H*sn,f=max*(1-t)-18*t
+  const radius=52+65*Math.sin(Math.PI*t)
+  const toFold=()=>{g.rotate(a);g.translate(f,0)}
+  const toScreen=()=>{g.translate(-f,0);g.rotate(-a)}
+  const wash=(x1,x2,stops)=>{
+   const grad=g.createLinearGradient(x1,0,x2,0)
+   stops.forEach(([x,c])=>grad.addColorStop(x,c));g.fillStyle=grad;g.fillRect(x1,-L,x2-x1,L*2)
+  }
+  g.save();toFold()
+  wash(-1,radius*1.6,[[0,'#17243f66'],[.24,'#1c2b4833'],[1,'#27344d00']])
+  g.beginPath();g.rect(-L,-L,L,L*2);g.clip();toScreen()
+  sheet(g,face)
+  g.restore()
+  // Reflect the turning leaf about the crease. Its silhouette casts a soft shadow on the page below.
+  g.save();toFold()
+  g.beginPath();g.rect(-L,-L,L,L*2);g.clip()
+  g.scale(-1,1);toScreen()
+  g.beginPath();g.roundRect(24,0,702,H,14)
+  g.shadowColor='rgba(10,26,50,.36)';g.shadowBlur=28*scale;g.shadowOffsetX=-12*scale;g.shadowOffsetY=6*scale
+  g.fillStyle='#f7f9ff';g.fill();g.shadowColor='transparent';g.clip()
+  g.globalAlpha=.085;sheet(g,face);g.globalAlpha=1
+  toFold();g.scale(-1,1)
+  wash(-radius*2,0,[[0,'#e4eaf500'],[.47,'#d2d9e682'],[.76,'#ffffffcf'],[.87,'#ffffff'],[.98,'#c4cee0'],[1,'#9baac3']])
+  g.restore();g.restore()
+ }
+ const start=performance.now()
+ let ready=false
+ const tick=()=>{
+  if(!paper.isConnected||!ready)return
+  const u=Math.max(0,Math.min(1,(performance.now()-start-740)/1420))
+  if(u>0){draw(u);paper.dataset.next=u>=.52?'1':'0'}
+  if(u<1)requestAnimationFrame(tick)
+ }
+ Promise.all([face.decode(),under.decode()]).then(()=>{
+  if(!paper.isConnected)return
+  sheet(back,under)
+  if(boxes){
+   back.fillStyle='#fff';back.fillRect(145,52,460,115)
+   back.fillStyle='#303030';back.textAlign='center';back.font='500 96px Arial';back.fillText('L602',375,141)
+  }
+  ready=true;tick()
+ }).catch(()=>paper.remove())
+}
+const c8=[
+ ['进入拣货','index11','Outbound · Picking'],
+ ['选择任务类型','first','单品或多品'],
+ ['领取任务','claimed','查看储区和件数'],
+ ['找库位','loc','扫描库位码'],
+ ['扫商品','bar','拣齐自动换卡'],
+ ['任务完成','confirmPick','交单前核对件数']]
+const case8=[['领取任务','list','选择 by case'],['找库位','black','扫描 L604'],['扫箱码','green','按箱累计'],['核对数量','partial','逐款看差额'],['拣齐换卡','full','前往下一库位']]
+const piece8=[['领取任务','list','选择 by piece'],['找库位','loc','扫描库位码'],['扫商品','product','核对颜色和尺码'],['拣齐换卡','bar','按件累计'],['提交任务','confirmPick','核对实拣件数']]
+function tabs8(host,fn,n){
+ let buttons=host.querySelectorAll('.units8 button')
+ buttons.forEach((b,i)=>{b.onclick=()=>fn(i);b.setAttribute('aria-pressed',i===n)})
+}
+function show8(host,data){
+ const tools=document.createElement('div');tools.className='tools8'
+ tools.append(host.firstChild||Object.assign(document.createElement('strong'),{textContent:'单品 / 多品'}))
+ const size=data[0].length
+ host.append(tools);host.insertAdjacentHTML('beforeend','<div class=row8></div><p class=copy8></p>')
+ const row=host.querySelector('.row8')
+ let arr,last=-1
+ function render(i){
+  const group=Math.floor(i/size)
+  if(arr!==data[group]){
+   arr=data[group];row.replaceChildren();last=-1
+   tabs8(host,j=>seek(j*size),group)
+   host.lastChild.textContent=arr===c8?'库位没变，商品换了。黑靴拣到 5/5，下一张紫色童鞋从 0/5 开始。C15-29-4-3 保持绿色，拣货员可以接着扫商品。所有卡片处理完，再核对整单实拣量。':arr===case8?'10/15 只说明还差 5 箱。逐款对照，紫色还差 3 箱，黑色还差 2 箱，粉色已经够了。拣齐后，示例切到下一库位 L602，重新核对货架标签。':'商品图占据卡片下半屏，方便和手里的实物对照。5/5 只表示这一款拣齐，交单前还要核对整趟实拣件数。'
+   arr.forEach(([title,k,sub],j)=>{
+    const wrap=document.createElement('div')
+    wrap.className='panel9'
+    wrap.innerHTML='<button class=step8><b>'+title+'</b><small>'+sub+'</small></button><button class=zoom8 aria-label="放大查看'+title+'"></button><div class=paint9 aria-hidden=true><b>'+title+'</b><small>'+sub+'</small></div>'
+    const pick=()=>seek(group*size+j)
+    wrap.firstChild.onclick=pick
+    wrap.onpointermove=e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY)&&last!==j)pick()}
+    const z=wrap.querySelector('.zoom8')
+    z.onclick=()=>{
+     const slides=arr.slice()
+     if(arr===c8||arr===piece8){
+      const where=arr===c8?4:3
+      slides.splice(where,1,['本款已拣齐 · 5/5','bar'],['同库位下一款 · 0/5','sandal11'])
+      const active=j+(j>where||j===where&&z.querySelector('.paper12')?.dataset.next==='1'?1:0)
+      popup8(slides,active)
+     }else popup8(slides,j)
+    }
+    view(z,k,title)
+    row.append(wrap)
+   })
+  }
+  const j=i%size, item=row.children[j],p=item.querySelector('.phone')
+  const move=last!==j&&last>=0&&!motion
+  const dir=(last===size-1&&j===0)||j>last?1:-1
+  Array.from(row.children).forEach((w,k)=>{
+   w.firstChild.setAttribute('aria-pressed',j===k)
+   const ink=w.lastChild
+   ink.getAnimations().forEach(anim=>anim.cancel())
+   const full='inset(0% 0% 0% 0%)',left='inset(0% 100% 0% 0%)',right='inset(0% 0% 0% 100%)'
+   ink.style.clipPath=j===k?full:left
+   if(move&&(k===last||k===j)){
+    const from=k===last?full:dir>0?left:right
+    const to=k===j?full:dir>0?right:left
+    ink.animate([{clipPath:from},{clipPath:to}],{duration:610,easing:'cubic-bezier(.23,.72,.24,1)'})
+   }
+  })
+  last=j
+  row.scrollTo({left:item.offsetLeft-(row.clientWidth-item.offsetWidth)/2,behavior:move?'smooth':'instant'})
+  if(j===0)row.querySelectorAll('.paper12').forEach(el=>el.remove())
+  if(arr===c8&&j===4||arr===piece8&&j===3||arr===case8&&j===4){
+   p.querySelector('.paper12')?.remove()
+   turn12(p,arr===case8)
+  }
+ }
+ const seek=clock(host,()=>data.length*size,render)
+}
+const nextCard12=new Image()
+nextCard12.src=src.sandal11[0]
+show8($('cShow'),[c8]);show8($('bShow'),[case8,piece8])
+const shortage=[['核对明细','review','三个库位分别少 2、2、1 箱。'],['按实拣量交单','short','确认提交 195 箱，结束当前任务。'],['生成新拣货任务','reissue','剩下 5 箱另开拣货任务，可单独领取。']]
+shortage.forEach(([t,k,sub],i)=>{
+ const el=document.createElement('button');el.innerHTML='<span><img alt="'+t+'" src="'+src[k][0]+'"></span><b>0'+(i+1)+'　'+t+'　↗</b>'+sub;el.onclick=()=>popup8(shortage,i);document.querySelector('.short8').append(el)
+})
+document.querySelectorAll('[data-pic]').forEach(el=>el.src=src[el.dataset.pic][0])
+const sets7=Object.entries(guides).map(([key,[title,copy,frames]],i)=>[['补货下架','补货上架','抽检','属性转移'][i],title,copy,frames])
+sets7[2][3].unshift(['抽检入口','check1','从入库作业进入抽检'])
+sets7.push(['插画集','什么时候需要一张插画？','操作开始时画出实物，等待和异常时交代状态。连续扫码时，优先让人看清库位码、商品与数量。',['goods','box','qc','search','ok','alert','empty','notice'].map((k,i)=>['',k,['扫码','装箱','质检','搜索中','审核通过','警告','暂无商品','暂无消息'][i]])])
+let current7=0,index7=0
+function enlarge7(i){
+ const arr=custom8||sets7[current7][3];index7=(i+arr.length)%arr.length
+ const [label,key,title]=arr[index7];$('large').parentElement.classList.toggle('inset12',!!cuts[key]);$('large').src=src[key][0];$('large').alt=title||label;$('tip7').textContent=(index7+1)+' / '+arr.length+'　'+(custom8?label:title)
+ if(!$('zoom').open)$('zoom').showModal();$('zoom').dispatchEvent(new Event('opened'))
+}
+$('prev7').onclick=()=>enlarge7(index7-1);$('next7').onclick=()=>enlarge7(index7+1)
+$('close7').onclick=()=>$('zoom').close()
+$('zoom').onkeydown=e=>{if(e.key==='ArrowRight')enlarge7(index7+1);if(e.key==='ArrowLeft')enlarge7(index7-1)}
+function gallery7(i){
+ current7=i;const [,title,copy,list]=sets7[i]
+ Array.from($('filters').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ $('wallTitle').textContent=title;$('wallText').textContent=copy
+ const grid=document.createElement('div');grid.className=i===4?'prints7':'strip7'
+ list.forEach(([txt,key,title],j)=>{
+ const tile=document.createElement('button'),pic=new Image();pic.src=src[key][0];pic.alt=title
+ tile.append(pic);tile.onclick=()=>enlarge7(j);tile.style.setProperty('--j',j)
+ grid.append(tile)
+ })
+ $('sheet').replaceChildren(grid)
+}
+sets7.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>galleryGo(i);$('filters').append(b)})
+function galleryLoop(){
+ const wall=document.querySelector('.wall7'),tabs=$('filters'),duration=2500
+ let inView=false,playing=true,timer
+ function refresh(){
+  clearTimeout(timer)
+  const live=inView&&playing&&!document.hidden&&!$('zoom').open
+  wall.classList.toggle('hold',!live)
+
+  const current=tabs.children[current7]
+  tabs.querySelectorAll('.sweep').forEach(e=>e.remove())
+  if(!live)return
+  const prog=document.createElement('i')
+  prog.className='sweep';prog.setAttribute('aria-hidden','true');current.append(prog)
+  if(!motion)prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'forwards'})
+  timer=setTimeout(()=>choose((current7+1)%sets7.length),duration)
+ }
+ function choose(i){gallery7(i);refresh()}
+
+ choose(0)
+ new IntersectionObserver(es=>{
+  const visible=es[es.length-1].isIntersecting
+  if(visible===inView)return
+  inView=visible
+  if(inView&&playing)choose(0);else refresh()
+ },{rootMargin:'-58px 0px 0px'}).observe(wall)
+ document.addEventListener('visibilitychange',refresh)
+ $('zoom').addEventListener('opened',refresh)
+ $('zoom').addEventListener('close',refresh)
+ return choose
+}
+const galleryGo=galleryLoop()
+$('zoom').addEventListener('close',()=>custom8=null)
+let byPiece=false
+const map8=document.querySelector('.map8')
+for(let j=0;j<4;j++){
+ const x=j%2*98,y=(j>>1)*108
+ $('links8').insertAdjacentHTML('beforeend',`<g class="linked8" text-anchor="middle" font-size="21" font-weight="700">
+ <rect x="${24+x}" y="${67+y}" width="92" height="92" rx="11" fill="#e3eeff"/>
+ <text x="${70+x}" y="${120+y}" fill="#16457c">Grid ${j+1}</text>
+ <g transform="translate(${354+x} ${68+y})"><path d="M0 8H92L86 87H6Z" fill="url(#bin8)"/><rect width="92" height="13" rx="4" fill="#276bd4"/><rect x="31" y="18" width="30" height="7" rx="3" fill="#143a7355"/><text x="46" y="62" font-size="31" fill="white">${j+1}</text></g></g>`)
+}
+function pair8(i){
+ Array.from($('links8').children).forEach((g,j)=>g.classList.toggle('on8',i===j))
+ $('key8').textContent='Grid '+(i+1)+'  →  '+(i+1)+' 号箱'
+}
+pair8(1)
+const pathButtons=[...$('pathbar').children]
+function advance(n){
+ const i=n%5
+ byPiece=n>=5
+ tabs8($('cart'),j=>gotoPhase(5*j),+byPiece)
+ const piece=byPiece,unit=piece?'商品':'箱',key=(piece?['loose1','loose1','loose2','loose2']:['g0','scan','g2','g2'])[i]
+ pathButtons[2].textContent='03 扫'+unit
+ pathButtons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ const [x,d,pos,q,p,a,b]=[
+ [80,0,'PDA → 货架','沿通道找 L604','走动时，先看顶部的大号库位码，再抬头找货架标签。','把位置留在最上方','到达前，库位码保持黑色。'],
+ [540,-90,'货架 → PDA','扫描库位标签','先对照 L604，扫对后，指令切换为扫描'+unit+'码。','让文字跟着变','即使没注意到绿色，拣货员也能从指令读出下一步。'],
+ [540,-90,'条码 → 商品行','扫描'+unit+'码，核对数量',piece?'先用大图确认鞋款，再核对尺码。扫码后，目标格按件计数。':'紫色 5 码这行，2 号格显示 1/5 CASE。刚扫过的这一箱已计入该格。','格口不重排',piece?'右下格没有分配任务，保留灰色空位。':'黑色 7 码的右上格没有任务，其余三个格口仍在原处。'],
+ [540,90,'PDA → 拣货车','放进右上方的 2 号箱','转身后，视线从屏幕移到推车。右上格和右上箱的位置一致，拣货员可以直接对照。','提示保留到下一扫','格口在原处持续闪烁。拣货员转身后再看一眼，仍然能找到刚才亮起的位置。'],
+ [245,180,'推车 → 下一库位','拣齐后，前往 L602','同一库位还有货，继续扫码、放货。全部拣齐后，下一张卡接替当前卡。','回到找位状态','新库位以黑色显示，提醒拣货员再次扫描货架标签。']][i]
+ $('worker').style.transform='translate('+x+'px,187px)';$('trail').style.strokeDashoffset=540-x;$('face').style.transform='rotate('+d+'deg)'
+ $('sight').style.opacity=+(i===1||i===2);$('putbin').classList.toggle('lit',i===2||i===3)
+ $('target').style.fill=i<2?'#1677ff':i===4?'#8394af':'#22843c';$('nextRack').style.opacity=+(i===4);$('r2').style.fill=i===4?'white':'#465672'
+ $('pos').textContent=pos;$('question').textContent=q;$('motioncopy').textContent=p;$('priority').textContent=a;$('reason').textContent=b
+ const screen=$('walkPhone')
+ if(i===4){screen.dataset.image='';screen.innerHTML='<div class="phone diagram"><small>下一库位示意</small><strong>L602</strong><span>扫描库位</span></div>';return}
+ if(i!==3||screen.dataset.image!==key)view(screen,key,q);screen.dataset.image=key
+ const phone=screen.firstChild;phone.querySelector('.blink')?.remove()
+ if(i===1)phone.insertAdjacentHTML('beforeend','<div class=scan8></div>')
+ if(i>=2){
+ const x=piece?385:453,y=piece?578:552,w=piece?318:235,h=164
+ const dot=document.createElement('div');dot.className='blink';dot.style.cssText='left:'+x/7.5+'%;top:'+y/16.24+'%;width:'+w/7.5+'%;height:'+h/16.24+'%';phone.append(dot)
+ if(i===3)dot.classList.add('spot9')
+ }}
+const gotoPhase=clock($('cart'),()=>10,advance)
+pathButtons.forEach((btn,i)=>btn.onclick=()=>gotoPhase((byPiece?5:0)+i))
+const library11=[["PDA 首页 · Picking", "index11"], ["单品与多品任务", "first"], ["已领取多品任务", "claimed"], ["拣货1", "extra41"], ["等待扫描库位", "loc"], ["拣货-card-info", "extra39"], ["按件拣货 · 3/5", "product"], ["本款拣齐 · 5/5", "bar"], ["同库位 · 下一款商品", "sandal11"], ["拣货详情-card", "extra44"], ["confirm", "confirmPick"], ["confirm-pick", "extra34"], ["拣货-card-grid", "extra38"], ["2B Picking 入口", "extra6"], ["ToB拣货方式", "method"], ["先拣后分列表unpicked", "list"], ["先拣后分列表-筛选", "extra19"], ["先拣后分列表unpicked-location", "extra20"], ["先拣后分列表-库位", "extra18"], ["先拣后分列表-picking", "picking6"], ["先拣后分列表-picked", "extra16"], ["先拣后分-case1", "black"], ["先拣后分-case2", "green"], ["先拣后分-case-infodetail", "extra7"], ["先拣后分-case3", "partial"], ["先拣后分-case4", "full"], ["先拣后分-case详情", "review"], ["先拣后分case-confirm", "short"], ["先拣后分case-补发任务", "reissue"], ["边拣边分准备拣货", "prep"], ["边拣边分-case1", "g0"], ["边拣边分 · 扫箱码", "scan"], ["边拣边分-case3", "g2"], ["边拣边分-case详情", "extra26"], ["边拣边分-case-confirm", "extra22"], ["边拣边分-case-补发任务", "extra23"], ["边拣边分散货准备拣货", "single"], ["边拣边分-piece1", "loose1"], ["边拣边分-piece2", "loose2"], ["边拣边分piece详情", "extra32"], ["边拣边分-piece-confirm", "extra28"], ["边拣边分-piece-补发任务", "extra29"], ["补货任务", "a30"], ["补货列表", "extra90"], ["补货列表-received", "extra89"], ["补货下架1", "a28"], ["补货下架2", "a29"], ["补货下架-card", "a26"], ["补货下架-card-info-扫库位后", "extra82"], ["补货下架-card-info-last", "extra81"], ["补货下架 · 容器", "extra83"], ["下架详情-card", "extra71"], ["下架详情-confirm", "confirm"], ["补货下架-complete", "a27"], ["补货上架1", "a20"], ["补货上架2", "a21"], ["补货上架-整批扫", "extra77"], ["补货上架-分批扫", "a17"], ["补货上架-分批扫-detail", "extra73"], ["补货上架-扫库位", "a18"], ["补货上架-分批扫2", "a16"], ["补货上架3", "extra80"], ["抽检入口", "check1"], ["扫库位1", "a2"], ["扫库位2", "a3"], ["选单号", "a4"], ["移库任务列表", "a11"], ["属性变更目标库位-整批扫", "a10"], ["属性变更目标库位-分批扫4", "a8"], ["属性变更目标库位-分批扫5", "a9"], ["属性变更目标库位-分批扫-未完成", "a7"], ["属性变更目标库位-分批扫-全部完成", "a6"], ["扫商品", "goods"], ["pic-pack", "box"], ["QC-pic", "qc"], ["搜索中", "search"], ["审核通过", "ok"], ["审核通过 · 另一版", "extra55"], ["警告提醒", "alert"], ["暂无商品", "empty"], ["暂无消息", "notice"], ["未找到访问页", "extra60"], ["请添加内容", "extra62"]];
+function fit12(el,key){
+ const [,w,h]=src[key]
+ const inset=!!cuts[key]
+ el.classList.toggle('inset12',inset)
+ el.classList.toggle('art11',w>=h)
+ el.style.setProperty('--ratio',inset?'750/1624':w+'/'+h)
+}
+const groups11=[['全部',0],['ToC 拣货',0],['ToB 拣货',13],['补货',42],['抽检',62],['属性转移',66],['插画',72]]
+const total11=library11.length
+$('stats11').textContent=(total11-11)+' 张界面　/　11 张插画'
+const order11=Array.from({length:total11},(_,i)=>(i*17+8)%total11)
+const wheels11=Array.from({length:3},(_,lane)=>{
+ const band=document.createElement('div')
+ band.className='band11'
+ $('rings11').append(band)
+ const seq=order11.filter((_,i)=>i%3===lane)
+ return Array.from({length:14},(_,j)=>{
+  const b=document.createElement('button'),pic=new Image()
+  b.tabIndex=-1;b.className='tile11';pic.alt=''
+  b.append(pic);band.append(b)
+  b.onclick=()=>popup8(library11,+b.dataset.index)
+  return {b,pic,j,lane,seq}
+ })
+}).flat()
+let active11=false,frame11,elapsed11=0,prior11=0
+function rotate11(now){
+ if(prior11)elapsed11+=Math.min(now-prior11,100)
+ prior11=now
+ for(const {b,pic,j,lane,seq} of wheels11){
+  const phase=j+[.3,.05,-.27][lane]+elapsed11/[2370,-1950,2500][lane]
+  const lap=Math.floor((phase+7)/14)
+  const angle=(phase-lap*14)*360/14
+  const cos=Math.cos(angle*Math.PI/180)
+  const index=seq[((j-lap*14)%seq.length+seq.length)%seq.length]
+  if(index!==Number(b.dataset.index)){
+   b.dataset.index=index;pic.src=src[library11[index][1]][0];b.setAttribute('aria-label',library11[index][0])
+   fit12(b,library11[index][1])
+  }
+  b.style.transform='translate(-50%,-50%) rotateY('+angle+'deg) translateZ(var(--r))'
+  b.style.opacity=.12+Math.max(0,cos)*.88
+  b.style.pointerEvents=cos>.36?'auto':'none'
+  b.style.zIndex=Math.round(100+cos*100)
+ }
+ if(!motion)frame11=requestAnimationFrame(rotate11)
+}
+function start11(){
+ cancelAnimationFrame(frame11);prior11=0
+ if(active11&&!document.hidden&&!$('zoom').open)frame11=requestAnimationFrame(rotate11)
+}
+new IntersectionObserver(es=>{active11=es.at(-1).isIntersecting;start11()}).observe($('rings11'))
+document.addEventListener('visibilitychange',start11)
+
+for(const evt of ['opened','close'])$('zoom').addEventListener(evt,start11)
+const shelf=$('shelf11'),filters11=document.createElement('div'),prints11=document.createElement('div')
+filters11.className='tags11';prints11.className='prints11'
+shelf.append(filters11,prints11)
+function render11(g){
+ const subset=library11.slice(groups11[g][1],g===0?total11:groups11[g+1]?.[1]??total11)
+ Array.from(filters11.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
+ prints11.replaceChildren()
+ subset.forEach(([label,k],i)=>{
+  const btn=document.createElement('button'),img=new Image(),span=document.createElement('span')
+  if(g===6)img.dataset.art='yes';img.alt='';img.loading='lazy';img.src=src[k][0];span.textContent=label
+  const photo=document.createElement('span');photo.className='photo12';fit12(photo,k);photo.append(img);btn.append(photo,span);btn.onclick=()=>popup8(subset,i);prints11.append(btn)
+ })
+}
+groups11.forEach(([label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>render11(i);filters11.append(btn)})
+$('expand11').onclick=()=>{
+ shelf.hidden=!shelf.hidden
+ $('expand11').setAttribute('aria-expanded',!shelf.hidden)
+ $('expand11').textContent=shelf.hidden?'查看全部　＋':'收起图集　−'
+ if(!shelf.hidden){
+  if(!prints11.childElementCount)render11(0)
+  $('expand11').scrollIntoView({block:'start',behavior:motion?'instant':'smooth'})
+ }
+}
+
+const reveal=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -4%'})
+document.querySelectorAll('section>.pair,.branch,.reveal5,.line,#cart,.guides,.three').forEach(el=>reveal.observe(el))
+const links=[...document.querySelectorAll('nav div a[href^="#"]')]
+function navPos(){
+ const bottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-5
+ let current=bottom?links.at(-1):links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<Math.min(innerHeight*.25,180)).at(-1)||links[0]
+ for(const a of links)if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ $('topBar').style.transform='scaleX('+Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight))+')'
+}
+window.addEventListener('scroll',navPos,{passive:true});window.addEventListener('resize',navPos);navPos()
+let noteTimer
+function notice8(msg){clearTimeout(noteTimer);$('toast8').textContent=msg;$('toast8').hidden=false;noteTimer=setTimeout(()=>$('toast8').hidden=true,2500)}
+function soon12(){
+ $('sub8').onclick()
+ notice8('正在开发中，敬请期待')
+}
+function prev12(){ location.href='./inspection.html' }
+document.querySelectorAll('.chap8 button').forEach((b,i)=>b.onclick=[()=>location.href='./index.html',prev12,()=>$('menu').click(),soon12,soon12,soon12][i])
+document.querySelectorAll('[data-design],[data-dev],#dev8,footer small,footer strong').forEach(b=>b.onclick=soon12)
+if(location.hash==='#design-system')soon12()
+window.addEventListener('hashchange',()=>{if(location.hash==='#design-system')soon12()})
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('dialog,input,textarea,select')||$('zoom').open||$('menu').getAttribute('aria-expanded')==='true')return
+ if(e.key==='ArrowRight')soon12()
+ if(e.key==='ArrowLeft')prev12()
+})
+new MutationObserver(()=>$('active8').setAttribute('aria-expanded',$('menu').getAttribute('aria-expanded'))).observe($('menu'),{attributes:true})
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))$('sub8').onclick()})
+document.querySelectorAll('#arrows8 button').forEach((b,i)=>b.onclick=i?soon12:prev12)
+</script></body></html>
