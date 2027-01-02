@@ -395,9 +395,9 @@ nav .chap8 button{border-radius:0}
 .row8 .panel9 button.zoom8{display:flex;align-items:flex-start;line-height:0}
 .panel9 .zoom8 .phone img{object-position:center top;object-fit:cover}
 .panel9 .zoom8 .phone.home11 img{object-position:center top}
-.target11{position:absolute;top:56.2%;height:10.5%;width:22.5%;left:27.4%;background:#1677ff12;border:2px solid #1677ff;border-radius:5px;box-shadow:0 0 0 200px #142c4e26}
+.target11{position:absolute;top:57.6%;height:11%;width:21.5%;left:27.5%;background:#1677ff12;border:2px solid #1677ff;border-radius:5px;box-shadow:0 0 0 2px #1677ff18}
 .panel9:has([aria-pressed=true]) .target11{animation:spot11 1.25s ease-in-out infinite}
-@keyframes spot11{50%{background:#1677ff36;box-shadow:0 0 0 4px #1677ff30,0 0 0 200px #142c4e1a}}
+@keyframes spot11{50%{background:#1677ff36;box-shadow:0 0 0 4px #1677ff30}}
 @media(max-width:980px){#cShow .row8{grid-template-columns:repeat(6,min(59vw,224px));gap:12px}}
 .mobileNext{display:none}
 @media(max-width:1090px){.mobileNext{display:block;text-align:left;color:#0958d9;background:#f0f6ff;border:0;border-radius:6px;padding:10px 12px;font-size:15px}}
@@ -471,6 +471,21 @@ html:has(#zoom[open]){overflow:hidden}
 #zoom .image12.inset12{width:min(92vw,35.0985dvh,calc((100dvh - 146px)*.46182));aspect-ratio:750/1624;background:#f6f7fb}
 #zoom .image12.inset12 img{position:absolute;top:0;left:-6.4%;width:112.8%;height:103.448276%;max-width:none;max-height:none;border-radius:0;background:transparent}
 @media(max-width:460px){#zoom>div span{font-size:12px}}
+body{background-color:#fff}#sheet{isolation:isolate;aspect-ratio:auto;padding:2.8% 0;position:relative}
+#sheet>div{grid-area:1/1;width:100%;opacity:0;pointer-events:none;transition:opacity .14s ease .48s;z-index:0}
+#sheet>div.live13{opacity:1;pointer-events:auto;transition:opacity .53s ease;z-index:1}
+#replen .wall7,#replen #sheet button{animation:none!important}
+#sheet .strip7{transform:none;padding:2% 0;align-items:center}
+#sheet .strip7 button{background:#f6f7fb;aspect-ratio:750/1624}
+#sheet .strip7 img{width:100%;height:100%}
+#sheet .prints7{padding:2.5% 4%}
+#sheet .prints7 button{background:white}
+#sheet .prints7 img{width:100%;height:100%;padding:5%}
+#rings11 .tile11.inset12{background:#f6f7fb}
+#rings11 .tile11.art11 img{object-fit:contain}
+#zoom img[src$=".svg"]{width:min(76vw,760px);height:auto;object-fit:contain}
+@media(max-width:800px){#sheet .strip7{padding:4% 0}#sheet .prints7 button{aspect-ratio:1.48}#sheet{padding:3% 0}}
+@media(prefers-reduced-motion:reduce){#sheet>div{transition:none!important}}
 </style>
 <header><nav><strong><a href="/#/work" target="_top" aria-label="返回作品集">WMS / 2.0</a></strong><button id=menu aria-label="章节目录" aria-expanded=false>03 / 06　☰</button><div class=chap8><button>01　概述</button><button>02　质检工作台</button><button id=active8 aria-current=page aria-expanded=false>03　拣货与补货</button><button data-design>04　设计规范</button><button>05　管理与业务</button><button>06　项目回顾</button></div><span id=arrows8><button aria-label="上一章">←</button><button aria-label="下一章">→</button></span><div id=sub8><a class="mobileNext" href="./index.html">01　概述</a><a class="mobileNext" href="./inspection.html">02　质检工作台</a><a href="#start">03　拣货与补货</a><a href="#questions">设计思考</a><a href="#journey">操作路径</a><a href="#base">ToC 拣货</a><a href="#modes">ToB 拣货</a><a href="#after">先拣后分</a><a href="#walk">边拣边分</a><a href="#exception">缺量处理</a><a href="#kit">作业组件</a><a href="#replen">补货与延展</a><a href="#collection">PDA 图集</a><a href="#verify">验证计划</a><a href="#end">复盘</a><button class="mobileNext" data-design>04　设计规范</button><button class="mobileNext" data-dev>05　管理与业务</button><button class="mobileNext" data-dev>06　项目回顾</button></div></nav><div id=topBar></div></header>
 <main>
@@ -514,7 +529,7 @@ html:has(#zoom[open]){overflow:hidden}
 <div class=feedback6><strong id=data6></strong><span id=hint6></span></div></article>
 </div></div></section>
 <section id=base><div class=line><b>03</b> 从领任务到换卡<i></i><small>PIECE PICKING</small></div>
-<div class=branch><h2><em>ToC</em> 拣货</h2><p>在 PDA 首页的 Outbound 里，Picking 通往 ToC 拣货，旁边的 2B Picking 是另一条作业路径。进入 Picking 后，先选单品或多品，再领取任务。</p></div><div id=cShow class="show8 reveal5"></div></section><section id=modes><div class=line><b>04</b> 选择方式与领取任务<i></i><small>ORDER PICKING</small></div>
+<div class=branch><h2><em>ToC</em> 拣货</h2><p>从 Outbound 进入 2C Picking，选择单品或多品任务。领单后先扫容器码，把这趟任务和周转箱绑定。到了货架，再依次扫库位码和商品码。</p></div><div id=cShow class="show8 reveal5"></div></section><section id=modes><div class=line><b>04</b> 选择方式与领取任务<i></i><small>ORDER PICKING</small></div>
 <div class=branch><h2><em>ToB</em> 拣货</h2><p>ToB 拣货先选分货方式。一只周转箱集中装货，拣完再分。四只周转箱各有固定格口，取货时就要分开装。选好对应方式，再按任务要求整箱拣或逐件拣。</p></div>
 <div class="cartPair6 reveal5">
 <figure><div class=tote6><div><img id=oneCart6 src="pick/c8014c190288e624.webp" alt="先拣后分用的单箱推车"></div><div><img id=fourCart6 alt="边拣边分用的四箱推车，上下两层，每层两个箱子"></div></div><figcaption>两种推车的装载示意</figcaption></figure>
@@ -579,25 +594,22 @@ html:has(#zoom[open]){overflow:hidden}
 <article><div><img data-pic=a30 alt="补货上架和下架的入口"></div><small>02　/　作业方式</small><h3>在动手前分清方向和单位</h3><p>补货用上架、下架区分货往哪里走。拣货列表用整箱、散货区分扫码和计数单位，领任务前就能看清。</p></article>
 <article><div><img data-pic=confirm alt="补货下架交单确认"></div><small>03　/　数量确认</small><h3>结束前，看清还差多少</h3><p>确认框把实做数和应做数放在一起。不同任务共用这组数字，能否带着差额结束，要按各自的规则决定。</p></article></div></section>
 <section id=replen><div class=line><b>06</b> 补货与延展<i></i><small>PDA GALLERY</small></div>
-<div class="pair lead"><h2>从空车到满车，<br><em>插画也在带路。</em></h2><p>下架时，空车等着装货。上架时，同一辆车已经装满。把这两张图并排看，操作员出发前就能认出自己正在做哪一段。进入连续扫码后，画面再把空间让给库位和商品。</p></div>
+<div class="pair lead"><h2>从拣货到补货，<br><em>复用扫码、校验与确认。</em></h2><p>我把扫码框、库位卡和数量确认框留在熟悉的位置。补货上架要核对目标库位，抽检先确认抽检位，属性转移还要比对变更前后的状态。入口插画用空车和满车区分下架与上架，开始扫码后就让出空间。</p></div>
 <div class="wall7 reveal5"><div class=tools8><div id=filters></div></div><div id=sheet></div><div class=caption7><article><h3 id=wallTitle></h3><p id=wallText></p></article><small>选择画面可放大查看　↗</small></div></div>
 <dialog id=zoom aria-label="查看原稿"><button id=close7 aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M6 18L18 6"/></svg></button><span class="image12"><img id=large></span><div><button id=prev7 aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5L4 12L11 19"/></svg></button><span id=tip7></span><button id=next7 aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></dialog></section>
 </main><div class=dark><section id="collection"><div class="line"><b>06.1</b> PDA 界面与插画<i></i><small>PDA COLLECTION</small></div>
 <div class="exhibit11">
 <div id="rings11" aria-hidden="true"></div>
-<h2>一眼认出任务，<em>一张卡看清下一步。</em></h2>
-<div class="meta11"><span id="stats11"></span><button id="expand11" aria-controls="shelf11" aria-expanded="false">查看全部　＋</button></div>
-</div>
-<div id="shelf11" hidden></div></section>
+</div></section>
 <section id=verify><div class=line><b>07</b> 验证计划<i></i><small>WHAT TO TEST</small></div>
 <div class="pair lead"><h2>少走了路，<br><em>货也拿对、放对了吗？</em></h2><p>我会让新手和熟手分别试用两套方案，交替安排先后顺序。固定起点、货量和鞋款，分开记录行走、拿货和放货。只看交单时间，容易把后续返工漏掉。</p></div>
 <div class=three>
-<article><small>01　/　路径</small><h3>一趟少走多少路？</h3><div class=num7>126 m → <b>112 m</b></div><small>演示测算，非真实运营数据</small><p>默认起拣与就近起拣相差 14 米，约减少 11.1%。还要计入选择起点的时间，才能判断这一趟是否更快。</p><details><summary>看作业用时</summary>按单商品行计算，平均用时从 46 秒到 39 秒，约减少 15.2%。现场应另记领单到出发的用时。</details></article>
-<article><small>02　/　ToB 分货</small><h3>转身后放对箱了吗？</h3><div class=num7>6.25% → <b>0.75%</b></div><small>演示测算，非真实运营数据</small><p>连续把同款商品分到不同格口，对比短时提示和持续闪烁。逐箱核对实物去向，错放率相差 5.5 个百分点。</p><details><summary>看错放与返工</summary>按每 40 次放货折算，平均错放从 2.5 次到 0.3 次。另记放货耗时、扫码后纠正次数、返工次数和异常格口处理时间。</details></article>
-<article><small>03　/　相似鞋款</small><h3>同款差半码，会拣错吗？</h3><div class=num7>2.0% → <b>0.2%</b></div><small>演示测算，非真实运营数据</small><p>把相邻尺码、相近颜色放进同一任务，对比商品大图、规格和扫码提示。最终拣错率相差 1.8 个百分点。</p><details><summary>看中途纠正</summary>首次拿错率从 12.0% 到 3.0%，扫码后纠正率从 8.0% 到 2.0%。分别记录拿错、扫码后纠正和交单时仍有差错的情况。</details></article>
+<article><small>01　/　路径</small><h3>一趟少走多少路？</h3><div class=num7>126 m → <b>112 m</b></div><small>演示测算，非真实运营数据</small><p>默认起拣与就近起拣相差 14 米，约减少 11.1%。还要计入选择起点的时间，才能判断这一趟是否更快。</p></article>
+<article><small>02　/　ToB 分货</small><h3>转身后放对箱了吗？</h3><div class=num7>6.25% → <b>0.75%</b></div><small>演示测算，非真实运营数据</small><p>连续把同款商品分到不同格口，对比短时提示和持续闪烁。逐箱核对实物去向，错放率相差 5.5 个百分点。</p></article>
+<article><small>03　/　相似鞋款</small><h3>同款差半码，会拣错吗？</h3><div class=num7>2.0% → <b>0.2%</b></div><small>演示测算，非真实运营数据</small><p>把相邻尺码、相近颜色放进同一任务，对比商品大图、规格和扫码提示。最终拣错率相差 1.8 个百分点。</p></article>
 </div><p class=note7>以上数字仅演示计算方式与预期方向。现场验证需另列样本量、测试轮次、平均值、标准差及异常情况。</p></section>
 <section id=end><div class=line><b>08</b> 设计复盘<i></i><small>DESIGN REFLECTION</small></div><div class="pair last"><img width="1254" height="1254" src="pick/eb3bd4e90a5ef4ca.webp" alt="设计师拿着 PDA 回看作业界面的插画"><article><h2>找到那双鞋，<br><em>还要把它送对地方。</em></h2><p>做质检台时，我关心的是商品换了，操作员还能不能在同一个位置看清它。到了拣货通道，人也在移动。该什么时候换掉一条提示，取决于她手里的动作。</p><p>库位扫对了，指令就该换成扫商品。箱码扫对了，格口还得留着，因为她正转身往车上放货。这两次扫码只隔几秒，界面的处理却恰好相反。</p></article></div></section><footer><small>下一章　/　04</small><strong>设计规范</strong><button id=dev8 aria-label="查看下一章">↗</button><span id=toast8 role=status hidden>正在开发中，敬请期待</span></footer></div>
-<script>const src={"scan":["pick/69fb22c82c1720af.webp",846,1680],"single":["pick/75831e9776fcf1a2.png",750,1624],"confirmPick":["pick/2b62ae6e84e1890f.png",750,1624],"a6":["pick/80dda3bd9bf6aa32.png",750,1624],"a2":["pick/23f4b24778eae669.png",750,1624],"a3":["pick/19f09453bfdfd0be.png",750,1624],"a4":["pick/1082483c5e774d75.png",750,1624],"a7":["pick/98e8f0dda68dcc39.png",750,1624],"a8":["pick/446c382b13808c83.png",750,1624],"a9":["pick/d87845876c1d5b3e.png",750,1624],"a10":["pick/a9d190aefb954cae.png",750,1624],"a11":["pick/a3c0a2324e40b7d3.png",750,1624],"a16":["pick/12f383a4565d8f46.png",750,1624],"a17":["pick/385ed11d908bc53a.png",750,1624],"a18":["pick/e75892dded318d74.png",750,1624],"a20":["pick/212514036c2ffcde.png",750,1624],"a21":["pick/d73dc3ae9a54b5d3.png",750,1624],"a26":["pick/c7a068d5a9fd3884.png",750,1624],"a27":["pick/1ae7f7586f0d8627.png",750,1624],"a28":["pick/c5fea49d1d236110.png",750,1624],"a29":["pick/dd36de393dfb4631.png",750,1624],"a30":["pick/da3ca06771fd961f.png",750,1624],"picking6":["pick/f77e607cfce16f4d.png",750,1624],"method":["pick/9396557a26210893.png",750,1624],"list":["pick/e9cf1b9426dcb3ce.png",750,1682],"review":["pick/ee5c88ccbb757838.png",750,1720],"short":["pick/c1663614c26d45fe.png",750,1624],"reissue":["pick/dbfdb4fabc585468.png",750,1624],"prep":["pick/dd5858707c6a9863.png",846,1680],"loose1":["pick/e21c2f4c8a26d3d7.png",750,1624],"loose2":["pick/b5c24325a0a56ff4.png",750,1624],"first":["pick/194588a25b3fc3b8.png",750,1624],"claimed":["pick/646baf31fcb2722d.png",750,1624],"loc":["pick/3128083b5f01d252.png",750,1624],"product":["pick/416d34a26109e84f.png",750,1624],"bar":["pick/d35ef1de576a3e09.webp",750,1624],"black":["pick/19170d39d4ec751e.png",750,1624],"green":["pick/fdfe606c6bcb8f10.png",750,1624],"partial":["pick/41ccd929b8517769.png",750,1624],"g0":["pick/35708f52a1c8106b.png",846,1680],"g2":["pick/87796f3340acb86d.png",846,1680],"full":["pick/b8c48db7d84cf6e5.png",750,1624],"check1":["pick/43085e92e4ad02e2.png",750,1624],"confirm":["pick/d67ebf76ee282656.png",750,1624],"goods":["pick/67cfabf4f9d2e0b6.png",301,300],"box":["pick/f840c45cc4cc0ab8.png",600,450],"qc":["pick/6bade1cd62344d57.png",600,450],"alert":["pick/c9ed22d4bf16248a.png",400,300],"ok":["pick/a67ae09475a16142.png",400,300],"search":["pick/07e6b1777ec21f7c.png",400,300],"empty":["pick/00542332fe073c05.png",400,300],"notice":["pick/1aa19b6cee2dd8fe.png",400,300],"9":["pick/0ce94ec2c215d8ef.png",1407,591],"index11":["pick/e03787fb4ec46c4b.webp",730,2048],"sandal11":["pick/95c8f0cc0cca37dc.webp",750,1624],"extra16":["pick/09e6db3e0ba483af.png",750,1624],"extra18":["pick/ef5d6de609f58bbc.png",750,1624],"extra19":["pick/78706f30e9fbb228.png",750,1624],"extra20":["pick/294af196838228fa.png",750,1624],"extra22":["pick/0acdc73f70c300bf.png",750,1624],"extra23":["pick/e9abe92ec5b1b664.png",750,1624],"extra26":["pick/8fd277d472200156.png",750,1624],"extra28":["pick/b5b91be4d7366dae.png",750,1624],"extra29":["pick/46f65e99bd223d61.png",750,1624],"extra32":["pick/daa8a879230bfb3d.png",750,1624],"extra34":["pick/9b60796c221ec8ae.png",750,1624],"extra38":["pick/f2fe8df20c09ca72.png",750,1624],"extra39":["pick/6448a415a2a2c778.png",750,1624],"extra41":["pick/2e6f9243d3c36885.png",750,1624],"extra44":["pick/b7e53c2c3307a6ab.png",750,1624],"extra55":["pick/a23047d56ae5bcf5.png",400,300],"extra6":["pick/dc3c70c46f17e588.png",750,1624],"extra60":["pick/6f395fc55e908a01.png",400,336],"extra62":["pick/12b568a8508ee2e2.png",400,300],"extra7":["pick/3ff60bb714d1dfbd.png",750,1624],"extra71":["pick/e67fef0cc42f35c0.png",750,1624],"extra73":["pick/3b45ce494d34cb8a.png",750,1624],"extra77":["pick/cd47706b8946be2d.png",750,1624],"extra80":["pick/20860534d2646c79.png",750,1624],"extra81":["pick/5e537490f34a5f27.png",750,1624],"extra82":["pick/16467a62f772015f.png",750,1624],"extra83":["pick/862abab238cd2549.png",750,1624],"extra89":["pick/8467a10a364c4b4e.png",750,1624],"extra90":["pick/7b62f8957a0df836.png",750,1624]}, $=id=>document.getElementById(id),motion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+<script>const src={"scan":["pick/69fb22c82c1720af.webp",846,1680],"single":["pick/75831e9776fcf1a2.png",750,1624],"confirmPick":["pick/2b62ae6e84e1890f.png",750,1624],"a6":["pick/80dda3bd9bf6aa32.png",750,1624],"a2":["pick/23f4b24778eae669.png",750,1624],"a3":["pick/19f09453bfdfd0be.png",750,1624],"a4":["pick/1082483c5e774d75.png",750,1624],"a7":["pick/98e8f0dda68dcc39.png",750,1624],"a8":["pick/446c382b13808c83.png",750,1624],"a9":["pick/d87845876c1d5b3e.png",750,1624],"a10":["pick/a9d190aefb954cae.png",750,1624],"a11":["pick/a3c0a2324e40b7d3.png",750,1624],"a16":["pick/12f383a4565d8f46.png",750,1624],"a17":["pick/385ed11d908bc53a.png",750,1624],"a18":["pick/e75892dded318d74.png",750,1624],"a20":["pick/212514036c2ffcde.png",750,1624],"a21":["pick/d73dc3ae9a54b5d3.png",750,1624],"a26":["pick/c7a068d5a9fd3884.png",750,1624],"a27":["pick/1ae7f7586f0d8627.png",750,1624],"a28":["pick/c5fea49d1d236110.png",750,1624],"a29":["pick/dd36de393dfb4631.png",750,1624],"a30":["pick/da3ca06771fd961f.png",750,1624],"picking6":["pick/f77e607cfce16f4d.png",750,1624],"method":["pick/9396557a26210893.png",750,1624],"list":["pick/e9cf1b9426dcb3ce.png",750,1682],"review":["pick/ee5c88ccbb757838.png",750,1720],"short":["pick/c1663614c26d45fe.png",750,1624],"reissue":["pick/dbfdb4fabc585468.png",750,1624],"prep":["pick/dd5858707c6a9863.png",846,1680],"loose1":["pick/e21c2f4c8a26d3d7.png",750,1624],"loose2":["pick/b5c24325a0a56ff4.png",750,1624],"first":["pick/194588a25b3fc3b8.png",750,1624],"claimed":["pick/646baf31fcb2722d.png",750,1624],"loc":["pick/3128083b5f01d252.png",750,1624],"product":["pick/416d34a26109e84f.png",750,1624],"bar":["pick/d35ef1de576a3e09.webp",750,1624],"black":["pick/19170d39d4ec751e.png",750,1624],"green":["pick/fdfe606c6bcb8f10.png",750,1624],"partial":["pick/41ccd929b8517769.png",750,1624],"g0":["pick/35708f52a1c8106b.png",846,1680],"g2":["pick/87796f3340acb86d.png",846,1680],"full":["pick/b8c48db7d84cf6e5.png",750,1624],"check1":["pick/43085e92e4ad02e2.png",750,1624],"confirm":["pick/d67ebf76ee282656.png",750,1624],"goods":["pick/076745a3d9610e67.png",601,600],"box":["pick/b2737157e0bf1468.svg",600,450],"qc":["pick/5215c53e3abc2ef3.png",1200,900],"alert":["pick/2913224e812d4fb6.svg",400,300],"ok":["pick/0a207cc683099b24.svg",400,300],"search":["pick/52afc3ccc6774407.svg",400,300],"empty":["pick/1374696272439c4e.svg",800,600],"notice":["pick/c30598b520baa510.svg",400,300],"9":["pick/0ce94ec2c215d8ef.png",1407,591],"index11":["pick/635b4f753c071ec1.webp",730,2048],"sandal11":["pick/95c8f0cc0cca37dc.webp",750,1624],"extra16":["pick/09e6db3e0ba483af.png",750,1624],"extra18":["pick/ef5d6de609f58bbc.png",750,1624],"extra19":["pick/78706f30e9fbb228.png",750,1624],"extra20":["pick/294af196838228fa.png",750,1624],"extra22":["pick/0acdc73f70c300bf.png",750,1624],"extra23":["pick/e9abe92ec5b1b664.png",750,1624],"extra26":["pick/8fd277d472200156.png",750,1624],"extra28":["pick/b5b91be4d7366dae.png",750,1624],"extra29":["pick/46f65e99bd223d61.png",750,1624],"extra32":["pick/daa8a879230bfb3d.png",750,1624],"extra34":["pick/9b60796c221ec8ae.png",750,1624],"extra38":["pick/f2fe8df20c09ca72.png",750,1624],"extra39":["pick/6448a415a2a2c778.png",750,1624],"extra41":["pick/2e6f9243d3c36885.png",750,1624],"extra44":["pick/b7e53c2c3307a6ab.png",750,1624],"extra55":["pick/a23047d56ae5bcf5.png",400,300],"extra6":["pick/dc3c70c46f17e588.png",750,1624],"extra60":["pick/b8cfabb4c61e6583.svg",400,300],"extra62":["pick/9b06bbecf64deae0.svg",400,300],"extra7":["pick/3ff60bb714d1dfbd.png",750,1624],"extra71":["pick/e67fef0cc42f35c0.png",750,1624],"extra73":["pick/3b45ce494d34cb8a.png",750,1624],"extra77":["pick/cd47706b8946be2d.png",750,1624],"extra80":["pick/20860534d2646c79.png",750,1624],"extra81":["pick/5e537490f34a5f27.png",750,1624],"extra82":["pick/16467a62f772015f.png",750,1624],"extra83":["pick/862abab238cd2549.png",750,1624],"extra89":["pick/8467a10a364c4b4e.png",750,1624],"extra90":["pick/7b62f8957a0df836.png",750,1624],"downPic":["pick/e5b01d4444293c06.svg",240,180],"upPic":["pick/b1b6696c88dae29f.svg",240,180],"picPick":["pick/c979de6b948fa0a3.png",482,363]}, $=id=>document.getElementById(id),motion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 $('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))};$('sub8').onclick=()=>{document.querySelector('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)}
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sub8').onclick()})
@@ -804,9 +816,9 @@ function turn12(p,boxes){
  }).catch(()=>paper.remove())
 }
 const c8=[
- ['进入拣货','index11','Outbound · Picking'],
+ ['进入拣货','index11','Outbound · 2C Picking'],
  ['选择任务类型','first','单品或多品'],
- ['领取任务','claimed','查看储区和件数'],
+ ['扫容器码','extra41','绑定本次任务'],
  ['找库位','loc','扫描库位码'],
  ['扫商品','bar','拣齐自动换卡'],
  ['任务完成','confirmPick','交单前核对件数']]
@@ -828,7 +840,7 @@ function show8(host,data){
   if(arr!==data[group]){
    arr=data[group];row.replaceChildren();last=-1
    tabs8(host,j=>seek(j*size),group)
-   host.lastChild.textContent=arr===c8?'库位没变，商品换了。黑靴拣到 5/5，下一张紫色童鞋从 0/5 开始。C15-29-4-3 保持绿色，拣货员可以接着扫商品。所有卡片处理完，再核对整单实拣量。':arr===case8?'10/15 只说明还差 5 箱。逐款对照，紫色还差 3 箱，黑色还差 2 箱，粉色已经够了。拣齐后，示例切到下一库位 L602，重新核对货架标签。':'商品图占据卡片下半屏，方便和手里的实物对照。5/5 只表示这一款拣齐，交单前还要核对整趟实拣件数。'
+   host.lastChild.textContent=arr===c8?'库位没变，商品换了。C15-29-4-3 保持绿色，拣货员可以接着扫商品。所有卡片处理完，提交任务。':arr===case8?'10/15 只说明还差 5 箱。逐款对照，紫色还差 3 箱，黑色还差 2 箱，粉色已经够了。拣齐后，示例切到下一库位 L602，重新核对货架标签。':'商品图占据卡片下半屏，方便和手里的实物对照。5/5 只表示这一款拣齐，交单前还要核对整趟实拣件数。'
    arr.forEach(([title,k,sub],j)=>{
     const wrap=document.createElement('div')
     wrap.className='panel9'
@@ -885,7 +897,7 @@ shortage.forEach(([t,k,sub],i)=>{
 document.querySelectorAll('[data-pic]').forEach(el=>el.src=src[el.dataset.pic][0])
 const sets7=Object.entries(guides).map(([key,[title,copy,frames]],i)=>[['补货下架','补货上架','抽检','属性转移'][i],title,copy,frames])
 sets7[2][3].unshift(['抽检入口','check1','从入库作业进入抽检'])
-sets7.push(['插画集','什么时候需要一张插画？','操作开始时画出实物，等待和异常时交代状态。连续扫码时，优先让人看清库位码、商品与数量。',['goods','box','qc','search','ok','alert','empty','notice'].map((k,i)=>['',k,['扫码','装箱','质检','搜索中','审核通过','警告','暂无商品','暂无消息'][i]])])
+sets7.push(['插画集','什么时候需要一张插画？','操作开始时画出实物，等待和异常时交代状态。连续扫码时，优先让人看清库位码、商品与数量。',['picPick','downPic','upPic','qc','search','ok','alert','empty'].map((k,i)=>['',k,['拣货','补货下架','补货上架','质检','搜索中','审核通过','警告','暂无商品'][i]])])
 let current7=0,index7=0
 function enlarge7(i){
  const arr=custom8||sets7[current7][3];index7=(i+arr.length)%arr.length
@@ -895,21 +907,36 @@ function enlarge7(i){
 $('prev7').onclick=()=>enlarge7(index7-1);$('next7').onclick=()=>enlarge7(index7+1)
 $('close7').onclick=()=>$('zoom').close()
 $('zoom').onkeydown=e=>{if(e.key==='ArrowRight')enlarge7(index7+1);if(e.key==='ArrowLeft')enlarge7(index7-1)}
-function gallery7(i){
- current7=i;const [,title,copy,list]=sets7[i]
- Array.from($('filters').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
- $('wallTitle').textContent=title;$('wallText').textContent=copy
- const grid=document.createElement('div');grid.className=i===4?'prints7':'strip7'
+const stacks=sets7.map(([,title,copy,list],i)=>{
+ const grid=document.createElement('div')
+ grid.className=i===4?'prints7':'strip7'
+ grid.inert=true
  list.forEach(([txt,key,title],j)=>{
- const tile=document.createElement('button'),pic=new Image();pic.src=src[key][0];pic.alt=title
- tile.append(pic);tile.onclick=()=>enlarge7(j);tile.style.setProperty('--j',j)
- grid.append(tile)
+  const tile=document.createElement('button'),pic=new Image()
+  pic.src=src[key][0];pic.alt=title;pic.width=src[key][1];pic.height=src[key][2]
+  tile.append(pic);tile.onclick=()=>popup8(list,j);grid.append(tile)
  })
- $('sheet').replaceChildren(grid)
+ $('sheet').append(grid)
+ return grid
+})
+let pending13=0
+function gallery7(i){
+ const id=++pending13, next=stacks[i]
+ const show=()=>{
+  if(id!==pending13)return
+  current7=i
+  const [,title,copy]=sets7[i]
+  Array.from($('filters').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+  $('wallTitle').textContent=title;$('wallText').textContent=copy
+  stacks.forEach((el,j)=>{el.inert=i!==j;el.classList.toggle('live13',i===j)})
+ }
+ if(!stacks.some(el=>el.classList.contains('live13')))show()
+ else Promise.allSettled([...next.querySelectorAll('img')].map(im=>im.decode())).then(()=>{show();if(id===pending13)sync13()})
 }
+let sync13=()=>{}
 sets7.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>galleryGo(i);$('filters').append(b)})
 function galleryLoop(){
- const wall=document.querySelector('.wall7'),tabs=$('filters'),duration=2500
+ const wall=document.querySelector('.wall7'),tabs=$('filters'),duration=5600
  let inView=false,playing=true,timer
  function refresh(){
   clearTimeout(timer)
@@ -918,20 +945,20 @@ function galleryLoop(){
 
   const current=tabs.children[current7]
   tabs.querySelectorAll('.sweep').forEach(e=>e.remove())
-  if(!live)return
+  if(!live||motion)return
   const prog=document.createElement('i')
   prog.className='sweep';prog.setAttribute('aria-hidden','true');current.append(prog)
   if(!motion)prog.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'forwards'})
   timer=setTimeout(()=>choose((current7+1)%sets7.length),duration)
  }
- function choose(i){gallery7(i);refresh()}
+ sync13=refresh;function choose(i){clearTimeout(timer);gallery7(i)}
 
  choose(0)
  new IntersectionObserver(es=>{
   const visible=es[es.length-1].isIntersecting
   if(visible===inView)return
   inView=visible
-  if(inView&&playing)choose(0);else refresh()
+  refresh()
  },{rootMargin:'-58px 0px 0px'}).observe(wall)
  document.addEventListener('visibilitychange',refresh)
  $('zoom').addEventListener('opened',refresh)
@@ -984,7 +1011,7 @@ function advance(n){
  }}
 const gotoPhase=clock($('cart'),()=>10,advance)
 pathButtons.forEach((btn,i)=>btn.onclick=()=>gotoPhase((byPiece?5:0)+i))
-const library11=[["PDA 首页 · Picking", "index11"], ["单品与多品任务", "first"], ["已领取多品任务", "claimed"], ["拣货1", "extra41"], ["等待扫描库位", "loc"], ["拣货-card-info", "extra39"], ["按件拣货 · 3/5", "product"], ["本款拣齐 · 5/5", "bar"], ["同库位 · 下一款商品", "sandal11"], ["拣货详情-card", "extra44"], ["confirm", "confirmPick"], ["confirm-pick", "extra34"], ["拣货-card-grid", "extra38"], ["2B Picking 入口", "extra6"], ["ToB拣货方式", "method"], ["先拣后分列表unpicked", "list"], ["先拣后分列表-筛选", "extra19"], ["先拣后分列表unpicked-location", "extra20"], ["先拣后分列表-库位", "extra18"], ["先拣后分列表-picking", "picking6"], ["先拣后分列表-picked", "extra16"], ["先拣后分-case1", "black"], ["先拣后分-case2", "green"], ["先拣后分-case-infodetail", "extra7"], ["先拣后分-case3", "partial"], ["先拣后分-case4", "full"], ["先拣后分-case详情", "review"], ["先拣后分case-confirm", "short"], ["先拣后分case-补发任务", "reissue"], ["边拣边分准备拣货", "prep"], ["边拣边分-case1", "g0"], ["边拣边分 · 扫箱码", "scan"], ["边拣边分-case3", "g2"], ["边拣边分-case详情", "extra26"], ["边拣边分-case-confirm", "extra22"], ["边拣边分-case-补发任务", "extra23"], ["边拣边分散货准备拣货", "single"], ["边拣边分-piece1", "loose1"], ["边拣边分-piece2", "loose2"], ["边拣边分piece详情", "extra32"], ["边拣边分-piece-confirm", "extra28"], ["边拣边分-piece-补发任务", "extra29"], ["补货任务", "a30"], ["补货列表", "extra90"], ["补货列表-received", "extra89"], ["补货下架1", "a28"], ["补货下架2", "a29"], ["补货下架-card", "a26"], ["补货下架-card-info-扫库位后", "extra82"], ["补货下架-card-info-last", "extra81"], ["补货下架 · 容器", "extra83"], ["下架详情-card", "extra71"], ["下架详情-confirm", "confirm"], ["补货下架-complete", "a27"], ["补货上架1", "a20"], ["补货上架2", "a21"], ["补货上架-整批扫", "extra77"], ["补货上架-分批扫", "a17"], ["补货上架-分批扫-detail", "extra73"], ["补货上架-扫库位", "a18"], ["补货上架-分批扫2", "a16"], ["补货上架3", "extra80"], ["抽检入口", "check1"], ["扫库位1", "a2"], ["扫库位2", "a3"], ["选单号", "a4"], ["移库任务列表", "a11"], ["属性变更目标库位-整批扫", "a10"], ["属性变更目标库位-分批扫4", "a8"], ["属性变更目标库位-分批扫5", "a9"], ["属性变更目标库位-分批扫-未完成", "a7"], ["属性变更目标库位-分批扫-全部完成", "a6"], ["扫商品", "goods"], ["pic-pack", "box"], ["QC-pic", "qc"], ["搜索中", "search"], ["审核通过", "ok"], ["审核通过 · 另一版", "extra55"], ["警告提醒", "alert"], ["暂无商品", "empty"], ["暂无消息", "notice"], ["未找到访问页", "extra60"], ["请添加内容", "extra62"]];
+const library11=[["PDA 首页 · 2C Picking", "index11"], ["单品与多品任务", "first"], ["已领取多品任务", "claimed"], ["拣货1", "extra41"], ["等待扫描库位", "loc"], ["拣货-card-info", "extra39"], ["按件拣货 · 3/5", "product"], ["本款拣齐 · 5/5", "bar"], ["同库位 · 下一款商品", "sandal11"], ["拣货详情-card", "extra44"], ["confirm", "confirmPick"], ["confirm-pick", "extra34"], ["拣货-card-grid", "extra38"], ["2B Picking 入口", "extra6"], ["ToB拣货方式", "method"], ["先拣后分列表unpicked", "list"], ["先拣后分列表-筛选", "extra19"], ["先拣后分列表unpicked-location", "extra20"], ["先拣后分列表-库位", "extra18"], ["先拣后分列表-picking", "picking6"], ["先拣后分列表-picked", "extra16"], ["先拣后分-case1", "black"], ["先拣后分-case2", "green"], ["先拣后分-case-infodetail", "extra7"], ["先拣后分-case3", "partial"], ["先拣后分-case4", "full"], ["先拣后分-case详情", "review"], ["先拣后分case-confirm", "short"], ["先拣后分case-补发任务", "reissue"], ["边拣边分准备拣货", "prep"], ["边拣边分-case1", "g0"], ["边拣边分 · 扫箱码", "scan"], ["边拣边分-case3", "g2"], ["边拣边分-case详情", "extra26"], ["边拣边分-case-confirm", "extra22"], ["边拣边分-case-补发任务", "extra23"], ["边拣边分散货准备拣货", "single"], ["边拣边分-piece1", "loose1"], ["边拣边分-piece2", "loose2"], ["边拣边分piece详情", "extra32"], ["边拣边分-piece-confirm", "extra28"], ["边拣边分-piece-补发任务", "extra29"], ["补货任务", "a30"], ["补货列表", "extra90"], ["补货列表-received", "extra89"], ["补货下架1", "a28"], ["补货下架2", "a29"], ["补货下架-card", "a26"], ["补货下架-card-info-扫库位后", "extra82"], ["补货下架-card-info-last", "extra81"], ["补货下架 · 容器", "extra83"], ["下架详情-card", "extra71"], ["下架详情-confirm", "confirm"], ["补货下架-complete", "a27"], ["补货上架1", "a20"], ["补货上架2", "a21"], ["补货上架-整批扫", "extra77"], ["补货上架-分批扫", "a17"], ["补货上架-分批扫-detail", "extra73"], ["补货上架-扫库位", "a18"], ["补货上架-分批扫2", "a16"], ["补货上架3", "extra80"], ["抽检入口", "check1"], ["扫库位1", "a2"], ["扫库位2", "a3"], ["选单号", "a4"], ["移库任务列表", "a11"], ["属性变更目标库位-整批扫", "a10"], ["属性变更目标库位-分批扫4", "a8"], ["属性变更目标库位-分批扫5", "a9"], ["属性变更目标库位-分批扫-未完成", "a7"], ["属性变更目标库位-分批扫-全部完成", "a6"], ["扫商品", "goods"], ["pic-pack", "box"], ["QC-pic", "qc"], ["搜索中", "search"], ["审核通过", "ok"], ["审核通过 · 另一版", "extra55"], ["警告提醒", "alert"], ["暂无商品", "empty"], ["暂无消息", "notice"], ["未找到访问页", "extra60"], ["请添加内容", "extra62"],["补货下架", "downPic"],["补货上架", "upPic"],["拣货", "picPick"]];
 function fit12(el,key){
  const [,w,h]=src[key]
  const inset=!!cuts[key]
@@ -992,9 +1019,7 @@ function fit12(el,key){
  el.classList.toggle('art11',w>=h)
  el.style.setProperty('--ratio',inset?'750/1624':w+'/'+h)
 }
-const groups11=[['全部',0],['ToC 拣货',0],['ToB 拣货',13],['补货',42],['抽检',62],['属性转移',66],['插画',72]]
 const total11=library11.length
-$('stats11').textContent=(total11-11)+' 张界面　/　11 张插画'
 const order11=Array.from({length:total11},(_,i)=>(i*17+8)%total11)
 const wheels11=Array.from({length:3},(_,lane)=>{
  const band=document.createElement('div')
@@ -1038,30 +1063,6 @@ new IntersectionObserver(es=>{active11=es.at(-1).isIntersecting;start11()}).obse
 document.addEventListener('visibilitychange',start11)
 
 for(const evt of ['opened','close'])$('zoom').addEventListener(evt,start11)
-const shelf=$('shelf11'),filters11=document.createElement('div'),prints11=document.createElement('div')
-filters11.className='tags11';prints11.className='prints11'
-shelf.append(filters11,prints11)
-function render11(g){
- const subset=library11.slice(groups11[g][1],g===0?total11:groups11[g+1]?.[1]??total11)
- Array.from(filters11.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
- prints11.replaceChildren()
- subset.forEach(([label,k],i)=>{
-  const btn=document.createElement('button'),img=new Image(),span=document.createElement('span')
-  if(g===6)img.dataset.art='yes';img.alt='';img.loading='lazy';img.src=src[k][0];span.textContent=label
-  const photo=document.createElement('span');photo.className='photo12';fit12(photo,k);photo.append(img);btn.append(photo,span);btn.onclick=()=>popup8(subset,i);prints11.append(btn)
- })
-}
-groups11.forEach(([label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>render11(i);filters11.append(btn)})
-$('expand11').onclick=()=>{
- shelf.hidden=!shelf.hidden
- $('expand11').setAttribute('aria-expanded',!shelf.hidden)
- $('expand11').textContent=shelf.hidden?'查看全部　＋':'收起图集　−'
- if(!shelf.hidden){
-  if(!prints11.childElementCount)render11(0)
-  $('expand11').scrollIntoView({block:'start',behavior:motion?'instant':'smooth'})
- }
-}
-
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -4%'})
 document.querySelectorAll('section>.pair,.branch,.reveal5,.line,#cart,.guides,.three').forEach(el=>reveal.observe(el))
 const links=[...document.querySelectorAll('nav div a[href^="#"]')]
