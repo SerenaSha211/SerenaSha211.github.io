@@ -215,6 +215,63 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
  #vTable code{font-size:11px}
  #tableTabs button,#foundTabs button{padding:8px 0}
 }
+
+#identity .logoGrid .mark7{width:100%;min-width:0;position:relative;isolation:isolate;cursor:pointer;transition:color .24s}
+#identity .mark7:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#133c67,#0c192f);opacity:0;transition:opacity .25s}
+#identity .mark7:is(:hover,:focus-visible,[aria-pressed=true]):before{opacity:1}
+#identity .mark7:is(:hover,:focus-visible,[aria-pressed=true]){color:#fff}
+#identity .mark7:is(:hover,:focus-visible,[aria-pressed=true]) img{transform:scale(1.16)}
+#identity .mark7:active img{transform:scale(1.06)}
+.iconwall button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;line-height:1.3}
+.iconwall button img{display:block;margin:0;aspect-ratio:1;object-fit:contain}
+.iconwall button:is(:hover,:focus-visible) img{translate:0;scale:1.12}
+.iconwall button:focus-visible{background:#f1f6ff}
+#tableDetail{border-block:1px solid var(--rule)}
+#tableDetail summary{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 0;cursor:pointer;color:var(--link);list-style:none;font-size:clamp(15px,1.15vw,19px);font-weight:600}
+#tableDetail summary::-webkit-details-marker{display:none}
+#tableDetail summary span{color:var(--muted);font-size:14px;font-weight:400}
+#tableDetail summary:after{content:'＋';font-size:24px;line-height:1}
+#tableDetail[open] summary:after{content:'−'}
+#tableDetail[open]{padding-bottom:24px}
+#tableDetail summary b{margin-right:auto}
+#buttons8{margin-bottom:32px}
+#buttons8[hidden]{display:none}
+#buttons8 table{border-spacing:0;width:100%;border:1px solid var(--divider);border-radius:var(--rl);overflow:hidden;font:14px/1.45 "HarmonyOS Sans",Arial,"Microsoft YaHei",sans-serif;color:var(--title);table-layout:fixed}
+#buttons8 caption{text-align:left;font-size:18px;font-weight:600;padding:8px 0 16px}
+#buttons8 table+table{margin-top:24px}
+#buttons8 :is(td,th){text-align:center;padding:13px 4px;border-bottom:1px solid var(--divider);font-weight:400}
+#buttons8 tr>*:is(:first-child,:last-child){text-align:left;padding-left:20px;width:20%}
+#buttons8 tr>td:last-child{color:var(--copy)}
+#buttons8 thead th{background:var(--bg);font-weight:600}
+#buttons8 tbody tr:last-child>*{border:none}
+#buttons8 tr{--normal:#409eff;--hover:#79bbff;--press:#337ecc;--disabled:#c6e2ff}
+#buttons8 .green{--normal:#67c23a;--hover:#95d475;--press:#529b2e;--disabled:#d1edc4}
+#buttons8 .orange{--normal:#f90;--hover:#f3bd6c;--press:#b88230;--disabled:#f7e3c4}
+#buttons8 .red{--normal:#f56c6c;--hover:#f89898;--press:#c45656;--disabled:#fcd3d3}
+.sample8{--tone:var(--normal);box-sizing:border-box;display:inline-flex;gap:4px;align-items:center;justify-content:center;padding:0 12px;height:32px;border-radius:4px;white-space:nowrap;background:var(--tone);color:#fff;font-size:14px}
+.sample8.s1{--tone:var(--hover)}
+.sample8.s2{--tone:var(--press)}
+.sample8.s3{--tone:var(--disabled)}
+.sample8[data-kind=文字]{color:var(--tone);background:transparent}
+.sample8.s1[data-kind=文字]{background:#f7f7f7}
+.sample8.s2[data-kind=文字]{background:#f0f0f0}
+.sample8[data-kind=描边]{background:white;color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
+.gray .sample8.s0{--tone:#969696}
+.gray .sample8.s1,.gray .sample8.s2{background:#ecf5ff;color:#409eff}
+.gray .sample8.s3{--tone:#c0c4cc;background:#e4e7ed}
+#vs .value8{font-size:12px;font-weight:600}
+@media(max-width:760px){
+ #buttons8 table,#buttons8 caption,#buttons8 tbody{display:block;width:100%;border:0}
+ #buttons8 thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+ #buttons8 tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 0;padding:16px 0;border-top:1px solid var(--divider)}
+ #buttons8 tbody tr>*{padding:0;border:0}
+ #buttons8 tbody tr>*:is(:first-child,:last-child){grid-row:1;grid-column:1/3;width:auto;padding:0;font-weight:600}
+ #buttons8 tbody tr>td:last-child{grid-column:3/5;font-size:13px;font-weight:400;text-align:right}
+ #buttons8 td[data-state]:before{content:attr(data-state);display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+ #buttons8 .sample8{padding:0 min(2vw,12px)}
+ #tableDetail summary span{display:none}
+}
+@media(max-width:370px){#buttons8 .sample8{padding-inline:4px}}
 </style></head>
 <body><header><nav><a href="/#/work" class="word">WMS / 2.0</a><aside class="arr"><a href="./picking.html" aria-label="上一章 拣货与补货">←</a><a href="./index.html" aria-label="回到 WMS 概述"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg></a></aside></nav><i id="progress"></i></header>
 <main>
@@ -267,7 +324,7 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
 <div class="atomic"><article><h2>从基础元素到<br><em>完整的业务页面</em></h2><p>我借用 Brad Frost 的原子设计方法，把供应链界面拆成五个层级。越接近基础层，越需要保持一致。越接近业务页面，越需要为岗位、数据和权限留出变化的空间。</p><div class="dots"><b>●</b>＋<b>● ●</b>→<b>● ●<br>● ●</b></div></article><div class="levels"><article><div><h3>原子<small>ATOM</small></h3><p>文字、色彩、间距和图标，定义最基础的视觉单位。</p></div><div class="demo">Aa<span></span><img data-n="20" alt=""></div></article><article><div><h3>分子<small>MOLECULE</small></h3><p>把图标、标签和数值组成一个可独立理解的控件或状态。</p></div><div class="demo"><img data-n="34" alt=""><b>待检 8</b></div></article><article><div><h3>组织<small>ORGANISM</small></h3><p>把指标、趋势和时间范围组合成数据面板，也可以把多个字段组合成业务表单。</p></div><div class="demo"><svg viewBox="0 0 120 66"><path d="M5 54H115" stroke="#8fb2ea"/><path stroke="#247bff" stroke-width="10" d="M16 54V30M37 54V19M58 54V28M79 54V8M100 54V17"/></svg></div></article><article><div><h3>模板<small>TEMPLATE</small></h3><p>安排导航、内容区和操作区的位置，为工作台、列表和详情页提供布局。</p></div><div class="demo"><svg viewBox="0 0 120 66" fill="#95bcf4"><rect x="5" y="3" width="18" height="60"/><path d="M28 3H115V13H28ZM28 18H78V63H28ZM83 18H115V63H83Z"/></svg></div></article><article><div><h3>页面<small>PAGE</small></h3><p>填入真实字段、任务状态和岗位权限，形成仓库首页、供应商档案或检测任务单。</p></div><div class="demo"><img data-n="home" style="width:96%" alt="WMS 工作台"></div></article></div></div>
 <div class="tree"><h3>供应链组件库</h3><div class="fork"><article><b>通用基础</b><p>色彩 · 字体 · 间距<br>图标 · 圆角 · 阴影</p></article><article><b>功能组件</b><p>导航 · 输入 · 选择<br>按钮 · 标签 · 弹窗</p></article><article><b>数据可视化</b><p>折线图 · 柱状图<br>环形图 · 进度条</p></article><article><b>业务模块</b><p>查询区 · 结果表<br>详情抽屉 · 空状态</p></article></div></div>
 </section>
-<section id="foundation"><div class="k">04　基础变量与组件<i></i>FOUNDATIONS</div><div class="intro"><h2>从视觉规则到<br><em>可复用的组件</em></h2><p>颜色和文字说明业务状态，间距和阴影区分内容层级。把这些规则用在组件上，标签负责回答「现在是什么状态」，按钮负责告诉用户「接下来能做什么」。设计和开发可以按同一组变量检查尺寸、颜色和用法。</p></div><div class="vTabs" id="foundTabs"></div><div class="vBase"><div id="vTable"></div><div class="vCode"><div><i></i>WMS　 /　 design-tokens.css</div><pre></pre><p></p></div></div><div class="vNote"><span>取值源于设计原稿，CSS 变量名为映射示例。</span><span id="vRefs"><button id="vSource">查看规范原稿 ↗</button></span></div></section><div class="night responsive7"><div class="rays" aria-hidden="true"><i></i><i></i></div>
+<section id="foundation"><div class="k">04　基础变量与组件<i></i>FOUNDATIONS</div><div class="intro"><h2>从视觉规则到<br><em>可复用的组件</em></h2><p>颜色和文字说明业务状态，间距和阴影区分内容层级。把这些规则用在组件上，标签负责回答「现在是什么状态」，按钮负责告诉用户「接下来能做什么」。设计和开发可以按同一组变量检查尺寸、颜色和用法。</p></div><div class="vTabs" id="foundTabs"></div><div id="buttons8" hidden></div><div class="vBase"><div id="vTable"></div><div class="vCode"><div><i></i>WMS　 /　 design-tokens.css</div><pre></pre><p></p></div></div><div class="vNote"><span>取值源于设计原稿，CSS 变量名为映射示例。</span><span id="vRefs"><button id="vSource">查看规范原稿 ↗</button></span></div></section><div class="night responsive7"><div class="rays" aria-hidden="true"><i></i><i></i></div>
 <section id="layout">
 <div class="k">05　响应式布局<i></i>RESPONSIVE LAYOUT</div>
 <div class="intro"><h2>屏幕变窄，<br><em>先保留手头的任务。</em></h2><p>桌面上，操作员需要同时比对多笔收货单。到了库位旁，手持设备只需帮他快速找到眼前这批货。随着可用宽度减小，导航先收起，低频条件移入展开区，列表最后才变成单列卡片。单号、状态和实收数量始终放在一起。</p></div>
@@ -300,10 +357,10 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
 <section id="tables">
 <div class="k">07　数据表格<i></i>DATA TABLES</div>
 <div class="intro"><h2>一行看清一笔业务，<br><em>一列比出差异。</em></h2><p>仓库主管沿着一列比较各批次的完成进度，操作员沿着一行确认单号、状态和可执行的动作。表格要兼顾这两种读法。把可比较的值放在同一条线上，把编辑和明细留在对应记录旁，处理完还能接着核对下一笔。</p></div>
-<div class="vTabs" id="tableTabs"></div>
+<details id="tableDetail"><summary><b>展开表格规范</b><span>7 个场景　/　查看设计原稿</span></summary><div class="vTabs" id="tableTabs"></div>
 <div id="tCopy"><h3></h3><p></p></div>
 <button id="tFigure" aria-label="放大查看表格设计原稿"><img loading="lazy" data-n="spec17" alt="表格规范原稿局部"></button>
-<div class="vNote"><span id="tCaption"></span><button id="tMax">查看高清原稿 ↗</button></div>
+<div class="vNote"><span id="tCaption"></span><button id="tMax">查看高清原稿 ↗</button></div></details>
 </section><section id="icons">
 <div class="k">08　原创图标<i></i>ICONOGRAPHY</div>
 <div class="intro"><h2>原创图标，<br><em>让业务有自己的辨识度</em></h2><p>我先按业务对象归类，用仓库、单据、车辆和盾牌建立轮廓，再用局部符号区分动作。深色线条保证小尺寸下的清晰度，蓝色标出识别重点。即使两项功能并排出现，用户也能从箭头方向或内部细节读出差别。</p></div>
@@ -312,17 +369,17 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
 <div class="night family"><section id="identity">
 <div class="k">09　系统标识<i></i>PRODUCT IDENTITY</div>
 <div class="intro"><h2>十个系统，<br><em>同一个家族。</em></h2><p>我把系统缩写变成图形。WMS 的 W 用斜向笔画拼出，TMS 的 T 里藏着道路，SCM 与 SRM 都从 S 出发。蓝绿双色、圆润端点和相近的笔画粗细，把它们连成一组，轮廓则保留各自的身份。</p></div>
-<div class="logoGrid"><div class="mark7"><img data-n="65" alt="">WMS</div><div class="mark7"><img data-n="61" alt="">SCM</div><div class="mark7"><img data-n="63" alt="">SRM</div><div class="mark7"><img data-n="60" alt="">QMS</div><div class="mark7"><img data-n="64" alt="">TMS</div><div class="mark7"><img data-n="56" alt="">IMS</div><div class="mark7"><img data-n="57" alt="">LMP</div><div class="mark7"><img data-n="58" alt="">PLM</div><div class="mark7"><img data-n="62" alt="">SMP</div><div class="mark7"><img data-n="59" alt="">Portal</div></div>
+<div class="logoGrid"><button type="button" class="mark7" aria-pressed="false"><img data-n="65" alt="">WMS</button><button type="button" class="mark7" aria-pressed="false"><img data-n="61" alt="">SCM</button><button type="button" class="mark7" aria-pressed="false"><img data-n="63" alt="">SRM</button><button type="button" class="mark7" aria-pressed="false"><img data-n="60" alt="">QMS</button><button type="button" class="mark7" aria-pressed="false"><img data-n="64" alt="">TMS</button><button type="button" class="mark7" aria-pressed="false"><img data-n="56" alt="">IMS</button><button type="button" class="mark7" aria-pressed="false"><img data-n="57" alt="">LMP</button><button type="button" class="mark7" aria-pressed="false"><img data-n="58" alt="">PLM</button><button type="button" class="mark7" aria-pressed="false"><img data-n="62" alt="">SMP</button><button type="button" class="mark7" aria-pressed="false"><img data-n="59" alt="">Portal</button></div>
 </section></div>
 <section id="charts"><div class="k">10　数据可视化<i></i>DATA VISUALIZATION</div>
-<div class="intro"><h2>看进度、比差异，<br><em>也看变化的趋势。</em></h2><p>比较各环节的工作量，用堆叠柱展示总量和构成。看一批订单走到了哪一步，用环图突出占比。异常名称较长，横向排列便于逐行核对。要判断逾期订单集中在哪一天，就沿曲线找到峰值，再读出对应的数量。</p></div>
+<div class="intro"><h2>看进度、比差异，<br><em>也看变化的趋势。</em></h2><p>每个环节的三根柱子并列展示未作业、作业中和已完成的商品量，方便比较哪里还有积压。看一批订单走到了哪一步，用环图突出占比。异常名称较长，横向排列便于逐行核对。要判断逾期订单集中在哪一天，就沿曲线找到峰值，再读出对应的数量。</p></div>
 <div class="vDashboard">
-<div class="vToolbar"><span>图表类型　<i>演示数据</i></span><div><button id="replayStop">Ⅱ　暂停动效</button><button id="redraw">↻　重播</button></div></div>
+<div class="vToolbar"><span>图表类型</span><div><button id="replayStop">Ⅱ　暂停动效</button><button id="redraw">↻　重播</button></div></div>
 <div class="vCharts">
-<article><h3>堆叠柱状图　<span>出库环节 · 件</span></h3><div class="vKeys"><div id="vDays"></div><div class="legendV"></div></div><div id="vs"></div></article>
-<article><h3>环形图　<span>出库订单构成 · 单</span></h3><div class="vRing"><div id="vr"></div><div id="vParts"></div></div></article>
-<article><h3>横向条形图　<span>异常处理进度 · 单</span></h3><div class="vKeys"><span>异常类型</span><div id="vK4"></div></div><div id="vh"></div></article>
-<article><h3>平滑曲线图　<span>未履约订单</span></h3><div class="vKeys"><span>按逾期天数统计</span><div id="vK6"></div></div><div id="vl"></div></article>
+<article><h3>分组柱状图</h3><div class="vKeys"><div id="vDays"></div><div class="legendV"></div></div><div id="vs"></div></article>
+<article><h3>环形图</h3><div class="vRing"><div id="vr"></div><div id="vParts"></div></div></article>
+<article><h3>横向条形图</h3><div class="vKeys"><span>异常类型</span><div id="vK4"></div></div><div id="vh"></div></article>
+<article><h3>平滑曲线图</h3><div class="vKeys"><span>按逾期天数统计</span><div id="vK6"></div></div><div id="vl"></div></article>
 </div></div>
 </section><div class="mist"><section id="feeling"><div class="k">11　情感化插画<i></i>ILLUSTRATION</div>
 <div class="intro"><h2>当任务停下来，<br><em>让人知道如何继续。</em></h2><p>等待、空结果和系统异常，都会让操作员暂时停下。我用人物姿态和场景说明发生了什么，再用一句短文案交代下一步。等待时允许轻微动态，遇到风险时只强调需要确认的信息，避免在连续扫码时分散注意力。</p></div>
@@ -437,12 +494,17 @@ cycle('.orbit',all('.orbit button'),i=>{
  $('#rule').innerHTML='<b>'+models[i][0]+'</b>'+models[i][1]
  all('.orbit svg g[transform]').forEach((g,j)=>g.classList.toggle('hot',i===j))
 },5200)
+const marks8=all('#identity .logoGrid button')
+marks8.forEach(mark=>mark.onclick=()=>{
+ const on=mark.getAttribute('aria-pressed')!=='true'
+ marks8.forEach(m=>m.setAttribute('aria-pressed',m===mark&&on))
+})
 const icons=all('.iconwall button')
 if(!reduced){
  const wave=()=>icons.forEach((b,i)=>{let x=b.firstChild;x.animate([{translate:'0 0',scale:1},{translate:'0 -7px',scale:1.15,filter:'drop-shadow(0 5px 5px #449eff58)'},{translate:'0 0',scale:1}],{duration:870,delay:Math.round(b.offsetLeft/68+b.offsetTop/110-icons[0].offsetTop/110)*90,easing:'ease-in-out'})})
  let ticker
  new IntersectionObserver(es=>{clearInterval(ticker);if(es.at(-1).isIntersecting){wave();ticker=setInterval(()=>{if(!zoom.open&&!document.hidden&&!$('.iconwall').matches(':hover'))wave()},6600)}}).observe($('.iconwall'))
- icons.forEach(b=>b.onpointerenter=()=>{icons.forEach(o=>{const n=Math.hypot((o.offsetLeft-b.offsetLeft)/b.offsetWidth,(o.offsetTop-b.offsetTop)/b.offsetHeight);o.style.setProperty('--rise',-10*Math.max(0,1-n/2)+'px');o.style.setProperty('--lift',1+.2*Math.max(0,1-n/2))})})
+ icons.forEach(b=>b.onpointerenter=()=>{icons.forEach(o=>{const n=Math.hypot((o.offsetLeft-b.offsetLeft)/b.offsetWidth,(o.offsetTop-b.offsetTop)/b.offsetHeight);if(o===b)o.firstChild.getAnimations().forEach(a=>a.cancel());o.style.setProperty('--lift',1+.12*Math.max(0,1-n/2))})})
  $('.iconwall').onpointerleave=()=>icons.forEach(o=>o.removeAttribute('style'))
 }
 all('.illustrations button').forEach((b,i)=>b.style.setProperty('--t',-i*.83+'s'))
@@ -490,10 +552,31 @@ foundations.push(
  ['控件高度','height','32px','普通、文字和图标按钮'],['水平内边距','padding-x','12px','文字左右留白'],['字号','font-size','14px','常规字重'],['圆角','radius','4px','统一控件外形'],['图标按钮','icon-width','32px','仅使用图标时的宽度'],['主操作','primary','#409EFF','提交、保存'],['危险操作','danger','#F56C6C','删除、清空']
  ].map(([t,k,v,u])=>[t,'button-'+k,v,u])]
 )
+const variants=[
+ ['主按钮','保存','blue','实色','完成当前任务'],
+ ['次要按钮','返回','blue','描边','保留次级操作'],
+ ['文字按钮','明细','blue','文字','查看行内信息'],
+ ['图标＋文字按钮','确认','blue','图文','突出常用动作'],
+ ['灰色线框按钮','取消','gray','描边','退出当前操作'],
+ ['成功按钮','通过','green','实色','确认审核通过'],
+ ['警告按钮','暂停','orange','实色','中断作业前提醒'],
+ ['错误按钮','删除','red','实色','执行危险操作'],
+ ['成功文字按钮','通过','green','文字','逐行审核'],
+ ['警告文字按钮','暂停','orange','文字','暂停单项任务'],
+ ['错误文字按钮','移除','red','文字','移除单条记录']
+]
+const states8=['常规','悬浮','按下','禁用']
+function matrix8(from,end,title){
+ return '<table><caption>'+title+'</caption><thead><tr><th scope="col">样式</th>'+states8.map(t=>'<th scope="col">'+t+'</th>').join('')+'<th scope="col">使用场景</th></tr></thead><tbody>'+
+ variants.slice(from,end).map(([label,txt,color,kind,use])=>'<tr class="'+color+'"><th scope="row">'+label+'</th>'+states8.map((st,i)=>'<td data-state="'+st+'"><span class="sample8 s'+i+'" data-kind="'+kind+'">'+(kind==='图文'?'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><path d="M4.5 8l2.5 2.5 4.5-5"/></svg>':'')+txt+'</span></td>').join('')+'<td>'+use+'</td></tr>').join('')+'</tbody></table>'
+}
+const samples8=$('#buttons8')
+samples8.innerHTML=matrix8(0,5,'通用按钮')+matrix8(5,11,'语义按钮')
 tabs('#foundTabs',foundations.map(x=>x[0]),i=>{
  const [label,index,note,rows]=foundations[i]
 
  const shadow=index===2,tag=index===18,btn=index===10
+ samples8.hidden=!btn
  const rendered=rows.map(([key,name,v,use,bg])=>{
  let swatch=i===0?'<i style="background:'+v+'"></i>':i===1?'<u style="width:'+v+'"></u>':shadow?'<span class="swatch7" style="box-shadow:'+v+'"></span>':''
  if(tag)key='<span class="tag7" style="background:'+bg+';color:'+v+'">'+key+'</span>'
@@ -544,6 +627,8 @@ const tableCases=[
  ['空数据','没有记录时，保留创建第一条的入口','保留表头，让用户知道列表会显示什么。没有勾选项时禁用批量操作，仍可添加需求明细。这样即使表格为空，也能看出下一步可以做什么。',1706,1868,'空表格与添加明细入口'],
  ['嵌套明细','在申请单下展开商品明细','列表先展示申请单号、任务状态与处理人。需要核对库存时，只展开当前单据，用浅色底区分子表，按 SKU 横向比较不同仓库的库存，收起后继续查看下一单。',1946,2162,'申请单与跨仓库存子表']
 ]
+const table8=$('#tableDetail')
+table8.ontoggle=()=>{$('#tableDetail summary b').textContent=table8.open?'收起表格规范':'展开表格规范'}
 let tRatio=0
 tabs('#tableTabs',tableCases.map(x=>x[0]),i=>{
  const [label,title,desc,start,end,cap]=tableCases[i]
@@ -581,28 +666,31 @@ const grid=(max,n)=>Array.from({length:n+1},(_,i)=>tx(42,213-i*180/n,i?max*i/n/1
 let moving=!reduced,interval7
 function replay(el){
  if(!moving)return
+ if(el.matches('.vDashboard')){el.querySelectorAll('article').forEach(replay);return}
  el.querySelectorAll('.vBar,.vLine,.vArc,.vReveal,.barText7').forEach((e,i)=>{
  const line=e.matches('.vLine'),arc=e.matches('.vArc'),numbers=e.matches('.barText7'),dot=numbers||e.matches('.vReveal')
  const key= line?[{strokeDashoffset:'1'},{strokeDashoffset:'0'}]:arc?[{strokeDasharray:'0 100'},{strokeDasharray:e.getAttribute('stroke-dasharray')}]:dot?[{opacity:0},{opacity:1}]:[{transform:e.matches('.vAcross')?'scaleX(0)':'scaleY(0)'},{transform:'none'}]
  e.getAnimations().filter(a=>a.id==='datum').forEach(a=>a.cancel())
- e.animate(key,{id:'datum',duration:line?1750:dot?340:1450,delay:numbers?820+Math.floor(i/2)*115:dot?((i-1)%6)*370:line?0:e.closest('#vs')?Math.floor(i/2)*115:i*115,easing:line?'linear':'cubic-bezier(.2,.68,.25,1)',fill:'backwards'})
+ e.animate(key,{id:'datum',duration:line?1750:dot?340:1450,delay:numbers?820+Math.floor(i/2)*70:dot?((i-1)%6)*370:line?0:e.closest('#vs')?Math.floor(i/2)*70:i*115,easing:line?'linear':'cubic-bezier(.2,.68,.25,1)',fill:'backwards'})
  })
 }
 function assign(id,content){const el=$(id);el.innerHTML=content;replay(el)}
-function stacked(id,labels,values,max){
- let view=grid(max,4)
- values.forEach((vs,i)=>{
- let x=50+(i+.42)*500/values.length,base=208,b='',parts=''
- vs.forEach((v,j)=>{const h=v/max*180; base-=h;parts+=rect(x-14,base,28,h+.2,0,pal[j]);b+=tx(x+21,base+h/2+5,fmt(v),'vSmall','start')})
- let clip=id.slice(1)+'clip'+i
- view+=groupV(labels[i]+'　'+vs.map((v,k)=>steps[k]+' '+fmt(v)).join('，'),'<g class="vBar"><clipPath id="'+clip+'">'+rect(x-14,base,28,212-base,8,'white')+'</clipPath><g clip-path="url(#'+clip+')">'+parts+'</g></g><g class="barText7">'+b+tx(x,base-10,fmt(sum(vs)),'vNumber')+'</g>'+tx(x+8,235,labels[i]))
+function grouped8(i){
+ const vals=[[28600,16400,32800],[18900,26300,22300],[15600,21200,29800],[9700,18200,26300]]
+ const factor=[.48,1,1.93][i], max=[20000,40000,80000][i]
+ let view='<defs>'+pal.map((c,j)=>'<linearGradient id="wash'+j+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".4"/></linearGradient>').join('')+'</defs>'+grid(max,4)
+ vals.forEach((series,g)=>{
+ const center=113+g*125,stage=['波次分配','拣货','分拣','复核'][g]
+ series.forEach((value,j)=>{
+ const v=Math.round(value*factor/100)*100,h=v/max*180,x=center+(j-1)*37,y=208-h
+ const bar='<path d="M'+(x-11)+' 208 V'+(y+8)+' q0 -8 8 -8 h6 q8 0 8 8 V208 Z" fill="url(#wash'+j+')"/>'
+ view+=groupV(stage+'，'+steps[j]+' '+fmt(v)+' 件','<g class="vBar">'+bar+'</g><g class="barText7"><text text-anchor="middle" class="value8" x="'+x+'" y="'+(y-8)+'" style="fill:'+['#b05b00','#1d72c4','#428322'][j]+'">'+(v/1000).toFixed(1)+'k</text></g>')
  })
- assign(id,svg(id==='#vs'?'各环节商品量':'发货预警订单数',view))
+ view+=tx(center,235,stage)
+ })
+ assign('#vs',svg('按出库环节对比三种作业状态，单位为件，示例数据',view))
 }
-tabs('#vDays',['7 天','15 天','30 天'],i=>{
- const m=[.48,1,1.93][i]
- stacked('#vs',['拣货','打印箱唛','打印港口标','装柜'],[[1028,813,1513],[860,660,1390],[886,521,1188],[725,411,982]].map(r=>r.map(v=>Math.round(v*m))),[2000,4000,8000][i])
-})
+tabs('#vDays',['7 天','15 天','30 天'],grouped8)
 $('#vDays button:nth-child(2)').click()
 assign('#vh',svg('按异常类型查看处理进度',errs.map(([name,u,d],i)=>{
  let y=23+i*48,w=340*(u+d)/3084,a=Math.max(1.5,w*u/(u+d))
