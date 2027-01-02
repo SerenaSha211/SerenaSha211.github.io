@@ -27,7 +27,7 @@ body{background:#fff}.miniFields b{white-space:nowrap;flex:none}.miniFields i{mi
 body{font-family:"Source Han Sans SC","思源黑体","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--ink:#1d1d1f;--link:#0958d9;--page:#f5f5f7;--prod:#409eff;--pos:#67c23a;--warn:#e6a23c;--error:#f56c6c;--divider:#dcdfe6;--bg:#f5f7fa;--title:#303133;--copy:#606266;--note:#909399;--dataOrange:#ff9900;--rs:4px;--rm:6px;--rl:8px}
 header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12px,1vw,16px);margin-bottom:clamp(32px,3vw,48px)}.k:before{border-radius:2px}.mist{background:var(--page)}.hero em{background-image:linear-gradient(105deg,var(--blue),#409eff 60%,#0cb59f)}.intro p,.hero p,.spot p{line-height:1.8}
 #why,.unified{background:#111113}#why .spot p{max-width:45em}#why .purpose{max-width:48em;font-size:clamp(16px,1.16vw,21px);margin:24px auto 56px;font-weight:500}#why .whyGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}#why article{background:linear-gradient(120deg,#ffffff0e,#ffffff04);padding:clamp(24px,2.5vw,40px);border:1px solid #ffffff20;border-radius:var(--rl)}#why article p{font-size:clamp(15px,1.05vw,18px);color:#bcc5d4;line-height:1.85}#why h3{margin:16px 0;line-height:1.45;letter-spacing:-.025em}#why small{font-size:14px}#why .spot i{height:120%}
-#foundation,#icons{border-top:1px solid var(--rule)}
+#foundation{border-top:1px solid var(--rule)}
 .vTabs,.vNote{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.vTabs{margin-bottom:24px;border-bottom:1px solid var(--rule);gap:0 24px}.vTabs button{border-bottom:3px solid transparent;padding:12px 0;color:var(--muted);font-size:clamp(15px,1.1vw,18px)}.vTabs button[aria-pressed=true]{border-color:var(--blue);color:var(--link);font-weight:bold}.vTabs button:hover,.vNote button:hover{color:var(--blue)}
 .vNote{justify-content:space-between;color:#68686e;font-size:14px;margin-top:16px}.vNote button,#stopLogo{color:var(--link);font-weight:600;font-size:14px}
 .vBase{display:grid;grid-template-columns:1.13fr 1fr;gap:var(--gap)}:is(#vTable,#btnValues),.vCode{border:1px solid var(--rule);border-radius:var(--rl);overflow:hidden}:is(#vTable,#btnValues){display:flex;align-items:stretch}:is(#vTable,#btnValues) table{border-collapse:collapse;width:100%;font-size:clamp(14px,1vw,17px);text-align:left;color:var(--copy)}:is(#vTable,#btnValues) td,:is(#vTable,#btnValues) th{padding:12px 16px;border-bottom:1px solid var(--divider)}:is(#vTable,#btnValues) tr:last-child td{border:0}:is(#vTable,#btnValues) th{background:var(--bg);font-size:14px;color:var(--title)}:is(#vTable,#btnValues) td:first-child{white-space:nowrap;color:var(--title)}:is(#vTable,#btnValues) i,:is(#vTable,#btnValues) u{display:inline-block;width:20px;height:20px;border-radius:var(--rs);box-shadow:inset 0 0 0 1px #0000000c;margin-right:12px;vertical-align:middle}:is(#vTable,#btnValues) u{background:var(--prod);height:8px}:is(#vTable,#btnValues) code{color:var(--link);font:500 14px/1.5 monospace;background:#ecf5ff;padding:4px 8px;border-radius:4px;box-decoration-break:clone}
@@ -274,7 +274,8 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
 @media(max-width:370px){#buttons8 .sample8{padding-inline:4px}}
 </style><style>
  #components{padding-block:clamp(48px,6vw,96px)}
- #components .spec9{border-top:1px solid var(--rule);scroll-margin-top:8px}
+ #components .spec9{scroll-margin-top:8px}
+ #components .spec9 + .spec9{border-top:1px solid var(--rule)}
  #components .spec9:last-child{border-bottom:1px solid var(--rule)}
  #components summary{list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--ink);padding:clamp(20px,2.1vw,34px) 0;font-size:clamp(22px,2.1vw,32px);font-weight:700;line-height:1.2;cursor:pointer}
  #components summary::-webkit-details-marker{display:none}
@@ -358,7 +359,7 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
  <p id="rDescription"></p>
  <button id="rOriginal">查看响应式布局原稿 ↗</button>
 </div></section></div>
-<section id="components"><div class="k">06　组件与模式<i></i>COMPONENTS & PATTERNS</div><details class="spec9" id="buttons"><summary>按钮</summary><div class="inner9"><div class="intro"><h2>操作有主次，<br><em>风险有提示。</em></h2><p>提交、返回、查看明细对应不同的操作范围。同一操作区只突出一个主动作。用文字按钮处理单行明细，把会影响整批记录的动作放在列表上方，并标明选中数量。删除等不可逆操作需要单独确认。</p></div><div id="buttons8"></div><div class="vBase"><div id="btnValues"></div><div class="vCode"><div><i></i>WMS　 /　 button.css</div><pre></pre><p></p></div></div><div class="vNote"><span>按钮尺寸与语义</span><button id="btnOrigin">查看按钮原稿 ↗</button></div></div></details><details class="spec9" id="query"><summary>查询条件</summary><div class="inner9"><div class="intro"><h2>让常用条件随手可得，<br><em>复杂筛选也能复用。</em></h2><p>在 WMS、ADS 和 OMS 中，有人拿着单号找一条记录，有人要圈出一批待处理的异常。把所有条件平铺在首屏，结果就被挤到下方。展开后按钮换了位置，反复查单的人还得来回滚动。</p></div><div class="vPriority">
+<section id="components"><div class="k">06　组件与模式<i></i>COMPONENTS & PATTERNS</div><details class="spec9" name="wms-components" id="buttons"><summary>按钮</summary><div class="inner9"><div class="intro"><h2>操作有主次，<br><em>风险有提示。</em></h2><p>提交、返回、查看明细对应不同的操作范围。同一操作区只突出一个主动作。用文字按钮处理单行明细，把会影响整批记录的动作放在列表上方，并标明选中数量。删除等不可逆操作需要单独确认。</p></div><div id="buttons8"></div><div class="vBase"><div id="btnValues"></div><div class="vCode"><div><i></i>WMS　 /　 button.css</div><pre></pre><p></p></div></div><div class="vNote"><span>按钮尺寸与语义</span><button id="btnOrigin">查看按钮原稿 ↗</button></div></div></details><details class="spec9" name="wms-components" id="query"><summary>查询条件</summary><div class="inner9"><div class="intro"><h2>让常用条件随手可得，<br><em>复杂筛选也能复用。</em></h2><p>在 WMS、ADS 和 OMS 中，有人拿着单号找一条记录，有人要圈出一批待处理的异常。把所有条件平铺在首屏，结果就被挤到下方。展开后按钮换了位置，反复查单的人还得来回滚动。</p></div><div class="vPriority">
 <article><small>01　默认显示</small><h3>先定位，再缩小范围</h3><p>首屏留给单号、状态、时间和仓库等 3–6 个高频条件。影响查询有效性的必填项优先显示。</p></article>
 <article><small>02　按需展开</small><h3>把常用条件交给岗位</h3><p>拣货员常查任务和批次，运输人员更关心承运商。按岗位排好顺序，收起后保留已填内容。</p></article>
 <article><small>03　高级筛选</small><h3>让组合关系可检查</h3><p>多仓、区间和多组条件放进独立面板。用 AND、OR 标明组间关系，允许逐条调整和复制。</p></article>
@@ -368,7 +369,7 @@ header{color:var(--ink);border-color:var(--rule)}.k{gap:12px;font-size:clamp(12p
 <div id="vFocus"><div id="qCopy"><h3></h3><p></p></div>
 <button id="qFigure" aria-label="放大查看查询条件原始设计稿"><img loading="lazy" data-n="spec16" alt="查询区设计规范原稿"></button>
 <div class="vNote"><span id="qCaption"></span><button id="qMax">查看高清原稿 ↗</button></div></div>
-</div></details><details class="spec9" id="tables"><summary>表格</summary><div class="inner9"><div class="intro"><h2>一行看清一笔业务，<br><em>一列比出差异。</em></h2><p>仓库主管沿着一列比较各批次的完成进度，操作员沿着一行确认单号、状态和可执行的动作。表格要兼顾这两种读法。把可比较的值放在同一条线上，把编辑和明细留在对应记录旁，处理完还能接着核对下一笔。</p></div>
+</div></details><details class="spec9" name="wms-components" id="tables"><summary>表格</summary><div class="inner9"><div class="intro"><h2>一行看清一笔业务，<br><em>一列比出差异。</em></h2><p>仓库主管沿着一列比较各批次的完成进度，操作员沿着一行确认单号、状态和可执行的动作。表格要兼顾这两种读法。把可比较的值放在同一条线上，把编辑和明细留在对应记录旁，处理完还能接着核对下一笔。</p></div>
 <div class="vTabs" id="tableTabs"></div>
 <div id="tCopy"><h3></h3><p></p></div>
 <button id="tFigure" aria-label="放大查看表格设计原稿"><img loading="lazy" data-n="spec17" alt="表格规范原稿局部"></button>
@@ -413,6 +414,18 @@ document.addEventListener('keydown',e=>{
 })
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const zoom=$('#zoom'),menu=$('#menu')
+// Keep the newly selected title visible when a long section above collapses.
+all('#components > details > summary').forEach(title=>{
+ title.addEventListener('click',()=>{
+  const active=$('#components > details[open]')
+  if(!active || active===title.parentElement)return
+  active.open=false
+  requestAnimationFrame(()=>{
+   if(title.parentElement.open && title.getBoundingClientRect().top<72)
+    title.scrollIntoView({block:'start',behavior:'instant'})
+  })
+ })
+})
 all('[data-n]').forEach(e=>{if(e.localName==='image')e.setAttribute('href',media[e.dataset.n]);else e.src=media[e.dataset.n]})
 const anchors=all('#links a')
 function scrollTopBar(){
