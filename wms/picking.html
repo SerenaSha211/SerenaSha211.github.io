@@ -1079,17 +1079,19 @@ function soon12(){
  $('sub8').onclick()
  notice8('正在开发中，敬请期待')
 }
+function design12(){location.href='./design-system.html'}
 function prev12(){ location.href='./inspection.html' }
-document.querySelectorAll('.chap8 button').forEach((b,i)=>b.onclick=[()=>location.href='./index.html',prev12,()=>$('menu').click(),soon12,soon12,soon12][i])
-document.querySelectorAll('[data-design],[data-dev],#dev8,footer small,footer strong').forEach(b=>b.onclick=soon12)
-if(location.hash==='#design-system')soon12()
-window.addEventListener('hashchange',()=>{if(location.hash==='#design-system')soon12()})
+document.querySelectorAll('.chap8 button').forEach((b,i)=>b.onclick=[()=>location.href='./index.html',prev12,()=>$('menu').click(),design12,soon12,soon12][i])
+document.querySelectorAll('[data-design],#dev8,footer small,footer strong').forEach(b=>b.onclick=design12)
+document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=soon12)
+if(location.hash==='#design-system')design12()
+window.addEventListener('hashchange',()=>{if(location.hash==='#design-system')design12()})
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('dialog,input,textarea,select')||$('zoom').open||$('menu').getAttribute('aria-expanded')==='true')return
- if(e.key==='ArrowRight')soon12()
+ if(e.key==='ArrowRight')design12()
  if(e.key==='ArrowLeft')prev12()
 })
 new MutationObserver(()=>$('active8').setAttribute('aria-expanded',$('menu').getAttribute('aria-expanded'))).observe($('menu'),{attributes:true})
 document.addEventListener('click',e=>{if(!e.target.closest('nav'))$('sub8').onclick()})
-document.querySelectorAll('#arrows8 button').forEach((b,i)=>b.onclick=i?soon12:prev12)
+document.querySelectorAll('#arrows8 button').forEach((b,i)=>b.onclick=i?design12:prev12)
 </script></body></html>
