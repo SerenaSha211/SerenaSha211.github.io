@@ -772,8 +772,7 @@ html.tocLock27{overflow:hidden}
  #review button.next8{padding-top:22px;gap:12px}
 .next8 span{white-space:nowrap}}
 #review .next8:hover b{color:var(--brand)}#review .next8:is(:hover,:focus-visible) i{background:var(--brand)}
-</style></head><body><header><a class="logo" href="/#/work" target="_top" aria-label="返回作品集">WMS / 2.0</a>
-<nav aria-label="项目章节"><a href="./index.html">01　概述</a><a class="on" href="#top" aria-current="page">02　质检工作台</a><a href="./picking.html">03　拣货与补货</a><a href="./design-system.html">04　设计规范</a><button data-dev>05　管理与业务</button><button data-dev>06　项目回顾</button></nav><div class="arrows"><a aria-label="上一章" href="./index.html">←</a><button data-pick aria-label="下一章">→</button></div><button id="tocOpen27" aria-label="打开章节目录，当前第 2 章，共 6 章" aria-controls="toc27" aria-expanded="false" aria-haspopup="dialog"><span><strong>02</strong> / 06　章节</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22M2 12H22M2 19H22" stroke="currentColor" stroke-width="2"/></svg></button></header><dialog id="toc27" aria-labelledby="tocTitle27"><article><h2 id="tocTitle27">WMS / 章节目录<button class="close27" aria-label="关闭目录" autofocus>×</button></h2><button class="row27" data-jump="0"><span>01</span>概述</button><button class="row27" data-jump="1" aria-current="page"><span>02</span>质检工作台</button><button class="row27" data-jump="2"><span>03</span>拣货与补货</button><button class="row27" data-jump="3"><span>04</span>设计规范</button><button class="row27" data-jump="4"><span>05</span>管理与业务<small>开发中</small></button><button class="row27" data-jump="5"><span>06</span>项目回顾<small>开发中</small></button></article></dialog>
+</style><style>html{scroll-padding-top:72px}wms-chapter{display:block;height:64px}@media(max-width:1180px){wms-chapter{height:56px}}</style></head><body><wms-chapter number="2" jump=""></wms-chapter><script src="./chapter-v9.js"></script>
 <main id="top"><section id="needs" class=""><div>
 <div class="grid opening"><div><h1>退货质检工作台<br><em>新人易上手，熟手检得快</em></h1>
 <p>包裹拆开后，质检员要一双双核对鞋款、检查成色，仓库还要对得上每一笔收货记录。两轮设计中，我把整单明细让出的空间交给了手里这双鞋，让质检员抬头就能核对，低头验货时也不用记住进度。</p></div><img data-src="hero" alt="退货仓里，质检员站在工作台旁扫码，对照电脑上的商品图验鞋"></div><div id="wire" class="wireintro"><div><small>01　/　原型图</small><h2>扫单、验货、登记结果</h2>
@@ -1048,8 +1047,8 @@ let dismiss;
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')$('toast').classList.remove('show');
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,textarea,select,video,dialog,[tabindex="0"]'))return;
- if(e.key==='ArrowLeft')document.querySelector('.arrows a').click();
- if(e.key==='ArrowRight')document.querySelector('.arrows button').click();
+ if(e.key==='ArrowLeft')location.href='./index.html';
+ if(e.key==='ArrowRight')location.href='./picking.html';
 });
 all('[data-pick]').forEach(b=>b.onclick=()=>location.href='./picking.html');
 all('[data-dev]').forEach(b=>b.onclick=()=>{clearTimeout(dismiss);$('toast').textContent='正在开发中，敬请期待';$('toast').classList.add('show');dismiss=setTimeout(()=>$('toast').classList.remove('show'),2600)});
@@ -1118,24 +1117,4 @@ if(window.IntersectionObserver){
  init()
 })();
 
-</script><script>
-(()=>{
- const opener=document.getElementById('tocOpen27'),panel=document.getElementById('toc27');
- const links=[...document.querySelectorAll('header nav > *')];
- const mq=matchMedia('(max-width:1050px)');
- const close=()=>{panel.close();document.documentElement.classList.remove('tocLock27');opener.setAttribute('aria-expanded','false')};
- opener.onclick=()=>{
-  if(!mq.matches||panel.open)return;
-  panel.showModal();opener.setAttribute('aria-expanded','true');
-  document.documentElement.classList.add('tocLock27')
- };
- panel.addEventListener('close',()=>{document.documentElement.classList.remove('tocLock27');opener.setAttribute('aria-expanded','false')});
- panel.onclick=e=>{
-  const row=e.target.closest('button');
-  if(row){close();if(row.dataset.jump!==undefined)links[Number(row.dataset.jump)].click()}
-  else if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)close()
- };
- mq.addEventListener?.('change',()=>{if(panel.open&&!mq.matches)close()});
- document.addEventListener('keydown',e=>{if(panel.open&&['ArrowLeft','ArrowRight'].includes(e.key))e.stopImmediatePropagation()},true)
-})();
 </script></body></html>
